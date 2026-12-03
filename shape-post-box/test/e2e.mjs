@@ -17,7 +17,7 @@ async function open(w, h, q = "", ctx) {
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   await page.setViewport({ width: w, height: h, deviceScaleFactor: 1 });
-  await page.goto(BASE + "index.html" + q, { waitUntil: "load" });
+  await page.goto(BASE + q, { waitUntil: "load" });
   await page.waitForSelector("#stage.ready");
   page.errors = errors;
   return page;
