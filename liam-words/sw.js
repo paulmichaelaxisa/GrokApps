@@ -1,5 +1,5 @@
 /* Liam Words — basic offline shell */
-const CACHE = "liam-words-v8";
+const CACHE = "liam-words-v9";
 const ASSETS = [
   "./",
   "./index.html",

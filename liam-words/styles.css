@@ -126,6 +126,90 @@ h1 {
   letter-spacing: normal;
 }
 
+.word-search {
+  margin: 0 0 16px;
+}
+
+.word-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 3px solid #B8D4FF;
+  border-radius: 22px;
+  padding: 4px 6px 4px 14px;
+  min-height: 56px;
+  box-shadow: var(--shadow);
+}
+
+.word-search-box:focus-within {
+  border-color: var(--primary);
+}
+
+.word-search-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.word-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  min-height: 48px;
+  letter-spacing: normal;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.word-search-input::placeholder {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.word-search-input::-webkit-search-cancel-button,
+.word-search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.word-search-clear {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 14px;
+  background: #FFC9D9;
+  color: var(--ink);
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.word-search-clear:active { transform: scale(0.96); }
+
+.word-search-empty {
+  text-align: center;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 28px 18px;
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  box-shadow: var(--shadow);
+  letter-spacing: normal;
+}
+
 .word-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -375,6 +459,7 @@ h1 {
   color: var(--ink);
   width: 100%;
   max-width: 280px;
+  margin-top: 12px;
   font-size: 1.25rem;
   box-shadow: 0 4px 0 #E0B040;
 }
@@ -575,7 +660,6 @@ h1 {
 
 /* Soft colour accents per step */
 #step-picture .step-label { color: #3A6FD8; }
-#step-say .step-label { color: #C47A00; }
 #step-auslan .step-label { color: #C4455A; }
 
 @media (min-width: 480px) {

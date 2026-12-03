@@ -23,7 +23,7 @@
         <span class="brand-mark" aria-hidden="true">🗣️</span>
         <span class="brand-text">Liam Words</span>
       </div>
-      <span class="chip" id="stepChip" hidden>1 / 3</span>
+      <span class="chip" id="stepChip" hidden>1 / 2</span>
     </header>
 
     <!-- HOME: word picker -->
@@ -31,8 +31,27 @@
       <div class="hero">
         <p class="kicker">For Liam · with Dad</p>
         <h1>Pick a word</h1>
-        <p class="blurb">Picture → Say it → Auslan video</p>
+        <p class="blurb">Picture &amp; say it → Auslan video</p>
       </div>
+      <form class="word-search" id="wordSearch" role="search">
+        <label class="visually-hidden" for="wordSearchInput">Search words</label>
+        <div class="word-search-box">
+          <span class="word-search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="wordSearchInput"
+            class="word-search-input"
+            placeholder="Find a word"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="search"
+          />
+          <button type="button" class="word-search-clear" id="wordSearchClear" hidden aria-label="Clear search">×</button>
+        </div>
+      </form>
+      <p class="word-search-empty" id="wordSearchEmpty" hidden>No words match. Try another letter.</p>
       <div class="word-grid" id="wordGrid" role="list"></div>
       <p class="footer-note">
         Auslan signs should be checked on
@@ -45,47 +64,24 @@
     <!-- WORD FLOW -->
     <section class="screen" id="screen-word" aria-label="Word practice" hidden>
       <div class="progress-dots" id="progressDots" aria-label="Steps">
-        <span class="dot" data-step="0" aria-label="Picture"></span>
-        <span class="dot" data-step="1" aria-label="Say it"></span>
-        <span class="dot" data-step="2" aria-label="Auslan"></span>
+        <span class="dot" data-step="0" aria-label="Picture and say it"></span>
+        <span class="dot" data-step="1" aria-label="Auslan"></span>
       </div>
 
       <div class="step-stage" id="stepStage">
-      <!-- Step 1: Picture -->
+      <!-- Step 1: Picture + Say it -->
       <article class="card step-panel" id="step-picture" data-step="0">
         <p class="step-label">Picture</p>
         <div class="picture-wrap" id="pictureArt" aria-hidden="true"></div>
         <h2 class="word-title" id="pictureWord">Milk</h2>
-        <p class="hint">Look! Big picture.</p>
-      </article>
-
-      <!-- Step 2: Say it -->
-      <article class="card step-panel" id="step-say" data-step="1" hidden>
-        <p class="step-label">Say it</p>
-        <div class="mouth-visual" aria-hidden="true">
-          <svg viewBox="0 0 160 120" width="140" height="105" role="img" aria-label="Speaker mouth">
-            <ellipse cx="80" cy="55" rx="48" ry="40" fill="#FFD6A5"/>
-            <ellipse cx="80" cy="62" rx="28" ry="18" fill="#FF8FAB"/>
-            <ellipse cx="80" cy="62" rx="18" ry="10" fill="#FF5C8A"/>
-            <circle cx="58" cy="42" r="5" fill="#333"/>
-            <circle cx="102" cy="42" r="5" fill="#333"/>
-            <path d="M30 70 Q10 55 8 40" stroke="#5B8DEF" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <path d="M130 70 Q150 55 152 40" stroke="#5B8DEF" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <path d="M25 85 Q5 75 5 55" stroke="#5B8DEF" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
-            <path d="M135 85 Q155 75 155 55" stroke="#5B8DEF" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
-          </svg>
-        </div>
-        <h2 class="word-title" id="sayWord">Milk</h2>
-        <div class="chunks" id="chunks" aria-label="Sound chunks"></div>
         <button type="button" class="btn btn-speak" id="speakBtn">
           <span class="speak-icon" aria-hidden="true">🔊</span>
-          Speak slowly
+          Say it
         </button>
-        <p class="hint">Dad models · Liam watches lips</p>
       </article>
 
-      <!-- Step 3: Auslan (Signbank video only — no in-app diagrams or tips) -->
-      <article class="card step-panel" id="step-auslan" data-step="2" hidden>
+      <!-- Step 2: Auslan (Signbank video only — no in-app diagrams or tips) -->
+      <article class="card step-panel" id="step-auslan" data-step="1" hidden>
         <p class="step-label">Auslan</p>
         <h2 class="word-title" id="auslanWord">Milk</h2>
         <button type="button" class="sign-video-card" id="signVideoWrap" aria-label="Play sign video">

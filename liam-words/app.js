@@ -9,7 +9,8 @@
 
   // --- State ---
   let currentWord = null;
-  let step = 0; // 0 picture, 1 say, 2 auslan
+  let step = 0; // 0 picture + say it, 1 auslan
+  const LAST_STEP = 1;
 
   // --- DOM ---
   const $ = (id) => document.getElementById(id);
@@ -24,6 +25,10 @@
   const progressDots = $("progressDots");
   const stepStage = $("stepStage");
   const swipeHint = $("swipeHint");
+  const wordSearch = $("wordSearch");
+  const wordSearchInput = $("wordSearchInput");
+  const wordSearchClear = $("wordSearchClear");
+  const wordSearchEmpty = $("wordSearchEmpty");
   const HINT_KEY = "liam-words-swipe-hint";
 
   function showScreen(home) {
@@ -66,9 +71,28 @@
     return picture;
   }
 
-  function buildGrid() {
-    wordGrid.innerHTML = "";
+  function filteredWords() {
+    const q = ((wordSearchInput && wordSearchInput.value) || "").trim().toLowerCase();
+    if (!q) return WORDS.slice();
+    const prefix = [];
+    const contains = [];
     WORDS.forEach((w) => {
+      const label = String(w.label || "").toLowerCase();
+      const id = String(w.id || "").toLowerCase();
+      if (label.startsWith(q) || id.startsWith(q)) prefix.push(w);
+      else if (label.includes(q) || id.includes(q)) contains.push(w);
+    });
+    return prefix.concat(contains);
+  }
+
+  function buildGrid() {
+    const list = filteredWords();
+    const hasQuery = !!((wordSearchInput && wordSearchInput.value) || "").trim();
+    if (wordSearchClear) wordSearchClear.hidden = !hasQuery;
+    if (wordSearchEmpty) wordSearchEmpty.hidden = list.length > 0;
+    wordGrid.hidden = list.length === 0;
+    wordGrid.innerHTML = "";
+    list.forEach((w) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "word-tile";
@@ -143,7 +167,7 @@
   }
 
   function goNext() {
-    if (step < 2) {
+    if (step < LAST_STEP) {
       stopSpeech();
       step += 1;
       renderStep();
@@ -160,8 +184,7 @@
 
     // Panels
     $("step-picture").hidden = step !== 0;
-    $("step-say").hidden = step !== 1;
-    $("step-auslan").hidden = step !== 2;
+    $("step-auslan").hidden = step !== LAST_STEP;
 
     // Dots
     progressDots.querySelectorAll(".dot").forEach((d) => {
@@ -170,42 +193,24 @@
       d.classList.toggle("done", s < step);
     });
 
-    stepChip.textContent = `${step + 1} / 3`;
+    stepChip.textContent = `${step + 1} / ${LAST_STEP + 1}`;
 
-    // Picture
+    // Picture + Say it
     const pictureArt = $("pictureArt");
     pictureArt.replaceChildren(createWordArt(w.id, 512));
     $("pictureWord").textContent = w.label;
 
-    // Say
-    $("sayWord").textContent = w.label;
-    const chunksEl = $("chunks");
-    chunksEl.innerHTML = "";
-    w.chunks.forEach((c, i) => {
-      if (i > 0) {
-        const plus = document.createElement("span");
-        plus.className = "plus";
-        plus.textContent = "+";
-        plus.setAttribute("aria-hidden", "true");
-        chunksEl.appendChild(plus);
-      }
-      const span = document.createElement("span");
-      span.className = "chunk";
-      span.textContent = c;
-      chunksEl.appendChild(span);
-    });
-
     // Auslan — bundled Signbank video, played inside the app
     $("auslanWord").textContent = w.label;
-    if (step === 2) loadSignVideo(w);
+    if (step === LAST_STEP) loadSignVideo(w);
     else stopSignVideo();
 
     prevBtn.disabled = step === 0;
-    nextBtn.textContent = step === 2 ? "Done" : "Next";
+    nextBtn.textContent = step === LAST_STEP ? "Done" : "Next";
     prevBtn.setAttribute("aria-label", "Previous step");
     nextBtn.setAttribute(
       "aria-label",
-      step === 2 ? "Done, back to words" : "Next step"
+      step === LAST_STEP ? "Done, back to words" : "Next step"
     );
   }
 
@@ -370,7 +375,22 @@
   backBtn.addEventListener("click", goHome);
   prevBtn.addEventListener("click", goPrev);
   nextBtn.addEventListener("click", goNext);
-  speakBtn.addEventListener("click", speakWord);
+  if (speakBtn) speakBtn.addEventListener("click", speakWord);
+  if (wordSearch) {
+    wordSearch.addEventListener("submit", (e) => e.preventDefault());
+  }
+  if (wordSearchInput) {
+    wordSearchInput.addEventListener("input", buildGrid);
+  }
+  if (wordSearchClear) {
+    wordSearchClear.addEventListener("click", () => {
+      if (wordSearchInput) {
+        wordSearchInput.value = "";
+        wordSearchInput.focus();
+      }
+      buildGrid();
+    });
+  }
   if (signVideoWrap) {
     signVideoWrap.addEventListener("click", replaySignVideo);
   }
@@ -483,7 +503,7 @@
         }
       }
     });
-    if (peekStep >= 0 && peekStep <= 2) {
+    if (peekStep >= 0 && peekStep <= LAST_STEP) {
       const peek = panelFor(peekStep);
       if (peek) {
         peek.hidden = false;
@@ -502,7 +522,7 @@
     const width = Math.max(1, (stepStage && stepStage.clientWidth) || 300);
     const cur = panelFor(step);
     const peekStep = x < 0 ? step + 1 : step - 1;
-    const peek = peekStep >= 0 && peekStep <= 2 ? panelFor(peekStep) : null;
+    const peek = peekStep >= 0 && peekStep <= LAST_STEP ? panelFor(peekStep) : null;
     const ms = reducedMotion ? 0 : SPRING_MS;
     if (cur && !reducedMotion) {
       cur.style.transition =
@@ -522,8 +542,7 @@
       resetPanelStyles();
       if (currentWord) {
         $("step-picture").hidden = step !== 0;
-        $("step-say").hidden = step !== 1;
-        $("step-auslan").hidden = step !== 2;
+        $("step-auslan").hidden = step !== LAST_STEP;
       }
       swipeBusy = false;
     });
@@ -533,7 +552,7 @@
     const width = Math.max(1, (stepStage && stepStage.clientWidth) || 300);
     const cur = panelFor(step);
     const nextStep = step + dir;
-    const peek = nextStep >= 0 && nextStep <= 2 ? panelFor(nextStep) : null;
+    const peek = nextStep >= 0 && nextStep <= LAST_STEP ? panelFor(nextStep) : null;
     const ms = reducedMotion ? 0 : ANIM_MS;
     const endX = dir > 0 ? -width : width;
     const rot = dir > 0 ? -8 : 8;

@@ -15,3 +15,6 @@ android/app/src/main/assets/public/config.local.js
 
 # Local SDK path
 android/local.properties
+
+# Local signed APKs (do not commit)
+apk-builds/
