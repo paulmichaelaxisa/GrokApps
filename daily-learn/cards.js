@@ -24,7 +24,7 @@
   }
 
   // ---------- validation ----------
-  function shapeOf(v) { return (global.DLAnim && v && global.DLAnim.shapeFor(v)) || undefined; }
+  function shapeOf(v) { return (global.DLAnim && v) ? global.DLAnim.shapeFor(v) : undefined; }
   function validateQuiz(q) {
     if (!q || typeof q !== "object") return null;
     var question = s(q.q || q.question, 220);
@@ -111,14 +111,14 @@
       var order = shuffle(q.choices.map(function (_, i) { return i; }));
       return { type: "quiz", q: q.q, choices: order.map(function (i) { return q.choices[i]; }), correct: order.indexOf(q.correct), why: q.why };
     });
-    return { v: 2, id: t.id, emoji: t.emoji, title: t.title, blurb: t.blurb, sections: sections, boss: boss, legacy: true };
+    return { v: 2, id: t.id, emoji: t.emoji, shape: shapeOf(t.shape || t.emoji) || "lightbulb", title: t.title, blurb: t.blurb, sections: sections, boss: boss, legacy: true };
   }
 
   /** Returns {ok, topic, warnings[]} — topic always v2 shape when ok. */
   function normalizeTopic(raw) {
     var warnings = [];
     if (!raw || typeof raw !== "object") return { ok: false, error: "not an object" };
-    var title = s(raw.title, 70), emoji = s(raw.emoji, 12) || "\uD83D\uDCA1";
+    var title = s(raw.title, 70), emoji = s(raw.emoji, 12), topicShape = shapeOf(raw.shape || raw.emoji) || "lightbulb";
     if (!title) return { ok: false, error: "missing title" };
     if (!Array.isArray(raw.sections) || !raw.sections.length) return { ok: false, error: "missing sections" };
     var src = raw;
@@ -148,7 +148,7 @@
     var id = s(raw.id, 60).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
     return {
       ok: true, warnings: warnings,
-      topic: { v: 2, id: id, emoji: emoji, title: title, blurb: s(raw.blurb, 120) || "", sections: sections, boss: boss, legacy: !!src.legacy }
+      topic: { v: 2, id: id, emoji: emoji, shape: topicShape, title: title, blurb: s(raw.blurb, 120) || "", sections: sections, boss: boss, legacy: !!src.legacy }
     };
   }
 
@@ -194,8 +194,9 @@
     try { if (navigator.vibrate) navigator.vibrate(HAPTIC[kind] || 8); } catch (e) {}
   }
   function glyphHTML(shape, tone, size) {
-    var shp = global.DLAnim && global.DLAnim.shapeFor(shape);
-    return shp ? global.DLAnim.shapeSvg(shp, tone, size) : "";
+    if (!global.DLAnim || !global.DLAnim.shapeSvg) return "";
+    var shp = global.DLAnim.shapeFor(shape || "question") || "question";
+    return global.DLAnim.shapeSvg(shp, tone, size);
   }
   function reduced() { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
   function ordinal(n) { return n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"); }
@@ -282,7 +283,7 @@
     front.appendChild(h("span", "eyebrow", "Think first"));
     front.appendChild(h("p", "dl-flip-prompt", card.prompt));
     var disc = h("div", "dl-flip-disc");
-    disc.innerHTML = glyphHTML(card.shape || "lightbulb", "highlight", 64) || '<span class="dl-flip-emoji">?</span>';
+    disc.innerHTML = glyphHTML(card.shape || "lightbulb", "highlight", 64);
     front.appendChild(disc);
     var chip = h("span", "dl-reveal-chip");
     chip.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 8V3.5a1.2 1.2 0 0 1 2.4 0V7l3 .7a1.6 1.6 0 0 1 1.2 1.8l-.5 3.2a1.6 1.6 0 0 1-1.6 1.3H7.4a1.6 1.6 0 0 1-1.3-.7L3.8 10a1.1 1.1 0 0 1 1.7-1.4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Tap to reveal';

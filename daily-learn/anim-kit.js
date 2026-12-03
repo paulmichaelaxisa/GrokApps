@@ -16,7 +16,10 @@
   // Semantic roles (Remy's explainer palette). Theme decides the actual colour.
   var TONES = ["neutral", "highlight", "input", "output", "good", "bad", "emphasis"];
   var COLOR_TO_TONE = { blue: "input", teal: "output", green: "good", red: "bad", purple: "highlight", pink: "highlight", yellow: "emphasis", orange: "emphasis", gray: "neutral" };
-  var SHAPES = ["coin_single", "circle", "box", "pill", "person", "document", "gear", "database", "cloud", "lightbulb", "clock", "coin", "book", "server", "globe", "phone", "seed"];
+  var MAP = global.DL_EX_MAP || { canonical: [], aliases: {}, emoji_to_sprite: {} };
+  var SHAPES = (MAP.canonical && MAP.canonical.length) ? MAP.canonical.slice() : ["coin_single", "circle", "box", "pill", "person", "document", "gear", "database", "cloud", "lightbulb", "clock", "coin", "book", "server", "globe", "phone", "seed"];
+  var ALIASES = MAP.aliases || {};
+  var DRAW_SHAPES = ["panel", "bar", "dot", "text"];
   var ROLES = ["in", "process", "out"];
 
   function str(v, max) {
@@ -42,26 +45,117 @@
     return null;
   }
 
+  var IMAGE_KEYS = { image: 1, img: 1, src: 1, url: 1, href: 1, photo: 1, picture: 1, poster: 1, background: 1, backgroundimage: 1, background_image: 1, thumbnail: 1, media: 1, artwork: 1 };
+  function looksLikeImage(s) {
+    if (typeof s !== "string") return false;
+    var x = s.trim();
+    if (!x) return false;
+    if (/<img\b/i.test(x)) return true;
+    if (/background(?:-image)?\s*:/i.test(x)) return true;
+    if (/\burl\s*\(/i.test(x)) return true;
+    if (/^(https?:)?\/\//i.test(x) || /^data:image\b/i.test(x) || /^blob:/i.test(x) || /^file:/i.test(x)) return true;
+    if (/\.(png|jpe?g|gif|webp|svg|avif|bmp|ico)(\?|#|$)/i.test(x) && /[\/:\\]/.test(x)) return true;
+    if (/\bsrc\s*=|\bhref\s*=\s*['"]?(?:https?:|data:image|\/\/)/i.test(x)) return true;
+    return false;
+  }
+  function stripImages(value, path) {
+    if (value == null) return value;
+    if (typeof value === "string") {
+      if (looksLikeImage(value)) {
+        logSprite("stripped image from " + (path || "scene"), value.slice(0, 160));
+        return "";
+      }
+      return value;
+    }
+    if (Array.isArray(value)) {
+      return value.map(function (v, i) { return stripImages(v, (path || "scene") + "[" + i + "]"); });
+    }
+    if (typeof value === "object") {
+      var out = {};
+      Object.keys(value).forEach(function (k) {
+        if (IMAGE_KEYS[k] || IMAGE_KEYS[String(k).toLowerCase()]) {
+          logSprite("stripped image field " + k, value[k]);
+          return;
+        }
+        out[k] = stripImages(value[k], (path || "scene") + "." + k);
+      });
+      return out;
+    }
+    return value;
+  }
+  function normKey(s) { return String(s || "").replace(/[\uFE0F\uFE0E]/g, "").trim(); }
+  var EMOJI_NORM = {};
+  (function buildEmojiNorm() {
+    var m = (MAP && MAP.emoji_to_sprite) || {};
+    Object.keys(m).forEach(function (k) { EMOJI_NORM[k] = m[k]; EMOJI_NORM[normKey(k)] = m[k]; });
+  })();
+  function itemHadVisual(it) {
+    if (!it || typeof it !== "object") return false;
+    var keys = ["shape", "icon", "image", "img", "src", "url", "href", "photo", "picture", "poster", "background", "backgroundImage", "background_image", "thumbnail", "media", "artwork"];
+    return keys.some(function (k) { return !!it[k]; });
+  }
+  function logSprite(msg, raw) {
+    try { console.warn("[Daily Learn] " + msg + (raw !== undefined && raw !== "" ? ": " + raw : "")); } catch (e) {}
+  }
+  function isSprite(id) { return !!id && SHAPES.indexOf(id) >= 0; }
+  /** Map an emoji, alias, or sprite id to a canonical sprite id. Unknown → "question" (and log). Empty → "". */
+  function resolveShape(v, opts) {
+    opts = opts || {};
+    if (v == null || v === "") return opts.fallback || "";
+    if (looksLikeImage(v)) {
+      logSprite("image value used as shape, falling back to question", String(v).slice(0, 160));
+      return "question";
+    }
+    var raw = String(v).trim();
+    var low = raw.toLowerCase().replace(/^ex-/, "");
+    if (SHAPES.indexOf(low) >= 0) return low;
+    if (ALIASES[low]) return ALIASES[low];
+    if (DRAW_SHAPES.indexOf(low) >= 0) return low;
+    var nk = normKey(raw);
+    if (EMOJI_NORM[raw]) return EMOJI_NORM[raw];
+    if (EMOJI_NORM[nk]) return EMOJI_NORM[nk];
+    var chars = Array.from(nk), i, sub;
+    for (i = Math.min(chars.length, 8); i >= 1; i--) {
+      sub = chars.slice(0, i).join("");
+      if (EMOJI_NORM[sub]) return EMOJI_NORM[sub];
+    }
+    var keys = Object.keys(EMOJI_NORM);
+    for (i = 0; i < keys.length; i++) {
+      if (keys[i] && keys[i].length > 0 && nk.indexOf(keys[i]) >= 0) return EMOJI_NORM[keys[i]];
+    }
+    if (!opts.silent) logSprite("no sprite for", raw);
+    return opts.fallback !== undefined ? opts.fallback : "question";
+  }
+  function resolveParticle(v) {
+    if (!v) return "";
+    if (looksLikeImage(v)) { logSprite("stripped image particle", String(v).slice(0, 160)); return ""; }
+    var sh = resolveShape(v, { fallback: "", silent: true });
+    if (isSprite(sh)) return sh;
+    if (/[\u0080-\uFFFF]/.test(String(v))) logSprite("no sprite for particle", v);
+    return "";
+  }
+
   function validate(raw) {
     if (!raw || typeof raw !== "object") return { ok: false, error: "scene not an object" };
+    var rawItems = Array.isArray(raw.items) ? raw.items.slice() : [];
+    raw = stripImages(raw);
     var kind = String(raw.kind || "").toLowerCase().trim();
     if (!KINDS[kind]) return { ok: false, error: "unknown kind " + kind };
     var lim = KINDS[kind];
     if (!Array.isArray(raw.items)) return { ok: false, error: "items missing" };
     var items = [];
-    raw.items.forEach(function (it) {
+    raw.items.forEach(function (it, ix) {
       if (!it || typeof it !== "object") return;
       var label = str(it.label, 34);
       if (!label) return;
-      var o = { label: label, icon: iconStr(it.icon), sub: str(it.sub, 40) };
+      var o = { label: label, sub: str(it.sub, 40) };
       var v = num(it.value);
       if (v !== null) o.value = Math.max(-1e9, Math.min(1e9, v));
       if (TONES.indexOf(it.tone) >= 0) o.tone = it.tone;
       else if (TONES.indexOf(it.role) >= 0) o.tone = it.role;
       else if (COLOR_TO_TONE[it.color]) o.tone = COLOR_TO_TONE[it.color];
-      var shp = String(it.shape || "").toLowerCase().replace(/^ex-/, "");
-      if (SHAPES.indexOf(shp) >= 0) o.shape = shp;
-      else if (o.icon && EMOJI_TO_SHAPE[o.icon.replace(/\uFE0F/g, "")]) o.shape = EMOJI_TO_SHAPE[o.icon.replace(/\uFE0F/g, "")];
+      if (it.shape || it.icon) o.shape = resolveShape(it.shape || it.icon);
+      else if (itemHadVisual(rawItems[ix])) o.shape = "question";
       if (ROLES.indexOf(it.role) >= 0) o.role = it.role;
       items.push(o);
     });
@@ -93,7 +187,7 @@
     var scene = {
       kind: kind, items: items, steps: steps,
       title: str(raw.title, 48),
-      particle: iconStr(raw.particle) || "",
+      particle: resolveParticle(raw.particle),
       unit: str(raw.unit || (raw.items[0] && raw.items[0].unit), 6),
       unitPos: (raw.unitPos || (raw.items[0] && raw.items[0].unitPos)) === "after" ? "after" : "before",
       shape: raw.shape === "pyramid" ? "pyramid" : "flat"
@@ -135,16 +229,6 @@
     }
   }
 
-  // Common emoji that have a matching line sprite in Remy's kit: prefer the sprite (keeps the explainer on-style).
-  var EMOJI_TO_SHAPE = {
-    "\uD83D\uDCC4": "document", "\uD83D\uDCC3": "document", "\uD83D\uDCDD": "document", "\uD83D\uDCDC": "document",
-    "\u2699": "gear", "\uD83D\uDCA1": "lightbulb", "\u23F0": "clock", "\uD83D\uDD52": "clock", "\u23F1": "clock", "\u231B": "clock",
-    "\uD83D\uDCD6": "book", "\uD83D\uDCDA": "book", "\uD83D\uDCD5": "book", "\uD83D\uDDA5": "server", "\uD83D\uDCBB": "server",
-    "\uD83C\uDF0D": "globe", "\uD83C\uDF0E": "globe", "\uD83C\uDF0F": "globe", "\uD83C\uDF10": "globe",
-    "\uD83D\uDCF1": "phone", "\u2601": "cloud", "\uD83C\uDF31": "seed", "\uD83D\uDCB0": "coin", "\uD83E\uDE99": "coin_single",
-    "\uD83D\uDC64": "person", "\uD83E\uDDD1": "person", "\uD83D\uDC69": "person", "\uD83D\uDC68": "person", "\uD83D\uDDC4": "database", "\uD83D\uDCBE": "database", "\uD83D\uDCE6": "box",
-    "\uD83D\uDCD1": "document", "\uD83E\uDDFE": "document", "\uD83D\uDCCB": "document", "\u2709": "document", "\uD83D\uDCE8": "document", "\uD83D\uDDC2": "document", "\uD83D\uDCC1": "document", "\uD83D\uDCC2": "document", "\uD83D\uDCD7": "book", "\uD83D\uDCD8": "book", "\uD83D\uDCD9": "book", "\uD83D\uDCD3": "book", "\uD83D\uDCD4": "book", "\uD83D\uDCD2": "book", "\uD83D\uDD27": "gear", "\uD83D\uDEE0": "gear", "\uD83D\uDD29": "gear", "\u23F3": "clock", "\u23F2": "clock", "\uD83D\uDD50": "clock", "\uD83D\uDCC5": "clock", "\uD83D\uDDD3": "clock", "\uD83C\uDF27": "cloud", "\u26C5": "cloud", "\uD83C\uDF25": "cloud", "\uD83C\uDF26": "cloud", "\uD83C\uDF2B": "cloud", "\uD83C\uDF30": "seed", "\uD83E\uDED8": "seed", "\uD83C\uDF3E": "seed", "\uD83D\uDCB5": "coin_single", "\uD83D\uDCB2": "coin_single", "\uD83D\uDCB8": "coin_single", "\uD83D\uDCB3": "coin_single", "\uD83D\uDC65": "person", "\uD83D\uDC76": "person", "\uD83E\uDDD2": "person", "\uD83D\uDC67": "person", "\uD83D\uDC66": "person", "\uD83E\uDDD3": "person", "\uD83D\uDC74": "person", "\uD83D\uDC75": "person", "\uD83D\uDE4B": "person", "\uD83E\uDDCD": "person", "\uD83D\uDC64": "person", "\u2328": "server", "\uD83D\uDDB1": "server", "\uD83D\uDCF2": "phone", "\uD83D\uDCDE": "phone", "\u260E": "phone", "\uD83D\uDDC3": "database", "\uD83D\uDCBF": "database", "\uD83D\uDCC0": "database", "\uD83C\uDF81": "box", "\uD83D\uDDF3": "box", "\uD83E\uDDF1": "box", "\uD83D\uDD35": "circle", "\u26AA": "circle", "\uD83D\uDFE3": "circle", "\u2B55": "circle", "\uD83D\uDC8A": "pill", "\uD83E\uDDE0": "lightbulb", "\uD83D\uDD26": "lightbulb", "\uD83C\uDF10": "globe", "\uD83D\uDDFA": "globe"
-  };
   function assignTones(scene) {
     var it = scene.items, n = it.length, k = scene.kind;
     var hl = 0;
@@ -180,16 +264,16 @@
     d.innerHTML = src;
     document.body.insertBefore(d, document.body.firstChild);
   }
-  // Draw an item's visual: a sprite shape (preferred) or a tinted disc with an emoji / number.
+  // Draw an item's visual: a sprite shape (preferred) or a tinted disc with a number. Never emoji.
   function glyph(parent, x, y, it, r, fallbackText) {
-    if (it.shape && global.DL_EX_SPRITE) {
-      var u = el("use", { href: "#ex-" + it.shape, x: x - r * 1.15, y: y - r * 1.15, width: r * 2.3, height: r * 2.3, style: toneStyle(it), "class": "ak-shape" }, parent);
-      u.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "#ex-" + it.shape);
+    var sh = isSprite(it && it.shape) ? it.shape : "";
+    if (sh && global.DL_EX_SPRITE) {
+      var u = el("use", { href: "#ex-" + sh, x: x - r * 1.15, y: y - r * 1.15, width: r * 2.3, height: r * 2.3, style: toneStyle(it), "class": "ak-shape" }, parent);
+      u.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "#ex-" + sh);
       return u;
     }
     el("circle", { cx: x, cy: y, r: r, "class": "ak-disc", style: toneStyle(it) }, parent);
-    if (it.icon) icon(parent, x, y, it.icon, r * 0.95);
-    else if (fallbackText) label(parent, x, y + r * 0.28, fallbackText, { size: r * 0.8, weight: 700 });
+    if (fallbackText) label(parent, x, y + r * 0.28, fallbackText, { size: r * 0.8, weight: 700 });
   }
 
   // ---------- SVG helpers ----------
@@ -283,7 +367,7 @@
       }
       beats.push({ els: beatEls, path: i > 0 ? paths[paths.length - 1] : null });
     });
-    return { beats: beats, flowPaths: paths, particle: scene.particle || scene.items[0].icon || "\u25CF" };
+    return { beats: beats, flowPaths: paths, particle: scene.particle || "" };
   }
 
   function buildCycle(svg, scene) {
@@ -331,9 +415,8 @@
       var x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
       var g = group(boxes, "ak-box ak-drop", x, y);
       el("rect", { x: 0, y: 0, width: bw, height: bh, rx: bh / 2, "class": "ak-card", style: toneStyle(it) }, g);
-      var hasG = it.shape || it.icon;
+      var hasG = !!it.shape;
       if (it.shape) glyph(g, 20, bh / 2, it, 10);
-      else if (it.icon) icon(g, 20, bh / 2, it.icon, 16);
       var tl = label(g, hasG ? 38 : 16, bh / 2 + 4, it.label, { size: 11.5, chars: 22, anchor: "start" });
       if (wrap(it.label, 22).length > 1) tl.setAttribute("y", bh / 2 - 2);
       var els = [g.parentNode];
@@ -359,8 +442,8 @@
       var rect = el("rect", { x: x - bw / 2, y: base, width: bw, height: 0, rx: 6, "class": "ak-barfill", style: toneStyle(it) }, g);
       var val = el("text", { x: x, y: base - 6, "text-anchor": "middle", "font-size": 13, "font-weight": 700, "class": "ak-label ak-val" }, g);
       val.textContent = fmtValue(0, scene);
-      if (it.shape) glyph(g, x, base + 15, it, 8); else if (it.icon) icon(g, x, base + 15, it.icon, 14);
-      label(g, x, base + (it.icon || it.shape ? 36 : 17), it.label, { size: 11, chars: Math.max(8, Math.floor(gap / 6.5)) });
+      if (it.shape) glyph(g, x, base + 15, it, 8);
+      label(g, x, base + (it.shape ? 36 : 17), it.label, { size: 11, chars: Math.max(8, Math.floor(gap / 6.5)) });
       beats.push({ els: [g], bar: { rect: rect, val: val, h: h, base: base, value: it.value } });
     });
     return { beats: beats };
@@ -407,8 +490,8 @@
       el("line", { x1: 0, y1: up ? -9 : 9, x2: 0, y2: up ? -26 : 26, "class": "ak-tick" }, g);
       var ty = up ? -84 : 34;
       el("rect", { x: -50, y: ty, width: 100, height: 52, rx: 12, "class": "ak-card", style: toneStyle(it) }, g);
-      var hasG2 = it.shape || it.icon;
-      if (it.shape) glyph(g, -33, ty + 26, it, 9); else if (it.icon) icon(g, -33, ty + 26, it.icon, 16);
+      var hasG2 = !!it.shape;
+      if (it.shape) glyph(g, -33, ty + 26, it, 9);
       label(g, hasG2 ? 9 : 0, ty + 23, it.label, { size: 10.5, chars: hasG2 ? 11 : 15 });
       if (it.sub) label(g, 0, up ? -100 : 104, it.sub, { size: 11, chars: 16, cls: "ak-date", weight: 700 });
       beats.push({ els: [g.parentNode], marker: (x - x0) / (x1 - x0) });
@@ -424,8 +507,8 @@
     var col = function (k, n) { return n === 1 ? cy : 34 + (k * (150 / (n - 1))); };
     var hub = group(nodes, "ak-process", cx, cy);
     var pItem = proc || { tone: "highlight", shape: "gear" };
-    if (pItem.shape) glyph(hub, 0, 0, pItem, 32);
-    else { el("circle", { r: 34, "class": "ak-disc ak-proc", style: toneStyle(pItem) }, hub); icon(hub, 0, 0, pItem.icon || "\u2699\uFE0F", 30); }
+    if (!pItem.shape) pItem = Object.assign({}, pItem, { shape: "gear" });
+    glyph(hub, 0, 0, pItem, 32);
     if (proc) label(hub, 0, 52, proc.label, { size: 12, chars: 16 });
     var idx = 0;
     ins.forEach(function (it, k) {
@@ -435,7 +518,7 @@
       label(g, 0, 33, it.label, { size: 11, chars: 12 });
       var p = el("path", { d: "M" + (x + 20) + " " + y + " C" + (x + 70) + " " + y + " " + (cx - 70) + " " + cy + " " + (cx - 36) + " " + cy, "class": "ak-line ak-faint", fill: "none" }, links);
       p.parentNode.removeChild(p); var lg = el("g", { "class": "ak-el" }, links); lg.appendChild(p);
-      beats.push({ els: [g.parentNode, lg], into: { path: p, icon: it.icon || "\u25CF" } });
+      beats.push({ els: [g.parentNode, lg], into: { path: p, icon: it.shape || scene.particle || "" } });
       idx++;
     });
     beats.push({ els: [hub.parentNode], spin: hub });
@@ -446,7 +529,7 @@
       label(g, 0, 33, it.label, { size: 11, chars: 12 });
       var p = el("path", { d: "M" + (cx + 36) + " " + cy + " C" + (cx + 70) + " " + cy + " " + (x - 70) + " " + y + " " + (x - 22) + " " + y, "class": "ak-line ak-faint", fill: "none" }, links);
       p.parentNode.removeChild(p); var lg = el("g", { "class": "ak-el" }, links); lg.appendChild(p);
-      beats.push({ els: [lg, g.parentNode], outof: { path: p, icon: it.icon || "\u25CF" } });
+      beats.push({ els: [lg, g.parentNode], outof: { path: p, icon: it.shape || scene.particle || "" } });
       idx++;
     });
     return { beats: beats, transform: true };
@@ -459,7 +542,7 @@
       var x = (W - w) / 2, y = base - (i + 1) * lh;
       var g = group(svg, "ak-layer ak-fall", x, y);
       el("rect", { x: 0, y: 1, width: w, height: lh - 4, rx: 12, "class": "ak-card", style: toneStyle(it) }, g);
-      if (it.shape) glyph(g, 20, lh / 2, it, Math.min(11, lh * 0.3)); else if (it.icon) icon(g, 20, lh / 2, it.icon, Math.min(18, lh * 0.55));
+      if (it.shape) glyph(g, 20, lh / 2, it, Math.min(11, lh * 0.3));
       label(g, w / 2, lh / 2 + 4, it.label + (it.sub ? " \u00b7 " + it.sub : ""), { size: Math.min(12, lh * 0.36), chars: Math.floor(w / 7) });
       beats.push({ els: [g.parentNode] });
     });
@@ -613,7 +696,11 @@
       if (marker) return marker;
       marker = el("g", { "class": "ak-marker" }, fx);
       el("circle", { r: 10, "class": "ak-marker-disc" }, marker);
-      icon(marker, 0, 0, scene.particle || "\u23F1\uFE0F", 12);
+      (function () {
+        var msh = isSprite(scene.particle) ? scene.particle : "clock";
+        var u = el("use", { href: "#ex-" + msh, x: -9, y: -9, width: 18, height: 18, style: toneStyle({ tone: "emphasis" }) }, marker);
+        u.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "#ex-" + msh);
+      })();
       marker._p = 0;
       return marker;
     }
@@ -631,14 +718,21 @@
       };
       requestAnimationFrame(f);
     }
-    function token(glyphText, size, tone) {
-      if (glyphText && scene.particle) { var t = icon(fx, 0, 0, glyphText, size || 13); t.classList.add("ak-particle"); return t; }
-      var c = el("circle", { r: 6, "class": "ak-particle ak-token", style: toneStyle({ tone: tone || "emphasis" }) }, fx);
-      return c;
+    function token(shape, size, tone) {
+      var g = el("g", { "class": "ak-particle" }, fx);
+      var sh = isSprite(shape) ? shape : "";
+      if (sh && global.DL_EX_SPRITE) {
+        var sz = size || 16;
+        var u = el("use", { href: "#ex-" + sh, x: -sz / 2, y: -sz / 2, width: sz, height: sz, style: toneStyle({ tone: tone || "emphasis" }) }, g);
+        u.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "#ex-" + sh);
+      } else {
+        el("circle", { r: 6, "class": "ak-token", style: toneStyle({ tone: tone || "emphasis" }) }, g);
+      }
+      return g;
     }
     function shoot(path, glyphText, dur, count, size, tone) {
       for (var k = 0; k < count; k++) {
-        var g = token(scene.particle ? glyphText : null, size, tone);
+        var g = token(scene.particle ? (isSprite(glyphText) ? glyphText : scene.particle) : null, size, tone);
         particles.push({ g: g, path: path, len: path.getTotalLength(), t0: performance.now() + k * 220, dur: dur, once: true });
       }
       loop();
@@ -807,13 +901,18 @@
   // HTML helper for cards: an inline sprite glyph (<svg><use>) tinted by tone role.
   function shapeSvg(shape, tone, size) {
     ensureSprite();
+    var sh = isSprite(shape) ? shape : resolveShape(shape, { fallback: "question" }) || "question";
+    if (!isSprite(sh)) sh = "question";
     var t = TONES.indexOf(tone) >= 0 ? tone : "highlight";
-    return '<svg class="dl-glyph" viewBox="0 0 64 64" width="' + (size || 36) + '" height="' + (size || 36) + '" aria-hidden="true" style="--c-s:var(--ex-' + t + ');--c-f:var(--ex-' + t + '-fill)"><use href="#ex-' + shape + '"/></svg>';
+    return '<svg class="dl-glyph" viewBox="0 0 64 64" width="' + (size || 36) + '" height="' + (size || 36) + '" aria-hidden="true" style="--c-s:var(--ex-' + t + ');--c-f:var(--ex-' + t + '-fill)"><use href="#ex-' + sh + '"/></svg>';
   }
   function shapeFor(v) {
-    var x = String(v || "").toLowerCase().replace(/^ex-/, "");
-    if (SHAPES.indexOf(x) >= 0) return x;
-    return EMOJI_TO_SHAPE[String(v || "").replace(/\uFE0F/g, "")] || null;
+    if (v == null || v === "") return null;
+    var sh = resolveShape(v);
+    return isSprite(sh) ? sh : "question";
   }
-  global.DLAnim = { validate: validate, mount: mount, KINDS: Object.keys(KINDS), COLORS: COLORS, SHAPES: SHAPES, shapeSvg: shapeSvg, shapeFor: shapeFor };
+  global.DLAnim = {
+    validate: validate, mount: mount, KINDS: Object.keys(KINDS), COLORS: COLORS, SHAPES: SHAPES, ALIASES: ALIASES,
+    shapeSvg: shapeSvg, shapeFor: shapeFor, resolveShape: resolveShape, looksLikeImage: looksLikeImage, stripImages: stripImages
+  };
 })(typeof window !== "undefined" ? window : this);

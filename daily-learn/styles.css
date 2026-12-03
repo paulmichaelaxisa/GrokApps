@@ -300,9 +300,27 @@ h2 { font: 600 17px/1.25 var(--font-ui); }
 .dl-step.wrongpos { border-color: var(--error); background: var(--error-soft); box-shadow: none; transition: background 200ms, border-color 200ms; }
 
 /* review later list (home) */
-.review-card h2 { display: flex; align-items: center; gap: 6px; color: var(--accent-ink); }
-.review-text { margin: 0 0 10px; font-size: 14px; color: var(--ink2); }
-.review-list li { color: var(--ink); line-height: 1.35; }
+.review-card { padding: 16px; }
+.review-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; }
+.review-title { display: flex; align-items: center; gap: 8px; margin: 0; font: 700 17px/1.2 var(--font-ui); color: var(--accent-ink); }
+.review-title svg { flex: none; display: block; }
+.review-badge { box-sizing: border-box; height: 24px; min-width: 24px; padding: 0 7px; border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-ink); font: 700 13px/24px var(--font-ui); font-variant-numeric: tabular-nums; text-align: center; }
+.review-badge.tick { animation: reviewTick 180ms var(--ease-spring); }
+@keyframes reviewTick { from { transform: scale(.85); } to { transform: scale(1); } }
+.review-rule { margin: 8px 0 4px; font: 400 13px/1.4 var(--font-ui); color: var(--ink2); }
+.review-rows { list-style: none; margin: 0; padding: 0; }
+.review-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); }
+.review-row:first-child { border-top: 0; padding-top: 8px; }
+.review-ico { width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft); display: grid; place-items: center; --c-s: var(--accent-ink); --c-f: color-mix(in srgb, var(--accent) 28%, transparent); }
+.review-ico .dl-glyph { display: block; }
+.review-q { font: 600 14px/1.3 var(--font-ui); color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.review-topic { margin-top: 2px; font: 500 12px/1.3 var(--font-ui); color: var(--ink3); }
+.review-chip { align-self: center; height: 22px; padding: 0 8px; border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-ink); font: 700 12px/22px var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.review-more { margin: 6px 0 0; font: 600 13px/1.3 var(--font-ui); color: var(--ink2); }
+.review-empty { text-align: center; padding: 6px 8px 2px; }
+.review-lumi { width: 88px; height: auto; display: block; margin: 10px auto 12px; }
+.review-empty h3 { margin: 0 0 6px; font: 600 16px/1.3 var(--font-ui); color: var(--ink); }
+.review-empty p { margin: 0; font: 400 13px/1.4 var(--font-ui); color: var(--ink2); }
 .review-hint { color: var(--accent-ink) !important; font-weight: 600; }
 
 /* done */

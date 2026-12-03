@@ -1,5 +1,5 @@
 /* Daily Learn — offline shell */
-const CACHE = "daily-learn-v12-2.0.1";
+const CACHE = "daily-learn-v13-2.0.2";
 const SHELL = [
   "./", "./index.html", "./fonts.css", "./fonts/fraunces-600-700.woff2", "./fonts/inter.woff2", "./theme.css", "./styles.css", "./anim-kit.css",
   "./theme.js", "./anim-kit.js", "./game.js", "./review.js", "./cards.js", "./ai.js", "./app.js", "./content.js", "./config.js",

@@ -239,19 +239,81 @@
     return h("span", "badge-emoji", "\uD83C\uDFC5");
   }
 
+  var reviewPrevCount = null;
+  function topicShapeFor(it) {
+    var A = window.DLAnim;
+    var resolve = function (v) { return (A && A.shapeFor && v) ? A.shapeFor(v) : null; };
+    var s = resolve(it && it.topicShape);
+    if (s) return s;
+    if (S && S.topic && it && (S.topic.id === it.topicId || S.topic.title === it.topicTitle)) {
+      s = resolve(S.topic.shape || S.topic.emoji); if (s) return s;
+    }
+    var topics = window.DL_V2_TOPICS || [];
+    for (var i = 0; i < topics.length; i++) {
+      var tpc = topics[i];
+      if (it && (tpc.id === it.topicId || tpc.title === it.topicTitle)) {
+        s = resolve(tpc.shape || tpc.emoji); if (s) return s;
+      }
+    }
+    return "question";
+  }
   function renderReview() {
     var box = $("#reviewCard"); if (!box || !window.DLReview) return;
     var n = window.DLReview.count();
-    box.hidden = n === 0;
-    $("#reviewCount").textContent = n + (n === 1 ? " question" : " questions");
-    $("#reviewText").textContent = "Saved from wrong answers. Up to 40% of your next boss quiz comes from here; each one clears after " + window.DLReview.CLEAR_AFTER + " right answers.";
-    var ul = $("#reviewList"); ul.innerHTML = "";
-    window.DLReview.list().slice(-5).reverse().forEach(function (it) {
-      var q = it.card.type === "order" ? it.card.prompt : it.card.q;
-      var li = h("li", null, q);
-      if (it.rights) li.appendChild(h("span", "meta", " \u00b7 " + it.rights + " of " + window.DLReview.CLEAR_AFTER + " right"));
+    var items = window.DLReview.list();
+    var clearAfter = window.DLReview.CLEAR_AFTER || 2;
+    box.hidden = false;
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", n ? ("Review later, " + n + (n === 1 ? " question" : " questions")) : "Review later, all clear");
+    box.classList.toggle("is-empty", n === 0);
+    box.innerHTML = "";
+    var head = h("div", "review-head");
+    var title = h("h2", "review-title");
+    title.innerHTML = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 2.75h10c.7 0 1.25.55 1.25 1.25v12.2l-6.25-3.7-6.25 3.7V4c0-.7.55-1.25 1.25-1.25z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg> Review later';
+    head.appendChild(title);
+    if (n > 0) {
+      var badge = h("span", "review-badge", String(n));
+      badge.setAttribute("aria-hidden", "true");
+      if (reviewPrevCount != null && n > reviewPrevCount) {
+        badge.classList.add("tick");
+        setTimeout(function () { badge.classList.remove("tick"); }, 200);
+      }
+      head.appendChild(badge);
+    }
+    box.appendChild(head);
+    reviewPrevCount = n;
+    if (n === 0) {
+      var empty = h("div", "review-empty");
+      var img = h("img", "review-lumi");
+      img.src = "art/lumi_idle.svg"; img.alt = ""; img.width = 88; img.height = 88;
+      empty.appendChild(img);
+      empty.appendChild(h("h3", null, "All clear for now"));
+      empty.appendChild(h("p", null, "Missed answers land here and come back in the next boss quiz."));
+      box.appendChild(empty);
+      return;
+    }
+    box.appendChild(h("p", "review-rule", "Missed answers come back in the next boss quiz."));
+    var ul = h("ul", "review-rows");
+    var shown = items.slice(0, 4);
+    shown.forEach(function (it) {
+      var q = it.card && it.card.type === "order" ? it.card.prompt : (it.card && it.card.q) || "";
+      var li = h("li", "review-row");
+      var ico = h("div", "review-ico");
+      ico.setAttribute("aria-hidden", "true");
+      ico.innerHTML = (window.DLAnim && window.DLAnim.shapeSvg) ? window.DLAnim.shapeSvg(topicShapeFor(it), "highlight", 22) : "";
+      var body = h("div", "review-body");
+      body.appendChild(h("div", "review-q", q));
+      body.appendChild(h("div", "review-topic", it.topicTitle || ""));
+      li.appendChild(ico);
+      li.appendChild(body);
+      if (it.rights === 1) {
+        var chip = h("span", "review-chip", it.rights + " of " + clearAfter);
+        li.appendChild(chip);
+      }
       ul.appendChild(li);
     });
+    box.appendChild(ul);
+    if (items.length > 4) box.appendChild(h("p", "review-more", "and " + (items.length - 4) + " more"));
   }
   function renderBadges() {
     renderReview();
@@ -679,7 +741,7 @@
     }
     window.DailyLearn = {
       get session() { return S; }, loadTopic: loadTopic, useOffline: useOffline, enterNode: enterNode,
-      hasKey: function () { return !!getApiKey(); }, sydneyDateISO: sydneyDateISO
+      hasKey: function () { return !!getApiKey(); }, sydneyDateISO: sydneyDateISO, renderReview: renderReview
     };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

@@ -15,14 +15,16 @@
     return t.trim();
   }
 
+  var SPRITE_IDS = ["atom", "banknote", "battery", "beaker", "book", "box", "brain", "calendar", "car", "card", "chart_down", "chart_up", "check", "circle", "clock", "cloud", "coin", "coin_single", "database", "dna", "document", "drop", "envelope", "flag", "flame", "flower", "gear", "globe", "group", "heart", "house", "key", "leaf", "lightbulb", "lightning", "lock", "magnet", "microscope", "moon", "mountain", "person", "phone", "piggy", "pill", "pin", "planet", "plug", "question", "rain", "scale", "seed", "server", "snowflake", "sun", "syringe", "thermometer", "tree", "volcano", "warning", "wave"];
+
   var SCHEMA_EXAMPLE = {
-    id: "kebab-case-slug", emoji: "one emoji", title: "short catchy title (max 6 words)", blurb: "one-line teaser",
+    id: "kebab-case-slug", shape: "leaf", title: "short catchy title (max 6 words)", blurb: "one-line teaser",
     sections: [{
       title: "section title",
       cards: [
         { type: "explain", title: "what the animation shows", text: "1-2 sentence plain summary (used if animation fails)",
-          scene: { kind: "transform", title: "optional", particle: "optional emoji that travels",
-            items: [{ label: "Sunlight", icon: "\u2600\uFE0F", role: "in", tone: "input" }, { label: "Leaf", icon: "\uD83C\uDF3F", role: "process", tone: "highlight" }, { label: "Sugar", shape: "seed", role: "out", tone: "output" }],
+          scene: { kind: "transform", title: "optional", particle: "sun",
+            items: [{ label: "Sunlight", shape: "sun", role: "in", tone: "input" }, { label: "Leaf", shape: "leaf", role: "process", tone: "highlight" }, { label: "Sugar", shape: "seed", role: "out", tone: "output" }],
             steps: [{ caption: "Sunlight hits the leaf" }, { caption: "The leaf works like a tiny kitchen" }, { caption: "Out comes sugar food" }] } },
         { type: "reveal", title: "What is X really like?", prompt: "Think of X like\u2026", reveal: "a friendly metaphor", shape: "lightbulb" },
         { type: "match", prompt: "Match each term", pairs: [{ term: "term", meaning: "short meaning" }] },
@@ -36,7 +38,7 @@
   };
 
   var KIND_GUIDE = [
-    "flow: things moving A -> B -> C (2-5 items; particle = what travels, e.g. \uD83D\uDCA7 or \uD83D\uDCB5).",
+    "flow: things moving A -> B -> C (2-5 items; particle = a sprite id for what travels, e.g. drop or coin).",
     "cycle: a loop that repeats (3-6 items; last returns to first; particle travels around).",
     "chain: cause -> effect dominoes (2-5 items, each causes the next).",
     "bars: quantities growing or compared (2-6 items, each MUST have a plain numeric value). If values are money, percent, kg, etc. ALWAYS set unit (\"$\", \"%\", \"kg\") and unitPos \"before\" ($) or \"after\" (%, kg).",
@@ -45,7 +47,7 @@
     "transform: inputs -> process -> outputs (2-6 items with role \"in\" | \"process\" | \"out\"; at most 1 process).",
     "split: one thing breaks into parts (first item = whole, rest = parts).",
     "merge: parts combine into one (last item = result).",
-    "stack: layers built bottom-up (2-6 items, first = bottom; shape \"pyramid\" optional)."
+    "stack: layers built bottom-up (2-6 items, first = bottom; scene.shape \"pyramid\" optional)."
   ];
 
   function buildPrompt(opts) {
@@ -61,12 +63,12 @@
       JSON.stringify(SCHEMA_EXAMPLE),
       "Rules:",
       "- Exactly 3 sections. Each section has 3-5 cards: usually start with an \"explain\" card, then 1-2 interactive cards (reveal, match, swipe, order; pick what fits the idea), and END with one \"quiz\" card.",
-      "- Use \"explain\" in at least 2 sections, using at least 2 DIFFERENT scene kinds across the lesson; don't make every scene a flow \u2014 pick the kind that matches the idea (numbers -> bars, change -> morph, dates -> timeline, layers -> stack, causes -> chain, loops -> cycle, ingredients -> transform). Prefer 4 items when the idea allows. For flow and cycle set particle to the thing that travels. Only use \"text\" when nothing can be animated.",
+      "- Use \"explain\" in at least 2 sections, using at least 2 DIFFERENT scene kinds across the lesson; don't make every scene a flow \u2014 pick the kind that matches the idea (numbers -> bars, change -> morph, dates -> timeline, layers -> stack, causes -> chain, loops -> cycle, ingredients -> transform). Prefer 4 items when the idea allows. For flow and cycle set particle to a sprite id (e.g. drop, coin, sun) for the thing that travels — never an emoji or image. Only use \"text\" when nothing can be animated.",
       "- Use each of match, swipe and order at least once across the lesson. reveal is for the metaphor.",
       "- Scene kinds:\n  " + KIND_GUIDE.join("\n  "),
-      "- Scene items: label max 3 words (max 14 characters for flow/morph/transform), sub optional (max 20 chars). Give each item a shape from this list whenever one fits (it matches the app's drawing style): coin, coin_single, circle, box, pill, person, document, gear, database, cloud, lightbulb, clock, book, server, globe, phone, seed. Only when none of them fits, use icon = ONE emoji instead. Optional tone from: neutral|highlight|input|output|good|bad|emphasis (meaning roles, not colours: input = things going in, output = results, good/bad = right/wrong or healthy/harmful, highlight = the ONE key thing, emphasis = the ONE moment to notice). Use highlight at most once and emphasis at most once per scene. Colour is never the only cue: the label must say what it is.",
+      "- Scene items: label max 3 words (max 14 characters for flow/morph/transform), sub optional (max 20 chars). NEVER use emoji, photos, image URLs, <img>, background-image or remote hrefs anywhere in a scene (the app only draws vector sprites, and will strip images and replace unknown icons with the question sprite). Every scene item MUST have a shape from this exact list: atom, banknote, battery, beaker, book, box, brain, calendar, car, card, chart_down, chart_up, check, circle, clock, cloud, coin, coin_single, database, dna, document, drop, envelope, flag, flame, flower, gear, globe, group, heart, house, key, leaf, lightbulb, lightning, lock, magnet, microscope, moon, mountain, person, phone, piggy, pill, pin, planet, plug, question, rain, scale, seed, server, snowflake, sun, syringe, thermometer, tree, volcano, warning, wave. Aliases also work (water or water_drop → drop, fire → flame, piggy_bank → piggy, mail or email → envelope, and others in the kit). If nothing fits, use shape “question”. Do not set an icon field. The topic itself should set shape to one id from the same list (not an emoji). particle, reveal.shape and each swipe statement's shape must also be an id from this list. Optional tone from: neutral|highlight|input|output|good|bad|emphasis (meaning roles, not colours: input = things going in, output = results, good/bad = right/wrong or healthy/harmful, highlight = the ONE key thing, emphasis = the ONE moment to notice). Use highlight at most once and emphasis at most once per scene. Colour is never the only cue: the label must say what it is.",
       "- scene.steps is REQUIRED: 3-5 steps, each caption ONE sentence, max 110 characters, in the order the animation reveals items (step 1 shows the first item(s)). The learner taps Next for each step, so each caption should explain exactly what just appeared.",
-      "- match: 3-4 pairs (term max 3 words, meaning max 10 words). swipe: 3 statements mixing true and false. order: 3-5 short steps given in the CORRECT order (the app shuffles them) plus why (one sentence). reveal and each swipe statement may take an optional shape from the same list. Every quiz, swipe statement and order needs a short why: wrong answers show it kindly and save the question for Review later.",
+      "- match: 3-4 pairs (term max 3 words, meaning max 10 words). swipe: 3 statements mixing true and false. order: 3-5 short steps given in the CORRECT order (the app shuffles them) plus why (one sentence). reveal and each swipe statement should take a shape from the same sprite list. Every quiz, swipe statement and order needs a short why: wrong answers show it kindly and save the question for Review later.",
       "- quiz: 4 choices, correct = 0-based index of the right choice; vary which index is correct.",
       "- boss: 4 quiz questions covering all sections, slightly harder, correct index varied.",
       avoid.length ? "- Do NOT repeat any of these past topics (pick something clearly different):\n  - " + avoid.join("\n  - ") : ""
