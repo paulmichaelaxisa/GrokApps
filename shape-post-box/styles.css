@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#FBEFD8;overflow:hidden;overscroll-behavior:none;touch-action:none;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#vp{position:fixed;inset:0;touch-action:none;background:#FBEFD8;overflow:hidden}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden}
+#stage.ready{visibility:visible}
+#stage img,#confetti img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+#bg{left:0;top:0}
+#boxgroup{position:absolute;will-change:transform}
+#boxgroup>*{position:absolute}
+.hole{position:absolute}
+.hole img{left:0;top:0}
+.hole .done{opacity:0;transition:opacity .2s linear}
+.hole .halo,.hole .pop{opacity:0}
+.hole .halo{transition:opacity .25s cubic-bezier(.5,1,.89,1)}
+.hole.near .halo{opacity:1}
+.hole:not(.near) .halo{transition-duration:.2s}
+.halo img{opacity:.9}
+.hole.near .halo img{animation:halo-breathe 1.6s ease-in-out infinite alternate}
+@keyframes halo-breathe{from{transform:scale(1.15);opacity:.75}to{transform:scale(1.22);opacity:.9}}
+.lid{will-change:transform}
+.shape{position:absolute;left:0;top:0;will-change:transform;touch-action:none}
+.shape img{left:0;top:0;width:100%;height:100%}
+.shape.idle img{animation:breathe 3s cubic-bezier(.65,0,.35,1) infinite;animation-delay:var(--d,0ms)}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.sshadow{left:0;top:0;will-change:transform,opacity}
+#hand,#tapring{z-index:70;opacity:0;will-change:transform,opacity;left:0;top:0}
+#confetti{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:100}
+@media (prefers-reduced-motion:reduce){
+  .shape.idle img{animation:none}
+  .hole.near .halo img{animation:none}
+}
+/* parent gate (adult only) */
+#gate{position:fixed;right:0;top:0;width:120px;height:120px;z-index:200;touch-action:none;display:none}
+#gate.on{display:block}
+#gate svg{position:absolute;right:12px;top:12px;width:96px;height:96px;opacity:0;pointer-events:none;transition:opacity .25s linear}
+#gate.hold svg{opacity:1}
+#gate circle.trk{fill:none;stroke:#fff;stroke-width:8;opacity:.6}
+#gate circle.fill{fill:none;stroke:#F2A56B;stroke-width:6;stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:289;transform:rotate(-90deg);transform-origin:48px 48px}
+#gate.hold circle.fill{animation:gatefill 2s linear forwards}
+@keyframes gatefill{to{stroke-dashoffset:0}}
+#panel{position:fixed;inset:0;z-index:300;background:rgba(74,63,79,.22);display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .2s linear;touch-action:none}
+#panel.open{display:flex}
+#panel.show{opacity:1}
+#card{background:#FBEFD8;border-radius:36px;padding:28px;display:flex;gap:22px;box-shadow:0 8px 0 #D3B98A;max-width:96vw;flex-wrap:wrap;justify-content:center}
+.pbtn{width:104px;height:104px;border-radius:28px;border:0;padding:0;background:#E8D9BC;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.pbtn.on{background:#7CC49A}
+.pbtn svg{width:68px;height:68px}
+.pbtn .slash{display:block}
+.pbtn.on .slash{display:none}

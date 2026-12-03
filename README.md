@@ -52,6 +52,12 @@ Toddler bubble-popping beach game. Tap or drag to pop bubbles; the phone vibrate
 
 **Android:** package `com.paulaxisa.beachbubblepop` (see [`android/beach-bubble-pop/`](./android/beach-bubble-pop/)).
 
+### [Shape Post Box](./shape-post-box/)
+
+Toddler drag-and-match game for Liam: post the chunky circle, square and triangle into the smiling post box. A wrong drop just slides back, a right one squash-bounces and wiggles the box, and a full box pops its lid with soft confetti. No text, visual feedback first. Grown-up settings (sound, vibration, Level 2 with star and heart, hint): hold the top-right corner for 2 s. Art by Remy.
+
+**Android:** package `com.paulaxisa.shapepostbox` (see [`android/shape-post-box/`](./android/shape-post-box/)).
+
 ### [Animal Parade](./animal-parade/)
 
 Toddler PWA: a short parade of animals, with zoom reactions and no immediate repeats.

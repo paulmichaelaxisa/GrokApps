@@ -1,0 +1,16 @@
+{
+  "name": "Shape Post Box",
+  "short_name": "Post Box",
+  "description": "Toddler drag-and-match game: post the shapes into the smiling post box. No words, visual feedback.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#FBEFD8",
+  "theme_color": "#FBEFD8",
+  "lang": "en-AU",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

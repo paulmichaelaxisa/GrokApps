@@ -1,0 +1,6 @@
+{
+  "appId": "com.paulaxisa.shapepostbox",
+  "appName": "Shape Post Box",
+  "webDir": "www",
+  "android": { "backgroundColor": "#F5E6C8" }
+}
