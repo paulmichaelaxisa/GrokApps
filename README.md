@@ -60,6 +60,14 @@ Toddler drag-and-match game for Liam: post the chunky circle, square and triangl
 
 **Android:** package `com.paulaxisa.shapepostbox` (see [`android/shape-post-box/`](./android/shape-post-box/)). Current App Tester build: [Shape Post Box 1.0.0](https://appdistribution.firebase.google.com/testerapps/1:932049614164:android:32a727f45d68690f7d84c1/releases/0b4q3g2vv5640).
 
+### [Hop Hop](./hop-hop/)
+
+Toddler tap-to-jump game for Liam: a pink bunny trots across the meadow, and one tap anywhere makes her do a big floaty hop over a log, puddle, sleepy hedgehog or mushroom. Each clean hop sends a smiling star into the jar; five stars bring a calm celebration and the scene changes (meadow, beach, night, round again). No fail state (a late tap is a soft bump and tumble), no text. Grown-up settings (sound, vibration, hint): hold the top-right corner for 2 s. Art by Remy.
+
+**Firebase hosting:** [hop-hop-paul.web.app](https://hop-hop-paul.web.app)
+
+**Android:** package `com.paulaxisa.hophop` (see [`android/hop-hop/`](./android/hop-hop/)). Current App Tester build: [Hop Hop 1.0.0](https://appdistribution.firebase.google.com/testerapps/1:932049614164:android:40f45eb8bcfed2e57d84c1/releases/5qsp26bvj0djg).
+
 ### [Animal Parade](./animal-parade/)
 
 Toddler PWA: a short parade of animals, with zoom reactions and no immediate repeats.

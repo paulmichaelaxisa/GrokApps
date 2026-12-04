@@ -9,6 +9,8 @@ Capacitor 7 Android projects for the GrokApps that have been wrapped as installa
 | Sleepy Kitten | [`sleepy-kitten/`](./sleepy-kitten/) | `com.paulaxisa.sleepykitten` | 1.0.2 (versionCode 3) |
 | Beach Bubble Pop | [`beach-bubble-pop/`](./beach-bubble-pop/) | `com.paulaxisa.beachbubblepop` | 1.0.2 (versionCode 3) |
 | Smart Home | [`smart-home/`](./smart-home/) | `com.paulaxisa.smarthome` | 1.0.2 (versionCode 3) |
+| Shape Post Box | [`shape-post-box/`](./shape-post-box/) | `com.paulaxisa.shapepostbox` | 1.0.0 (versionCode 1) |
+| Hop Hop | [`hop-hop/`](./hop-hop/) | `com.paulaxisa.hophop` | 1.0.0 (versionCode 1) |
 
 Each folder has its own README with build steps. In short:
 

@@ -1,0 +1,6 @@
+{
+  "appId": "com.paulaxisa.hophop",
+  "appName": "Hop Hop",
+  "webDir": "www",
+  "android": { "backgroundColor": "#F5E6C8" }
+}
