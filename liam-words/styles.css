@@ -132,11 +132,11 @@ h1 {
 
 .group-chips {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  margin: 0 0 16px;
-  padding: 2px 2px 8px;
+  margin: 0 0 12px;
+  padding: 2px 2px 6px;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
 }
@@ -148,20 +148,21 @@ h1 {
 .group-chip {
   flex: 0 0 auto;
   appearance: none;
-  border: 3px solid #B8D4FF;
+  border: 2px solid #B8D4FF;
   background: #fff;
   border-radius: 999px;
-  padding: 10px 16px;
-  min-height: 44px;
+  padding: 6px 12px;
+  min-height: 40px;
   font: inherit;
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 0.9rem;
   color: var(--ink);
   cursor: pointer;
-  box-shadow: var(--shadow);
+  box-shadow: 0 4px 12px rgba(26, 43, 60, 0.1);
   letter-spacing: normal;
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
+  line-height: 1.2;
 }
 
 .group-chip:active {

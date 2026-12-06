@@ -8,19 +8,24 @@ Phone-first PWA for toddler word practice (picture & say it → Auslan Signbank 
 - Local: open `index.html` (service worker needs HTTP(S)).
 - Phone: open that URL in Safari/Chrome, or Add to Home Screen.
 
-## Words (v1.7)
+## Words (v1.8)
 
-Home groups: All, Fruit, Shapes, Colours, Family, Animals, Vehicles. Search still filters live within the selected group.
+Every word sits in at least one category besides All. Search still filters live within the selected group. Returning from a card restores the same group, search, and scroll position.
 
 - Fruit: apple, banana, orange, grapes, strawberry, pear, watermelon
+- Food & Drink: milk, water, eat, more, plus the fruit words
 - Shapes: circle, square, triangle, star, heart
 - Colours: red, blue, yellow, green, orange, purple, pink
-- Family: mummy, daddy, baby
+- Family: mummy, daddy, baby, hug
 - Animals: dog, cat, duck, bird
 - Vehicles: car, truck, bus, train, plane
-- Also in All: milk, more, ball, water, bye, eat, book, sleep, bath, shoes, hat, up, please, finished, help, home, hug, go, stop
+- Toys & Play: ball, book
+- Clothes: shoes, hat
+- Routines: sleep, bath, home
+- Actions: go, stop, up, eat
+- Talking: more, please, finished, help, bye, hug
 
-Orange the fruit and orange the colour are separate cards (same spoken word, different pictures). They share one Auslan Signbank clip.
+Orange the fruit and orange the colour are separate cards (same spoken word, different pictures). They share one Auslan Signbank clip. A word may appear in more than one group (for example eat is in Food & Drink and Actions).
 
 ## Auslan note
 

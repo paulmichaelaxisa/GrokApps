@@ -32,6 +32,7 @@
   const groupChips = $("groupChips");
   let selectedGroup = "all";
   const HINT_KEY = "liam-words-swipe-hint";
+  let homeRestore = { group: "all", query: "", scrollY: 0, chipScroll: 0, wordId: null };
 
   function showScreen(home) {
     screenHome.classList.toggle("active", home);
@@ -129,6 +130,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "word-tile";
+      btn.dataset.wordId = w.id;
       btn.setAttribute("role", "listitem");
       btn.setAttribute("aria-label", w.label);
       const art = document.createElement("span");
@@ -155,7 +157,53 @@
     return String(s).replace(/[&<>"]/g, (ch) => map[ch]);
   }
 
+  function homeScroller() {
+    return document.scrollingElement || document.documentElement;
+  }
+
+  function captureHomePosition(word) {
+    const scroller = homeScroller();
+    homeRestore = {
+      group: selectedGroup,
+      query: (wordSearchInput && wordSearchInput.value) || "",
+      scrollY: scroller ? scroller.scrollTop : window.scrollY || 0,
+      chipScroll: groupChips ? groupChips.scrollLeft : 0,
+      wordId: word && word.id ? word.id : null,
+    };
+  }
+
+  function restoreHomePosition() {
+    const q = homeRestore.query || "";
+    const g = homeRestore.group || "all";
+    if (wordSearchInput && wordSearchInput.value !== q) wordSearchInput.value = q;
+    if (selectedGroup !== g) selectedGroup = g;
+    buildGroupChips();
+    buildGrid();
+    const y = homeRestore.scrollY || 0;
+    const wordId = homeRestore.wordId;
+    let tries = 0;
+    const apply = () => {
+      const scroller = homeScroller();
+      if (scroller) scroller.scrollTop = y;
+      if (typeof window.scrollTo === "function") window.scrollTo(0, y);
+      if (groupChips) groupChips.scrollLeft = homeRestore.chipScroll || 0;
+      if (wordId && wordGrid) {
+        const tile = wordGrid.querySelector('[data-word-id="' + wordId + '"]');
+        if (tile) {
+          const rect = tile.getBoundingClientRect();
+          const vh = window.innerHeight || 0;
+          const visible = rect.top >= 8 && rect.bottom <= vh - 8;
+          if (!visible) tile.scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
+      }
+      tries += 1;
+      if (tries < 3) requestAnimationFrame(apply);
+    };
+    requestAnimationFrame(apply);
+  }
+
   function openWord(w) {
+    captureHomePosition(w);
     cancelSwipe();
     stopSpeech();
     currentWord = w;
@@ -163,14 +211,24 @@
     renderStep();
     showScreen(false);
     maybeShowHint();
+    if (!(history.state && history.state.liam === "word")) {
+      history.pushState({ liam: "word", id: w.id }, "");
+    } else {
+      history.replaceState({ liam: "word", id: w.id }, "");
+    }
   }
 
-  function goHome() {
+  function goHome(fromPop) {
+    const leavingWord = !!currentWord;
     cancelSwipe();
     stopSpeech();
     stopSignVideo();
     currentWord = null;
     showScreen(true);
+    restoreHomePosition();
+    if (leavingWord && !fromPop && history.state && history.state.liam === "word") {
+      history.back();
+    }
   }
 
   function maybeShowHint() {
@@ -710,6 +768,24 @@
     },
     true
   );
+
+  window.addEventListener("popstate", () => {
+    if (currentWord) goHome(true);
+  });
+
+  // Android system back (Capacitor App plugin, when present)
+  (function bindNativeBack() {
+    const cap = window.Capacitor;
+    const App = cap && cap.Plugins && cap.Plugins.App;
+    if (!App || typeof App.addListener !== "function") return;
+    App.addListener("backButton", () => {
+      if (currentWord) {
+        goHome();
+      } else if (typeof App.exitApp === "function") {
+        App.exitApp();
+      }
+    });
+  })();
 
   // Service worker
   if ("serviceWorker" in navigator) {
