@@ -26,13 +26,13 @@ Mobile-first PWA for unique educational micro-lessons with quizzes. Remembers th
 
 ### [Liam Words](./liam-words/)
 
-Phone-first PWA for toddler word practice: picture-book art, bundled Australian-English audio, and in-app Auslan Signbank videos (CC BY-NC-ND 4.0, auslan.org.au). 32 words.
+Phone-first PWA for toddler word practice: picture-book art, bundled Australian-English audio, and in-app Auslan Signbank videos (CC BY-NC-ND 4.0, auslan.org.au). 50 words, browsable by group (Fruit, Shapes, Colours, Family, Animals, Vehicles).
 
 **Preview:** [raw.githack](https://raw.githack.com/paulmichaelaxisa/GrokApps/main/liam-words/index.html)
 
 **Firebase hosting:** [liam-words-paul.web.app](https://liam-words-paul.web.app)
 
-**Android:** package `com.paulaxisa.liamwords` (see [`android/liam-words/`](./android/liam-words/)). Current App Tester build: [Liam Words 1.6](https://appdistribution.firebase.google.com/testerapps/1:932049614164:android:827b9c77532a2b267d84c1/releases/7l19mp9nq5708).
+**Android:** package `com.paulaxisa.liamwords` (see [`android/liam-words/`](./android/liam-words/)). Current App Tester build: [Liam Words 1.7](https://appdistribution.firebase.google.com/testerapps/1:932049614164:android:827b9c77532a2b267d84c1/releases/4gq7dooli1ef0).
 
 ### [Sleepy Kitten](./sleepy-kitten/)
 
