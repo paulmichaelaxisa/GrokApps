@@ -127,7 +127,52 @@ h1 {
 }
 
 .word-search {
+  margin: 0 0 12px;
+}
+
+.group-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin: 0 0 16px;
+  padding: 2px 2px 8px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.group-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.group-chip {
+  flex: 0 0 auto;
+  appearance: none;
+  border: 3px solid #B8D4FF;
+  background: #fff;
+  border-radius: 999px;
+  padding: 10px 16px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  letter-spacing: normal;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.group-chip:active {
+  transform: scale(0.97);
+}
+
+.group-chip.is-active,
+.group-chip[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary-dark);
+  color: #fff;
 }
 
 .word-search-box {

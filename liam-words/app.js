@@ -5,7 +5,7 @@
   "use strict";
 
   const { ART } = window.LIAM_ART;
-  const { WORDS } = window.LIAM_WORDS;
+  const { WORDS, GROUPS } = window.LIAM_WORDS;
 
   // --- State ---
   let currentWord = null;
@@ -29,6 +29,8 @@
   const wordSearchInput = $("wordSearchInput");
   const wordSearchClear = $("wordSearchClear");
   const wordSearchEmpty = $("wordSearchEmpty");
+  const groupChips = $("groupChips");
+  let selectedGroup = "all";
   const HINT_KEY = "liam-words-swipe-hint";
 
   function showScreen(home) {
@@ -71,18 +73,49 @@
     return picture;
   }
 
+  function wordsForGroup(groupId) {
+    if (!groupId || groupId === "all") return WORDS.slice();
+    const groups = GROUPS || [];
+    const g = groups.find((x) => x.id === groupId);
+    if (g && Array.isArray(g.wordIds) && g.wordIds.length) {
+      const byId = new Map(WORDS.map((w) => [w.id, w]));
+      return g.wordIds.map((id) => byId.get(id)).filter(Boolean);
+    }
+    return WORDS.filter((w) => (w.groups || []).includes(groupId));
+  }
+
   function filteredWords() {
     const q = ((wordSearchInput && wordSearchInput.value) || "").trim().toLowerCase();
-    if (!q) return WORDS.slice();
+    const pool = wordsForGroup(selectedGroup);
+    if (!q) return pool;
     const prefix = [];
     const contains = [];
-    WORDS.forEach((w) => {
+    pool.forEach((w) => {
       const label = String(w.label || "").toLowerCase();
       const id = String(w.id || "").toLowerCase();
       if (label.startsWith(q) || id.startsWith(q)) prefix.push(w);
       else if (label.includes(q) || id.includes(q)) contains.push(w);
     });
     return prefix.concat(contains);
+  }
+
+  function buildGroupChips() {
+    if (!groupChips) return;
+    groupChips.innerHTML = "";
+    (GROUPS || [{ id: "all", label: "All" }]).forEach((g) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "group-chip" + (g.id === selectedGroup ? " is-active" : "");
+      btn.dataset.group = g.id;
+      btn.setAttribute("aria-pressed", g.id === selectedGroup ? "true" : "false");
+      btn.textContent = g.label;
+      btn.addEventListener("click", () => {
+        selectedGroup = g.id;
+        buildGroupChips();
+        buildGrid();
+      });
+      groupChips.appendChild(btn);
+    });
   }
 
   function buildGrid() {
@@ -685,6 +718,7 @@
     });
   }
 
+  buildGroupChips();
   buildGrid();
   showScreen(true);
 })();

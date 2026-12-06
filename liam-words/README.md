@@ -1,24 +1,31 @@
 # Liam Words
 
-Phone-first PWA for toddler word practice (picture → say it → Auslan video).
+Phone-first PWA for toddler word practice (picture & say it → Auslan Signbank video).
 
 ## Open
 
-- Local: open `index.html` over HTTP(S) (the service worker needs a real origin).
-- Quick preview: [raw.githack](https://raw.githack.com/paulmichaelaxisa/GrokApps/main/liam-words/index.html)
-- Hosted: [liam-words-paul.web.app](https://liam-words-paul.web.app)
-- Phone: open that URL in Safari/Chrome, or Add to Home Screen. There is also an Android build under [`android/liam-words/`](../android/liam-words/).
+- Live: https://liam-words-paul.web.app
+- Local: open `index.html` (service worker needs HTTP(S)).
+- Phone: open that URL in Safari/Chrome, or Add to Home Screen.
 
-## Words
+## Words (v1.7)
 
-mummy, daddy, milk, more, ball, dog, water, bye, eat, book, car, sleep, cat, duck, bird, bath, shoes, hat, up, please, finished, truck
+Home groups: All, Fruit, Shapes, Colours, Family, Animals, Vehicles. Search still filters live within the selected group.
 
-Art is Remy’s picture-book illustrations (PNG stills and animated WebP). Speak uses bundled `en-AU` audio, with `speechSynthesis` as a fallback.
+- Fruit: apple, banana, orange, grapes, strawberry, pear, watermelon
+- Shapes: circle, square, triangle, star, heart
+- Colours: red, blue, yellow, green, orange, purple, pink
+- Family: mummy, daddy, baby
+- Animals: dog, cat, duck, bird
+- Vehicles: car, truck, bus, train, plane
+- Also in All: milk, more, ball, water, bye, eat, book, sleep, bath, shoes, hat, up, please, finished, help, home, hug, go, stop
 
-## Auslan
+Orange the fruit and orange the colour are separate cards (same spoken word, different pictures). They share one Auslan Signbank clip.
 
-Each word includes the official [Auslan Signbank](https://auslan.org.au/dictionary/) video, bundled unmodified and played in the app (muted, looping, tap to replay). Credit: “Sign videos: Auslan Signbank, auslan.org.au. CC BY-NC-ND 4.0.” Always confirm with Liam’s therapists / teachers of the deaf. The “up” sign in particular may need a check.
+## Auslan note
+
+**No in-app sign diagrams or invented tips.** The Auslan step plays a bundled official [Auslan Signbank](https://auslan.org.au/dictionary/) video. Sign videos: Auslan Signbank, auslan.org.au. CC BY-NC-ND 4.0. Always confirm with Liam’s therapists / teachers of the deaf.
 
 ## Stack
 
-Zero-build static HTML/CSS/JS · bundled audio · PWA manifest + basic service worker
+Zero-build static HTML/CSS/JS · bundled en-AU audio · PWA manifest + service worker
