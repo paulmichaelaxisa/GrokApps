@@ -1,5 +1,5 @@
 /* Liam Words service worker */
-const CACHE = "liam-words-v11";
+const CACHE = "liam-words-v12";
 
 const ASSETS = [
   "./index.html",
