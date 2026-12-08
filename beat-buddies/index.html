@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="description" content="Beat Buddies — drums, a rainbow synth and two sing-along nursery rhymes for toddlers." />
+  <meta name="theme-color" content="#FBEFD8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Beat Buddies" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Beat Buddies</title>
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <div id="vp" aria-hidden="true"><div id="stage"></div></div>
+  <div id="dim" aria-hidden="true"></div>
+
+  <!-- Grown-up settings: press and hold Pip on the Home screen for 3 s -->
+  <div id="panel" role="dialog" aria-label="Grown-up settings">
+    <div id="card">
+      <div class="row"><span class="lbl">Sound</span><button class="tg" data-k="sound">On</button>
+        <span class="lbl sm">Volume</span><input type="range" min="40" max="100" step="5" data-k="volume" aria-label="Volume" />
+        <button class="act" data-act="scale" aria-label="Play test scale">&#9835; Test</button></div>
+      <div class="row"><span class="lbl">Soften highs</span><button class="tg" data-k="soften">On</button>
+        <span class="lbl">Names on keys &amp; drums</span><button class="tg" data-k="labels">On</button></div>
+      <div class="row"><span class="lbl">Keyboard</span><button class="opt" data-k="layout" data-v="narrow">8 keys</button><button class="opt" data-k="layout" data-v="big">4&times;2 big</button>
+        <span class="lbl">Magic beat</span><button class="opt" data-k="tempo" data-v="60">60</button><button class="opt" data-k="tempo" data-v="72">72</button><button class="opt" data-k="tempo" data-v="84">84</button></div>
+      <div class="row"><span class="lbl">Song speed</span><button class="opt" data-k="speed" data-v="slow">Slow</button><button class="opt" data-k="speed" data-v="normal">Normal</button>
+        <span class="lbl">Glow &amp; pointing</span><button class="tg" data-k="help">On</button></div>
+      <div class="row"><span class="lbl">Plays on after</span><button class="opt" data-k="idle" data-v="0">Off</button><button class="opt" data-k="idle" data-v="3">3 s</button><button class="opt" data-k="idle" data-v="4">4 s</button><button class="opt" data-k="idle" data-v="6">6 s</button><button class="opt" data-k="idle" data-v="8">8 s</button></div>
+      <div class="row"><span class="lbl">Session</span><button class="opt" data-k="session" data-v="0">Off</button><button class="opt" data-k="session" data-v="10">10 m</button><button class="opt" data-k="session" data-v="15">15 m</button><button class="opt" data-k="session" data-v="20">20 m</button><button class="opt" data-k="session" data-v="30">30 m</button></div>
+      <div class="row"><span class="lbl">Calm mode</span><button class="tg" data-k="calm">On</button>
+        <span class="lbl">Vibration</span><button class="tg" data-k="haptics">On</button>
+        <button class="act done" data-act="close" aria-label="Close">&#10003;</button></div>
+    </div>
+  </div>
+
+  <!-- One-time volume check with a grown-up (first launch) -->
+  <div id="calib" role="dialog" aria-label="Volume check">
+    <div class="cc">
+      <svg viewBox="0 0 64 64" width="72" height="72"><path d="M10 25h10l14-11v36L20 39H10z" fill="#4A3F4F"/><path d="M42 22q8 10 0 20M48 15q14 17 0 34" fill="none" stroke="#4A3F4F" stroke-width="5" stroke-linecap="round"/></svg>
+      <p>Grown-ups: check the processor volume with Liam before play.</p>
+      <button class="act big" data-act="scale" aria-label="Play the scale">&#9654;</button>
+      <input type="range" min="40" max="100" step="5" aria-label="Volume" />
+      <button class="act big done" data-act="ok" aria-label="Done">&#10003;</button>
+    </div>
+  </div>
+
+  <script src="config.js?v=1"></script>
+  <script src="melodies.js?v=1"></script>
+  <script src="audio.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

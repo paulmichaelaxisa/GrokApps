@@ -1,0 +1,6 @@
+{
+  "appId": "com.paulaxisa.beatbuddies",
+  "appName": "Beat Buddies",
+  "webDir": "www",
+  "android": { "backgroundColor": "#FBEFD8" }
+}

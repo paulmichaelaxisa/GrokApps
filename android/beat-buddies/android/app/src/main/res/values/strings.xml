@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Beat Buddies</string>
+    <string name="title_activity_main">Beat Buddies</string>
+    <string name="package_name">com.paulaxisa.beatbuddies</string>
+    <string name="custom_url_scheme">com.paulaxisa.beatbuddies</string>
+</resources>

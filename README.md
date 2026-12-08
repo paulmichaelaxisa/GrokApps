@@ -68,6 +68,14 @@ Toddler tap-to-jump game for Liam: a pink bunny trots across the meadow, and one
 
 **Android:** package `com.paulaxisa.hophop` (see [`android/hop-hop/`](./android/hop-hop/)). Current App Tester build: [Hop Hop 1.0.0](https://appdistribution.firebase.google.com/testerapps/1:932049614164:android:40f45eb8bcfed2e57d84c1/releases/5qsp26bvj0djg).
 
+### [Beat Buddies](./beat-buddies/)
+
+Drum machine, rainbow synth and two sing-along nursery rhymes for Liam, best on a tablet in landscape. Three doors: Drums (six animal pads with squash-bop and colour ripples, plus an optional steady magic beat), Synth (eight rainbow keys C to C' with note bubbles and a slide strip) and Sing-along (Twinkle and Row: the next key glows, Pip points, any tap plays the right note, and after 4 s without a tap the song plays on by itself; celebration at the end). Note letters and instrument names are shown (parent setting to hide them). Sound on by default, capped at -12 dBFS with a 4 kHz low-pass. Grown-up settings: hold Pip on Home for 3 s. Art by Remy.
+
+**Firebase hosting:** [beat-buddies-paul.web.app](https://beat-buddies-paul.web.app)
+
+**Android:** package `com.paulaxisa.beatbuddies` (see [`android/beat-buddies/`](./android/beat-buddies/)).
+
 ### [Animal Parade](./animal-parade/)
 
 Toddler PWA: a short parade of animals, with zoom reactions and no immediate repeats.
