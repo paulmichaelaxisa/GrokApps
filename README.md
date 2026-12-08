@@ -74,7 +74,7 @@ Drum machine, rainbow synth and two sing-along nursery rhymes for Liam, best on 
 
 **Firebase hosting:** [beat-buddies-paul.web.app](https://beat-buddies-paul.web.app)
 
-**Android:** package `com.paulaxisa.beatbuddies` (see [`android/beat-buddies/`](./android/beat-buddies/)).
+**Android:** package `com.paulaxisa.beatbuddies` (see [`android/beat-buddies/`](./android/beat-buddies/)). Current App Tester build: [Beat Buddies 1.0.0](https://appdistribution.firebase.google.com/testerapps/1:932049614164:android:bf1e81daf73f03d97d84c1/releases/5erbg1d68ovoo).
 
 ### [Animal Parade](./animal-parade/)
 
