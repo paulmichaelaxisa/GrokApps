@@ -1,0 +1,1067 @@
+{
+ "animal-bunny-wait.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Waiting sprite for the bottom card (feet at y=184, centred x=100)",
+  "feet_y": 184
+ },
+ "animal-bunny-joy.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Seated/cheering sprite (feet at y=184, centred x=100)",
+  "feet_y": 184
+ },
+ "card-bunny.svg": {
+  "viewBox": "0 0 224 184",
+  "use": "Bottom animal button, tap target 212x168 (art box 224x184, card centre 112,84)"
+ },
+ "animal-bear-wait.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Waiting sprite for the bottom card (feet at y=184, centred x=100)",
+  "feet_y": 184
+ },
+ "animal-bear-joy.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Seated/cheering sprite (feet at y=184, centred x=100)",
+  "feet_y": 184
+ },
+ "card-bear.svg": {
+  "viewBox": "0 0 224 184",
+  "use": "Bottom animal button, tap target 212x168 (art box 224x184, card centre 112,84)"
+ },
+ "animal-duck-wait.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Waiting sprite for the bottom card (feet at y=184, centred x=100)",
+  "feet_y": 184
+ },
+ "animal-duck-joy.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Seated/cheering sprite (feet at y=184, centred x=100)",
+  "feet_y": 184
+ },
+ "card-duck.svg": {
+  "viewBox": "0 0 224 184",
+  "use": "Bottom animal button, tap target 212x168 (art box 224x184, card centre 112,84)"
+ },
+ "animal-frog-wait.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Waiting sprite for the bottom card (feet at y=184, centred x=100)",
+  "feet_y": 184
+ },
+ "animal-frog-joy.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Seated/cheering sprite (feet at y=184, centred x=100)",
+  "feet_y": 184
+ },
+ "card-frog.svg": {
+  "viewBox": "0 0 224 184",
+  "use": "Bottom animal button, tap target 212x168 (art box 224x184, card centre 112,84)"
+ },
+ "animal-cat-wait.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Waiting sprite for the bottom card (feet at y=184, centred x=100)",
+  "feet_y": 184
+ },
+ "animal-cat-joy.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Seated/cheering sprite (feet at y=184, centred x=100)",
+  "feet_y": 184
+ },
+ "card-cat.svg": {
+  "viewBox": "0 0 224 184",
+  "use": "Bottom animal button, tap target 212x168 (art box 224x184, card centre 112,84)"
+ },
+ "animal-puppy-wait.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Waiting sprite for the bottom card (feet at y=184, centred x=100)",
+  "feet_y": 184
+ },
+ "animal-puppy-joy.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Seated/cheering sprite (feet at y=184, centred x=100)",
+  "feet_y": 184
+ },
+ "card-puppy.svg": {
+  "viewBox": "0 0 224 184",
+  "use": "Bottom animal button, tap target 212x168 (art box 224x184, card centre 112,84)"
+ },
+ "animal-panda-wait.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Waiting sprite for the bottom card (feet at y=184, centred x=100)",
+  "feet_y": 184
+ },
+ "animal-panda-joy.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Seated/cheering sprite (feet at y=184, centred x=100)",
+  "feet_y": 184
+ },
+ "card-panda.svg": {
+  "viewBox": "0 0 224 184",
+  "use": "Bottom animal button, tap target 212x168 (art box 224x184, card centre 112,84)"
+ },
+ "animal-chick-wait.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Waiting sprite for the bottom card (feet at y=184, centred x=100)",
+  "feet_y": 184
+ },
+ "animal-chick-joy.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Seated/cheering sprite (feet at y=184, centred x=100)",
+  "feet_y": 184
+ },
+ "card-chick.svg": {
+  "viewBox": "0 0 224 184",
+  "use": "Bottom animal button, tap target 212x168 (art box 224x184, card centre 112,84)"
+ },
+ "card-empty.svg": {
+  "viewBox": "0 0 224 184",
+  "use": "Shown while an animal is boarding; refill with next animal"
+ },
+ "loco-idle.svg": {
+  "viewBox": "-20 -6 440 306",
+  "use": "Locomotive (idle); wheel bottoms at y=291; chimney top (306,18), whistle (228,50)",
+  "wheel_bottom_y": 291,
+  "chimney": [
+   306,
+   18
+  ],
+  "whistle": [
+   228,
+   50
+  ]
+ },
+ "loco-cheer.svg": {
+  "viewBox": "-20 -6 440 306",
+  "use": "Locomotive (cheer); wheel bottoms at y=291; chimney top (306,18), whistle (228,50)",
+  "wheel_bottom_y": 291,
+  "chimney": [
+   306,
+   18
+  ],
+  "whistle": [
+   228,
+   50
+  ]
+ },
+ "loco-toot.svg": {
+  "viewBox": "-20 -6 440 306",
+  "use": "Locomotive (toot); wheel bottoms at y=291; chimney top (306,18), whistle (228,50)",
+  "wheel_bottom_y": 291,
+  "chimney": [
+   306,
+   18
+  ],
+  "whistle": [
+   228,
+   50
+  ]
+ },
+ "steam-puff-1.svg": {
+  "viewBox": "-44 -56 84 96",
+  "use": "Pastel steam puff: rise ~120px, drift left, scale 1->1.8, fade over 1.6s"
+ },
+ "steam-puff-2.svg": {
+  "viewBox": "-44 -56 84 96",
+  "use": "Pastel steam puff: rise ~120px, drift left, scale 1->1.8, fade over 1.6s"
+ },
+ "steam-puff-3.svg": {
+  "viewBox": "-44 -56 84 96",
+  "use": "Pastel steam puff: rise ~120px, drift left, scale 1->1.8, fade over 1.6s"
+ },
+ "carriage-solo-1-back.svg": {
+  "viewBox": "-16 -184 260 190",
+  "use": "solo carriage (1 seats, pitch 160); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   102.0
+  ],
+  "width": 204,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 160
+ },
+ "carriage-solo-1-front.svg": {
+  "viewBox": "-16 -184 260 190",
+  "use": "solo carriage (1 seats, pitch 160); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   102.0
+  ],
+  "width": 204,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 160
+ },
+ "carriage-solo-2-back.svg": {
+  "viewBox": "-16 -184 420 190",
+  "use": "solo carriage (2 seats, pitch 160); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   102.0,
+   262.0
+  ],
+  "width": 364,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 160
+ },
+ "carriage-solo-2-front.svg": {
+  "viewBox": "-16 -184 420 190",
+  "use": "solo carriage (2 seats, pitch 160); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   102.0,
+   262.0
+  ],
+  "width": 364,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 160
+ },
+ "carriage-solo-3-back.svg": {
+  "viewBox": "-16 -184 580 190",
+  "use": "solo carriage (3 seats, pitch 160); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   102.0,
+   262.0,
+   422.0
+  ],
+  "width": 524,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 160
+ },
+ "carriage-solo-3-front.svg": {
+  "viewBox": "-16 -184 580 190",
+  "use": "solo carriage (3 seats, pitch 160); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   102.0,
+   262.0,
+   422.0
+  ],
+  "width": 524,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 160
+ },
+ "carriage-solo-4-back.svg": {
+  "viewBox": "-16 -184 740 190",
+  "use": "solo carriage (4 seats, pitch 160); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   102.0,
+   262.0,
+   422.0,
+   582.0
+  ],
+  "width": 684,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 160
+ },
+ "carriage-solo-4-front.svg": {
+  "viewBox": "-16 -184 740 190",
+  "use": "solo carriage (4 seats, pitch 160); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   102.0,
+   262.0,
+   422.0,
+   582.0
+  ],
+  "width": 684,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 160
+ },
+ "carriage-solo-5-back.svg": {
+  "viewBox": "-16 -184 900 190",
+  "use": "solo carriage (5 seats, pitch 160); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   102.0,
+   262.0,
+   422.0,
+   582.0,
+   742.0
+  ],
+  "width": 844,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 160
+ },
+ "carriage-solo-5-front.svg": {
+  "viewBox": "-16 -184 900 190",
+  "use": "solo carriage (5 seats, pitch 160); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   102.0,
+   262.0,
+   422.0,
+   582.0,
+   742.0
+  ],
+  "width": 844,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 160
+ },
+ "carriage-duo-1-back.svg": {
+  "viewBox": "-16 -184 188 190",
+  "use": "duo carriage (1 seats, pitch 88); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   66.0
+  ],
+  "width": 132,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 88
+ },
+ "carriage-duo-1-front.svg": {
+  "viewBox": "-16 -184 188 190",
+  "use": "duo carriage (1 seats, pitch 88); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   66.0
+  ],
+  "width": 132,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 88
+ },
+ "carriage-duo-2-back.svg": {
+  "viewBox": "-16 -184 276 190",
+  "use": "duo carriage (2 seats, pitch 88); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   66.0,
+   154.0
+  ],
+  "width": 220,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 88
+ },
+ "carriage-duo-2-front.svg": {
+  "viewBox": "-16 -184 276 190",
+  "use": "duo carriage (2 seats, pitch 88); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   66.0,
+   154.0
+  ],
+  "width": 220,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 88
+ },
+ "carriage-duo-3-back.svg": {
+  "viewBox": "-16 -184 364 190",
+  "use": "duo carriage (3 seats, pitch 88); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   66.0,
+   154.0,
+   242.0
+  ],
+  "width": 308,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 88
+ },
+ "carriage-duo-3-front.svg": {
+  "viewBox": "-16 -184 364 190",
+  "use": "duo carriage (3 seats, pitch 88); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   66.0,
+   154.0,
+   242.0
+  ],
+  "width": 308,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 88
+ },
+ "carriage-duo-4-back.svg": {
+  "viewBox": "-16 -184 452 190",
+  "use": "duo carriage (4 seats, pitch 88); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   66.0,
+   154.0,
+   242.0,
+   330.0
+  ],
+  "width": 396,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 88
+ },
+ "carriage-duo-4-front.svg": {
+  "viewBox": "-16 -184 452 190",
+  "use": "duo carriage (4 seats, pitch 88); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   66.0,
+   154.0,
+   242.0,
+   330.0
+  ],
+  "width": 396,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 88
+ },
+ "carriage-duo-5-back.svg": {
+  "viewBox": "-16 -184 540 190",
+  "use": "duo carriage (5 seats, pitch 88); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   66.0,
+   154.0,
+   242.0,
+   330.0,
+   418.0
+  ],
+  "width": 484,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 88
+ },
+ "carriage-duo-5-front.svg": {
+  "viewBox": "-16 -184 540 190",
+  "use": "duo carriage (5 seats, pitch 88); layer order: back -> animals -> front -> plates. Rail at y=0",
+  "seat_x": [
+   66.0,
+   154.0,
+   242.0,
+   330.0,
+   418.0
+  ],
+  "width": 484,
+  "feet_y": -138,
+  "plate_y": -93,
+  "pitch": 88
+ },
+ "plate-1-unlit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-1-next.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-1-lit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "numeral-1.svg": {
+  "viewBox": "-66 -66 132 140",
+  "use": "Numeral disc (outlined Baloo 2 Bold), r=60"
+ },
+ "plate-2-unlit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-2-next.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-2-lit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "numeral-2.svg": {
+  "viewBox": "-66 -66 132 140",
+  "use": "Numeral disc (outlined Baloo 2 Bold), r=60"
+ },
+ "plate-3-unlit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-3-next.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-3-lit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "numeral-3.svg": {
+  "viewBox": "-66 -66 132 140",
+  "use": "Numeral disc (outlined Baloo 2 Bold), r=60"
+ },
+ "plate-4-unlit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-4-next.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-4-lit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "numeral-4.svg": {
+  "viewBox": "-66 -66 132 140",
+  "use": "Numeral disc (outlined Baloo 2 Bold), r=60"
+ },
+ "plate-5-unlit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-5-next.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-5-lit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "numeral-5.svg": {
+  "viewBox": "-66 -66 132 140",
+  "use": "Numeral disc (outlined Baloo 2 Bold), r=60"
+ },
+ "plate-6-unlit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-6-next.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-6-lit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "numeral-6.svg": {
+  "viewBox": "-66 -66 132 140",
+  "use": "Numeral disc (outlined Baloo 2 Bold), r=60"
+ },
+ "plate-7-unlit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-7-next.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-7-lit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "numeral-7.svg": {
+  "viewBox": "-66 -66 132 140",
+  "use": "Numeral disc (outlined Baloo 2 Bold), r=60"
+ },
+ "plate-8-unlit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-8-next.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-8-lit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "numeral-8.svg": {
+  "viewBox": "-66 -66 132 140",
+  "use": "Numeral disc (outlined Baloo 2 Bold), r=60"
+ },
+ "plate-9-unlit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-9-next.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-9-lit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "numeral-9.svg": {
+  "viewBox": "-66 -66 132 140",
+  "use": "Numeral disc (outlined Baloo 2 Bold), r=60"
+ },
+ "plate-10-unlit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-10-next.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "plate-10-lit.svg": {
+  "viewBox": "-58 -58 116 122",
+  "use": "Seat plate on carriage front (r=36; scale to 0.34*pitch in duo)"
+ },
+ "numeral-10.svg": {
+  "viewBox": "-66 -66 132 140",
+  "use": "Numeral disc (outlined Baloo 2 Bold), r=60"
+ },
+ "pip-lit.svg": {
+  "viewBox": "-48 -48 96 98",
+  "use": "Counting pip r=24 (lit pips glow warm yellow)"
+ },
+ "pip-unlit.svg": {
+  "viewBox": "-48 -48 96 98",
+  "use": "Counting pip r=24 (lit pips glow warm yellow)"
+ },
+ "pip-next.svg": {
+  "viewBox": "-48 -48 96 98",
+  "use": "Counting pip r=24 (lit pips glow warm yellow)"
+ },
+ "sign-1-lit0.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-1-lit1.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-2-lit0.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-2-lit1.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-2-lit2.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-3-lit0.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-3-lit1.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-3-lit2.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-3-lit3.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-4-lit0.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-4-lit1.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-4-lit2.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-4-lit3.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-4-lit4.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-5-lit0.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-5-lit1.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-5-lit2.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-5-lit3.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-5-lit4.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-5-lit5.svg": {
+  "viewBox": "-246 -92 508 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 480,
+  "sign_h": 172
+ },
+ "sign-6-lit0.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-6-lit1.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-6-lit2.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-6-lit3.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-6-lit4.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-6-lit5.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-6-lit6.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-7-lit0.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-7-lit1.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-7-lit2.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-7-lit3.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-7-lit4.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-7-lit5.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-7-lit6.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-7-lit7.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-8-lit0.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-8-lit1.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-8-lit2.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-8-lit3.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-8-lit4.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-8-lit5.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-8-lit6.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-8-lit7.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-8-lit8.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-9-lit0.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-9-lit1.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-9-lit2.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-9-lit3.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-9-lit4.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-9-lit5.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-9-lit6.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-9-lit7.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-9-lit8.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-9-lit9.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-10-lit0.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-10-lit1.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-10-lit2.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-10-lit3.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-10-lit4.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-10-lit5.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-10-lit6.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-10-lit7.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-10-lit8.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-10-lit9.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-10-lit10.svg": {
+  "viewBox": "-266 -92 548 210",
+  "use": "Hanging target sign (pips lit = seated count; first unlit pip soft-glows)",
+  "sign_w": 520,
+  "sign_h": 172
+ },
+ "sign-strings-solo.svg": {
+  "viewBox": "0 0 480 40",
+  "use": "Two hanging strings for solo sign: align to sign top edge (x=80, x=400)"
+ },
+ "sign-strings-duo.svg": {
+  "viewBox": "0 0 520 40",
+  "use": "Two hanging strings for duo sign: align to sign top edge (x=80, x=440)"
+ },
+ "bg-sky.svg": {
+  "viewBox": "0 0 1280 800",
+  "use": "Layer 1: cream sky + soft blobs (full frame)"
+ },
+ "bg-clouds.svg": {
+  "viewBox": "0 0 1280 800",
+  "use": "Layer 2: parallax clouds (drift 6-10 px/s)"
+ },
+ "bg-hills.svg": {
+  "viewBox": "0 0 1280 800",
+  "use": "Layer 3: rolling hills (rail y=566; for Home use rail y=540: translate -26)"
+ },
+ "bg-ground.svg": {
+  "viewBox": "0 0 1280 800",
+  "use": "Layer 4: grass below the track"
+ },
+ "bg-track.svg": {
+  "viewBox": "0 0 1280 24",
+  "use": "Layer 5: rail + sleepers (rail top at y=0; place at y=566). Tile every 54px if wider than 1280"
+ },
+ "bg-station.svg": {
+  "viewBox": "0 0 420 300",
+  "use": "Cute station for Home (right-aligned, rail at y=290)"
+ },
+ "star-sun.svg": {
+  "viewBox": "-52 -52 104 108",
+  "use": "Floating celebration star; rise + gentle sway, <2Hz"
+ },
+ "star-pink.svg": {
+  "viewBox": "-52 -52 104 108",
+  "use": "Floating celebration star; rise + gentle sway, <2Hz"
+ },
+ "star-mint.svg": {
+  "viewBox": "-52 -52 104 108",
+  "use": "Floating celebration star; rise + gentle sway, <2Hz"
+ },
+ "star-violet.svg": {
+  "viewBox": "-52 -52 104 108",
+  "use": "Floating celebration star; rise + gentle sway, <2Hz"
+ },
+ "star-orange.svg": {
+  "viewBox": "-52 -52 104 108",
+  "use": "Floating celebration star; rise + gentle sway, <2Hz"
+ },
+ "star-blue.svg": {
+  "viewBox": "-52 -52 104 108",
+  "use": "Floating celebration star; rise + gentle sway, <2Hz"
+ },
+ "confetti.svg": {
+  "viewBox": "0 0 200 200",
+  "use": "Soft confetti dots; fall slowly, no flicker"
+ },
+ "home-button.svg": {
+  "viewBox": "-48 -46 96 100",
+  "use": "Home button (88px circle; hit area 140px)"
+ },
+ "sun-mascot.svg": {
+  "viewBox": "-70 -78 140 150",
+  "use": "Smiling sun in top-right; hidden 3s hold opens grown-up settings"
+ },
+ "sun-hold-ring.svg": {
+  "viewBox": "-70 -70 140 140",
+  "use": "Progress ring shown while holding the sun (pathLength=100; animate stroke-dasharray 0->100 over 3s)"
+ },
+ "btn-play.svg": {
+  "viewBox": "-144 -144 288 300",
+  "use": "Home Play button (r=104, tap target >=176px)"
+ }
+}

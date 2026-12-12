@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Number Train</string>
+    <string name="title_activity_main">Number Train</string>
+    <string name="package_name">com.paulaxisa.numbertrain</string>
+    <string name="custom_url_scheme">com.paulaxisa.numbertrain</string>
+</resources>

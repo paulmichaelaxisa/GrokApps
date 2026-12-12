@@ -12,6 +12,7 @@ Capacitor 7 Android projects for the GrokApps that have been wrapped as installa
 | Shape Post Box | [`shape-post-box/`](./shape-post-box/) | `com.paulaxisa.shapepostbox` | 1.0.0 (versionCode 1) |
 | Hop Hop | [`hop-hop/`](./hop-hop/) | `com.paulaxisa.hophop` | 1.0.0 (versionCode 1) |
 | Beat Buddies | [`beat-buddies/`](./beat-buddies/) | `com.paulaxisa.beatbuddies` | 1.0.0 (versionCode 1) |
+| Number Train | [`number-train/`](./number-train/) | `com.paulaxisa.numbertrain` | 1.0.0 (versionCode 1) |
 
 Each folder has its own README with build steps. In short:
 

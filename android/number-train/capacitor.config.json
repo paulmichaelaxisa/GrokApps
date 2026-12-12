@@ -1,0 +1,6 @@
+{
+  "appId": "com.paulaxisa.numbertrain",
+  "appName": "Number Train",
+  "webDir": "www",
+  "android": { "backgroundColor": "#FBEFD8" }
+}

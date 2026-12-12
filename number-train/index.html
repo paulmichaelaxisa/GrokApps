@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="description" content="Number Train — count friendly animals onto the train, 1 to 10. Taps only, no wrong answers." />
+  <meta name="theme-color" content="#FBEFD8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Number Train" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Number Train</title>
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <div id="vp" aria-label="Number Train"><div id="stage"><div id="world" aria-hidden="true"></div><div id="scene"></div><div id="fx" aria-hidden="true"></div><div id="ui"></div></div></div>
+
+  <!-- Grown-up settings: press and hold the sun (top right) for 3 s -->
+  <div id="panel" role="dialog" aria-modal="true" aria-label="Grown-up settings" hidden>
+    <div id="pscale"><div class="pcard">
+      <div class="phead"><img src="assets/sun-mascot.svg" alt="" class="psun" /><h1>Grown-up settings</h1>
+        <button class="x" data-act="close" aria-label="Close settings"><svg viewBox="-20 -20 40 40" width="40" height="40"><path d="M-11 -11L11 11M11 -11L-11 11" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></button></div>
+      <div class="pcols">
+        <div class="pcol">
+          <section><h2>Number range <span class="badge">Default</span></h2>
+            <div class="chips"><button class="chip" data-k="range" data-v="10">1 – 10</button><button class="chip" data-k="range" data-v="5">1 – 5</button></div></section>
+          <section><h2>Play style</h2>
+            <div class="chips"><button class="chip" data-k="style" data-v="tap">Tap</button><button class="chip" data-k="style" data-v="drag">Tap + Drag</button></div></section>
+          <section><h2>Which number next?</h2>
+            <div class="chips"><button class="chip" data-k="order" data-v="seq">Sequential</button><button class="chip" data-k="order" data-v="random">Random</button><button class="chip" data-k="order" data-v="focus">Focus one number</button></div>
+            <div class="fnums" role="group" aria-label="Focus number">
+              <button class="fn c1" data-v="1">1</button><button class="fn c2" data-v="2">2</button><button class="fn c3" data-v="3">3</button><button class="fn c4" data-v="4">4</button><button class="fn c5" data-v="5">5</button><button class="fn c6" data-v="6">6</button><button class="fn c7" data-v="7">7</button><button class="fn c8" data-v="8">8</button><button class="fn c9" data-v="9">9</button><button class="fn c10" data-v="10">10</button>
+            </div></section>
+        </div>
+        <div class="pcol">
+          <section><h2>Sound</h2>
+            <div class="chips"><button class="chip" data-k="sound" data-v="both">Voice + Chime</button><button class="chip" data-k="sound" data-v="voice">Voice</button><button class="chip" data-k="sound" data-v="chime">Chime</button><button class="chip" data-k="sound" data-v="off">Off</button></div></section>
+          <section class="tgs">
+            <div class="tgrow"><span id="lcalm">Calm mode (quieter, slower)</span><button class="tg" role="switch" data-k="calm" aria-labelledby="lcalm"><i></i></button></div>
+            <div class="tgrow"><span id="lhap">Gentle haptics</span><button class="tg" role="switch" data-k="haptics" aria-labelledby="lhap"><i></i></button></div></section>
+          <section><h2>Session timer (minutes)</h2>
+            <div class="chips"><button class="chip" data-k="session" data-v="0">Off</button><button class="chip" data-k="session" data-v="10">10</button><button class="chip" data-k="session" data-v="15">15</button><button class="chip" data-k="session" data-v="20">20</button><button class="chip" data-k="session" data-v="30">30</button></div></section>
+        </div>
+      </div>
+      <div class="pfoot"><span>Hold the sun for 3 seconds to open this panel</span><button class="chip act small" data-act="check">Play sound check</button></div>
+    </div></div>
+  </div>
+
+  <!-- One-time volume reminder for grown-ups (first launch) -->
+  <div id="volcheck" role="dialog" aria-modal="true" aria-label="Volume check" hidden>
+    <div class="vcard">
+      <img src="assets/sun-mascot.svg" alt="" class="vsun" />
+      <h1>Before Liam plays</h1>
+      <p>Set the tablet volume to a comfortable level and check his processors. The sound check plays at the app's loudest level (it is capped and never turns your volume up).</p>
+      <div class="vbtns"><button class="chip act" data-act="check">Play sound check</button><button class="chip sel" data-act="ok">Ready</button></div>
+    </div>
+  </div>
+
+  <script src="vb.js?v=1"></script>
+  <script src="config.js?v=1"></script>
+  <script src="audio.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
