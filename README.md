@@ -80,7 +80,9 @@ Drum machine, rainbow synth and two sing-along nursery rhymes for Liam, best on 
 
 Counting game for Liam, best on a tablet in landscape: tap any animal and it hops onto the next glowing seat of the train, the seat plate and a pip on the hanging sign light up, and a warm voice counts with a soft rising chime. Targets 1 to 10 (one carriage up to 5, two carriages for 6 to 10 with a 5 + N pip frame); a full train cheers, then rolls off and the next number rolls in. No wrong answers, no text. Sound capped at -12 dBFS with a 4 kHz low-pass. Grown-up settings: hold the sun for 3 s. Art by Remy.
 
-**Android:** package `com.paulaxisa.numbertrain` (see [`android/number-train/`](./android/number-train/)).
+**Firebase hosting:** [number-train-paul.web.app](https://number-train-paul.web.app)
+
+**Android:** package `com.paulaxisa.numbertrain` (see [`android/number-train/`](./android/number-train/)). Current App Tester build: [Number Train 1.0.0](https://appdistribution.firebase.google.com/testerapps/1:932049614164:android:794c016b8f7c4d497d84c1/releases/6847eq4j6hd8g).
 
 ### [Animal Parade](./animal-parade/)
 

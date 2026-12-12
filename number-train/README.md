@@ -6,7 +6,7 @@ is full the train cheers, steam puffs and stars float up, then the loco pulls it
 No wrong answers, no timers Liam can see, no text in the kid UI. Best on a tablet in landscape.
 Built from Remy's design hand-off (`/workspace/number-train/`: SPEC.md, mockups, 178 SVGs + manifest.json).
 
-- **Web:** Firebase Hosting site `number-train-paul` (project `beach-bubble-pop-paul`), not deployed yet
+- **Web:** [number-train-paul.web.app](https://number-train-paul.web.app) (Firebase Hosting site `number-train-paul`, project `beach-bubble-pop-paul`)
 - **Android:** `../android/number-train/` (Capacitor, `com.paulaxisa.numbertrain`)
 
 ## What's in it
