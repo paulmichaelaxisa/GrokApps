@@ -27,6 +27,13 @@ Every word sits in at least one category besides All. Search still filters live 
 
 Orange the fruit and orange the colour are separate cards (same spoken word, different pictures). They share one Auslan Signbank clip. A word may appear in more than one group (for example eat is in Food & Drink and Actions).
 
+## Layout (v1.11)
+
+- Phones keep the stacked layout (2-column word grid).
+- Tablets: page widens up to 1440px; word grid is 4 columns in portrait, 5-6 in landscape.
+- Tablet landscape: picture or Auslan video on the left, word and controls on the right, fitting the screen without scrolling.
+- Service worker cache: liam-words-v14.
+
 ## Auslan note
 
 **No in-app sign diagrams or invented tips.** The Auslan step plays a bundled official [Auslan Signbank](https://auslan.org.au/dictionary/) video. Sign videos: Auslan Signbank, auslan.org.au. CC BY-NC-ND 4.0. Always confirm with Liam’s therapists / teachers of the deaf.

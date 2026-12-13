@@ -1,4 +1,4 @@
-/* Liam Words — toddler-friendly, phone-first PWA
+/* Liam Words — toddler-friendly PWA, phone + tablet layouts
    Avoid negative letter-spacing on body copy (collapses spaces). */
 
 :root {
@@ -718,3 +718,122 @@ h1 {
     animation: none !important;
   }
 }
+
+
+/* ===== v1.11 tablet-native layout ===== */
+@media (min-width: 700px) {
+  .app {
+    max-width: 1440px;
+    padding: 14px clamp(20px, 3vw, 32px) calc(20px + var(--safe-bottom));
+  }
+  .word-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .word-tile .tile-label { font-size: 1.4rem; }
+  .group-chips { gap: 8px; }
+  .group-chip { font-size: 0.95rem; padding: 6px 14px; }
+
+  .card { padding: 24px 28px 28px; }
+  .word-title { font-size: clamp(2.6rem, 6vw, 3.6rem); }
+  .picture-wrap {
+    width: min(680px, 86vw, calc(100dvh - 430px));
+    height: min(680px, 86vw, calc(100dvh - 430px));
+    border-radius: 36px;
+  }
+  .btn-speak { max-width: 440px; min-height: 72px; font-size: 1.5rem; border-radius: 22px; }
+  .speak-icon { font-size: 1.7rem; }
+  .sign-video-card {
+    width: min(100%, 720px, calc((100dvh - 520px) * 4 / 3));
+    border-radius: 30px;
+  }
+  .sign-replay-hint { font-size: 1.1rem; }
+  .sign-attr { max-width: 560px; font-size: 0.95rem; }
+  .hint.subtle { font-size: 0.9rem; }
+  .step-label { font-size: 1.1rem; }
+}
+
+@media (min-width: 1000px) {
+  .word-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  .word-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+}
+
+/* Tablet landscape: compact header row on home, side-by-side word cards */
+@media (min-width: 900px) and (orientation: landscape) {
+  #screen-home.active {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 520px);
+    column-gap: 24px;
+    align-items: center;
+    align-content: start;
+  }
+  #screen-home > * { grid-column: 1 / -1; }
+  #screen-home > .hero {
+    grid-column: 1;
+    text-align: left;
+    margin: 0 0 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 16px;
+  }
+  #screen-home > .hero .kicker { flex-basis: 100%; }
+  #screen-home > .hero h1 { margin: 0; }
+  #screen-home > .word-search { grid-column: 2; margin: 0 0 12px; }
+
+  .app:has(#screen-word.active) {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .topbar { margin-bottom: 6px; }
+  .progress-dots { margin: 0 0 10px; }
+  #screen-word.active { min-height: 0; }
+  .swipe-hint { margin-top: 8px; }
+
+  .card.step-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-auto-rows: auto;
+    align-content: center;
+    align-items: center;
+    justify-items: center;
+    column-gap: clamp(24px, 4vw, 56px);
+    padding: clamp(20px, 3vh, 32px) clamp(24px, 4vw, 48px);
+    min-height: 0;
+  }
+  .card.step-panel > * { grid-column: 2; }
+
+  /* Picture + Say it */
+  #step-picture { grid-template-rows: 1fr auto auto auto 1fr; }
+  #step-picture > .step-label { grid-row: 2; }
+  #step-picture > .word-title { grid-row: 3; }
+  #step-picture > .btn-speak { grid-row: 4; }
+  #step-picture > .picture-wrap {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    width: min(100%, calc(100dvh - 230px));
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0;
+  }
+  #step-picture .word-title { font-size: clamp(3rem, 6vw, 4.6rem); margin: 4px 0 16px; }
+  #step-picture .btn-speak { width: 100%; max-width: 380px; margin-top: 8px; }
+
+  /* Auslan */
+  #step-auslan {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto auto auto 1fr;
+  }
+  #step-auslan > .step-label { grid-row: 2; }
+  #step-auslan > .word-title { grid-row: 3; font-size: clamp(3rem, 6vw, 4.6rem); margin: 4px 0 12px; }
+  #step-auslan > .sign-replay-hint { grid-row: 4; }
+  #step-auslan > .sign-attr { grid-row: 5; max-width: 380px; }
+  #step-auslan > .hint { grid-row: 6; max-width: 380px; }
+  #step-auslan > .sign-video-card {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    width: min(100%, calc((100dvh - 230px) * 4 / 3));
+    margin: 0;
+  }
+}
+
