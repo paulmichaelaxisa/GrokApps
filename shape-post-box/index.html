@@ -13,12 +13,13 @@
   <link rel="icon" href="icons/icon-192.png" type="image/png" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <title>Shape Post Box</title>
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <div id="vp" aria-hidden="true">
     <div id="stage"></div>
   </div>
+  <div id="levels" aria-hidden="true"><img id="lv-bg" src="assets/bg-landscape-wide.svg" alt="" draggable="false" /><div id="lv-frame"></div></div>
   <div id="gate" aria-hidden="true"><svg viewBox="0 0 96 96"><circle class="trk" cx="48" cy="48" r="46"/><circle class="fill" cx="48" cy="48" r="46"/></svg></div>
   <div id="panel" role="dialog" aria-label="Grown-up settings">
     <div id="card">
@@ -31,13 +32,16 @@
       <button class="pbtn" id="p-level" aria-label="Level: 3 shapes or 5 shapes">
         <svg viewBox="0 0 64 64" id="p-level-icon"></svg>
       </button>
+      <button class="pbtn" id="p-levels" aria-label="Levels">
+        <svg viewBox="0 0 64 64"><rect x="4" y="8" width="16" height="22" rx="5" fill="#4A3F4F"/><rect x="24" y="8" width="16" height="22" rx="5" fill="#4A3F4F"/><rect x="44" y="8" width="16" height="22" rx="5" fill="#4A3F4F"/><rect x="14" y="36" width="16" height="22" rx="5" fill="#4A3F4F"/><rect x="34" y="36" width="16" height="22" rx="5" fill="#4A3F4F"/></svg>
+      </button>
       <button class="pbtn" id="p-hint" aria-label="Hand hint">
         <svg viewBox="0 0 64 64"><path d="M26 8a4 4 0 0 1 8 0v22l3-1c2-1 5 0 5 3l1-1c2-1 5 0 5 3l1 0c2-1 5 0 5 3v10c0 8-6 14-14 14h-6c-6 0-9-3-13-9l-6-9c-1-3 2-5 5-3l4 4z" fill="#4A3F4F"/><path class="slash" d="M8 56L56 8" stroke="#D3834A" stroke-width="6" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
-  <script src="config.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="config.js?v=2"></script>
+  <script src="app.js?v=2"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {

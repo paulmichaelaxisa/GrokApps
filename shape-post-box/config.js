@@ -8,11 +8,12 @@
  *   sound       soft synthesised chimes (WebAudio). Default OFF. Event hooks: see SOUND_EVENTS in app.js.
  *   haptics     navigator.vibrate on a correct drop / lid pop. Default ON.
  *   parentGate  invisible top-right hold-2s zone + icon-only settings panel. Default ON.
- *   level2      Level 2: all 5 shapes (star + heart), 3 holes per round. Default OFF, parent switch only
- *               (there is no automatic unlock).
+ *   level2      Wakes the "five shapes" tile (star + heart, 3 holes per round) on the level select. Default OFF.
+ *               The tile also wakes by itself after 5 finished classic rounds. A resting tile can still be tapped.
  *   hint        animated hand hint after idle. Default ON.
  *
  * `?dev=1` in the URL lets you override flags for testing, e.g. ?dev=1&sound=1&haptics=0&level2=1
+ * and skips the level select: &level=classic|five|more|numbers|letters (default classic, or five with level2=1).
  */
 window.SPB_FLAGS = {
   sound: false,

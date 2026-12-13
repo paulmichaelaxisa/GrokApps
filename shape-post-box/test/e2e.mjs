@@ -6,6 +6,11 @@ const puppeteer = require(process.env.PUPPETEER_CORE || "/workspace/dl-tools/nod
 const BASE = process.env.BASE || "http://127.0.0.1:8765/";
 const SHOTS = process.env.SHOTS || "/workspace/shape-post-box-shots/";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// v2: without ?dev=1 the picture-only level select shows on launch; tap a tile to start a level
+async function tapTile(page, id) {
+  const r = await page.evaluate((id) => { const b = document.querySelector('.tile[data-level="' + id + '"]').getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height * .6 }; }, id);
+  await page.mouse.click(r.x, r.y); await sleep(400);
+}
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 
@@ -202,7 +207,7 @@ await page.close();
 
 // ================= hint =================
 console.log("Hand hint");
-page = await open(1024, 768, "");
+page = await open(1024, 768, "?dev=1");
 await sleep(3300);
 I = await info(page);
 ok(I.hint, "hand hint starts ~2.5s after load");
@@ -224,6 +229,8 @@ page = await open(1024, 768, "?dev=0", ctx);
 let st = await page.evaluate(() => ({ s: { ...window.SPB.settings }, f: { ...window.SPB.FLAGS } }));
 ok(st.s.sound === false && st.s.haptics === true && st.s.hint === true && st.s.level2 === false, "defaults: sound off, haptics on, hint on, level 2 off");
 ok(st.f.parentGate === true, "parent gate flag on");
+ok(await page.evaluate(() => window.SPB.levelsOpen), "level select shown on launch");
+await tapTile(page, "classic");
 await page.mouse.click(300, 300); // toddler tap elsewhere does nothing
 await page.mouse.move(1000, 20); await page.mouse.down(); await sleep(900); await page.mouse.up(); await sleep(300);
 ok(!(await page.evaluate(() => document.getElementById("panel").classList.contains("open"))), "short press on the corner does not open the panel");
@@ -240,6 +247,8 @@ st = await page.evaluate(() => ({ ...window.SPB.settings, set: window.SPB.round.
 ok(st.sound === true && st.level2 === true && st.haptics === false, "panel toggles sound on, level 2 on, haptics off");
 ok(st.set === "circle,square,triangle" || st.set.split(",").length === 3, "level 2 round has 3 holes: " + st.set);
 await page.reload({ waitUntil: "load" }); await page.waitForSelector("#stage.ready");
+ok(!(await page.evaluate(() => document.querySelector('.tile[data-level="five"]').classList.contains("rest"))), "shape-count switch wakes the five-shapes tile");
+await tapTile(page, "five");
 st = await page.evaluate(() => ({ ...window.SPB.settings }));
 ok(st.sound === true && st.level2 === true && st.haptics === false, "settings persist after reload");
 // level 2 rotation across 5 rounds: every shape appears 3 times

@@ -48,3 +48,20 @@ html,body{margin:0;height:100%;background:#FBEFD8;overflow:hidden;overscroll-beh
 .pbtn svg{width:68px;height:68px}
 .pbtn .slash{display:block}
 .pbtn.on .slash{display:none}
+/* level select (pictures only) */
+#levels{position:fixed;inset:0;z-index:150;background:#FBEFD8;display:none;touch-action:none;overflow:hidden}
+#levels.open{display:block}
+#lv-bg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+#lv-frame{position:absolute;left:0;top:0;transform-origin:0 0}
+#lv-frame img{position:absolute;display:block;-webkit-user-drag:none;user-select:none;pointer-events:none}
+#lv-box{position:absolute;transform-origin:0 0}
+.tile{position:absolute;transition:transform .25s cubic-bezier(.34,1.56,.64,1);touch-action:none}
+#lv-frame .tile img.t{left:0;top:0;width:216px;height:300px}
+#lv-frame .tile img.thalo{left:-92px;top:-50px;width:400px;height:400px;opacity:0;transition:opacity .3s linear}
+#lv-frame .tile img.badge{right:-6px;top:-10px;width:56px;height:56px;display:none}
+#lv-frame .tile.rest img.t{opacity:.78}
+#lv-frame .tile.rest img.badge{display:block}
+.tile.sel{transform:translateY(-10px) scale(1.06)}
+#lv-frame .tile.sel img.thalo{opacity:.75}
+.tile.press{transform:scale(.95)}
+.lvhand,.lvring{left:0;top:0;opacity:0;z-index:5}
