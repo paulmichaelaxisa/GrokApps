@@ -231,7 +231,7 @@
       speak: "train",
       chunks: ["train"],
       groups: ["vehicles"],
-      signbankUrl: "https://auslan.org.au/dictionary/words/train-1.html",
+      signbankUrl: "https://auslan.org.au/dictionary/words/train%20(electric)-1.html",
       signVideo: "signs/train.mp4",
     },
     {
@@ -411,7 +411,7 @@
       speak: "red",
       chunks: ["red"],
       groups: ["colours"],
-      signbankUrl: "https://auslan.org.au/dictionary/words/red-1.html",
+      signbankUrl: "https://auslan.org.au/dictionary/words/red-2.html",
       signVideo: "signs/red.mp4",
     },
     {
@@ -420,7 +420,7 @@
       speak: "blue",
       chunks: ["bloo"],
       groups: ["colours"],
-      signbankUrl: "https://auslan.org.au/dictionary/words/blue-1.html",
+      signbankUrl: "https://auslan.org.au/dictionary/words/blue-2.html",
       signVideo: "signs/blue.mp4",
     },
     {
@@ -438,7 +438,7 @@
       speak: "green",
       chunks: ["green"],
       groups: ["colours"],
-      signbankUrl: "https://auslan.org.au/dictionary/words/green-1.html",
+      signbankUrl: "https://auslan.org.au/dictionary/words/green-2.html",
       signVideo: "signs/green.mp4",
     },
     {
@@ -456,7 +456,7 @@
       speak: "purple",
       chunks: ["PUR", "pul"],
       groups: ["colours"],
-      signbankUrl: "https://auslan.org.au/dictionary/words/purple-2.html",
+      signbankUrl: "https://auslan.org.au/dictionary/words/purple-1.html",
       signVideo: "signs/purple.mp4",
     },
     {
