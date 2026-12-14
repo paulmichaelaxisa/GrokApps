@@ -58,7 +58,7 @@ Toddler drag-and-match game for Liam: post the chunky circle, square and triangl
 
 **Firebase hosting:** [shape-post-box-paul.web.app](https://shape-post-box-paul.web.app)
 
-**Android:** package `com.paulaxisa.shapepostbox` (see [`android/shape-post-box/`](./android/shape-post-box/)). Current App Tester build: [Shape Post Box 1.1.0](https://appdistribution.firebase.google.com/testerapps/1:932049614164:android:32a727f45d68690f7d84c1/releases/0tdnjgeutuq2g).
+**Android:** package `com.paulaxisa.shapepostbox` (see [`android/shape-post-box/`](./android/shape-post-box/)). Current App Tester build: [Shape Post Box 1.1.1](https://appdistribution.firebase.google.com/testerapps/1:932049614164:android:32a727f45d68690f7d84c1/releases/56ut7qiv9q0do).
 
 ### [Hop Hop](./hop-hop/)
 
