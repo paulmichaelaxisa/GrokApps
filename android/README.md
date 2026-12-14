@@ -9,7 +9,7 @@ Capacitor 7 Android projects for the GrokApps that have been wrapped as installa
 | Sleepy Kitten | [`sleepy-kitten/`](./sleepy-kitten/) | `com.paulaxisa.sleepykitten` | 1.0.2 (versionCode 3) |
 | Beach Bubble Pop | [`beach-bubble-pop/`](./beach-bubble-pop/) | `com.paulaxisa.beachbubblepop` | 1.0.2 (versionCode 3) |
 | Smart Home | [`smart-home/`](./smart-home/) | `com.paulaxisa.smarthome` | 1.0.2 (versionCode 3) |
-| Shape Post Box | [`shape-post-box/`](./shape-post-box/) | `com.paulaxisa.shapepostbox` | 1.1.0 (versionCode 2) |
+| Shape Post Box | [`shape-post-box/`](./shape-post-box/) | `com.paulaxisa.shapepostbox` | 1.1.1 (versionCode 3) |
 | Hop Hop | [`hop-hop/`](./hop-hop/) | `com.paulaxisa.hophop` | 1.0.0 (versionCode 1) |
 | Beat Buddies | [`beat-buddies/`](./beat-buddies/) | `com.paulaxisa.beatbuddies` | 1.0.0 (versionCode 1) |
 | Number Train | [`number-train/`](./number-train/) | `com.paulaxisa.numbertrain` | 1.0.0 (versionCode 1) |

@@ -65,3 +65,10 @@ html,body{margin:0;height:100%;background:#FBEFD8;overflow:hidden;overscroll-beh
 #lv-frame .tile.sel img.thalo{opacity:.75}
 .tile.press{transform:scale(.95)}
 .lvhand,.lvring{left:0;top:0;opacity:0;z-index:5}
+/* home button (1.1.1): top-left corner, house glyph only */
+#home{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));width:68px;height:68px;border:0;padding:0;border-radius:22px;
+  background:#FBEFD8;box-shadow:0 0 0 4px #F2A56B,0 5px 0 #E4D0A6;display:none;align-items:center;justify-content:center;z-index:180;touch-action:none;
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1)}
+#home.on{display:flex}
+#home.press{transform:scale(.92)}
+#home svg{width:44px;height:44px;pointer-events:none}

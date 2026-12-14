@@ -4,6 +4,10 @@ Toddler tablet game for Liam (deaf, bilateral cochlear implants). Drag the chunk
 
 Design and art by Remy (design hand-off SPEC v1). Tap and drag only, no text, nothing flashes faster than ~3 changes a second, background `#FBEFD8`. Visual feedback is primary; sound is an optional extra.
 
+## Home button (1.1.1)
+
+While a level is playing (including celebrations) a 68 px house button sits in the top-left corner. A tap returns to the level picker, stops the level (cancels drags, celebration timers, confetti and hints, closes the lid) and highlights the last-played tile. It is hidden on the picker. Android hardware back does the same during a level: starting a level adds one history entry, which back pops. On the picker, back keeps its old behaviour (leaves the app).
+
 ## Levels (1.1.0, Remy's Levels v2 hand-off)
 
 A picture-only level select shows on launch (last-played tile highlighted, never auto-started). A tap on a tile starts that level and it repeats endlessly. Changing level during play is a grown-up action: hold the top-right corner 2 s and tap the levels icon.
@@ -40,6 +44,7 @@ For testing only, `?dev=1&sound=1&haptics=0&parentGate=0&level2=1&hint=0` overri
 
 ```bash
 cd shape-post-box && python3 -m http.server 8765 --bind 127.0.0.1 &
+node test/e2e-home.mjs    # home button + back navigation
 node test/e2e-levels.mjs  # level select + new levels, fit checks, offline
 node test/e2e.mjs      # needs puppeteer-core (PUPPETEER_CORE=/path/to/puppeteer-core) and Chrome
 ```

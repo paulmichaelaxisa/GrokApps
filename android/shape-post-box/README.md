@@ -3,7 +3,7 @@
 Capacitor 7 wrapper around the [Shape Post Box](../../shape-post-box/) web app.
 
 - **Application ID:** `com.paulaxisa.shapepostbox`
-- **Version in this tree:** 1.1.0 (versionCode 2)
+- **Version in this tree:** 1.1.1 (versionCode 3)
 - **Permissions:** `VIBRATE` only (haptics on a correct drop / lid pop). No network permission.
 - **Orientation:** follows the device (`fullUser`), fullscreen, screen kept on.
 - **Needs:** JDK 21, Android SDK, Node.js, and the release keystore (alias `shapepostbox`)

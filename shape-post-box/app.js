@@ -567,13 +567,13 @@
     await tween(s, g, 70, E.outQuad, (e) => { const hc = holeCenter(i, true); s.x = hc.x; s.y = hc.y; s.sx = lerp(1.14, .96, e); s.sy = lerp(.84, 1.04, e); renderShape(s); });
     await tween(s, g, 70, E.outBack, (e) => { const hc = holeCenter(i, true); s.x = hc.x; s.y = hc.y; s.sx = lerp(.96, 1, e); s.sy = lerp(1.04, 1, e); renderShape(s); });
     // 4 sink, clipped by the hole; hole swaps to its "done" art
-    setTimeout(() => holeFill(i, true, 200), 60);
+    later(() => holeFill(i, true, 200), 60);
     await tween(s, g, 260, E.inBack, (e) => {
       const hc = holeCenter(i, true); s.x = hc.x; s.y = hc.y + 60 * L.k * L.pc * e; s.sc = lerp(1, .6, e); s.clip = 50 * e; renderShape(s);
     });
     s.op = 0; s.anim = false; s.el.style.zIndex = ""; renderShape(s); syncSlotShadows();
     rd.finished++;
-    if (rd === round && rd.finished === rd.shapes.length) { rd.busy = true; cancelHint(); setTimeout(() => celebrate(rd), 400); }
+    if (rd === round && rd.finished === rd.shapes.length) { rd.busy = true; cancelHint(); later(() => celebrate(rd), 400); }
     else scheduleHint();
   }
 
@@ -598,7 +598,7 @@
     const next = roundCount + 1;
     const set = pickSet(next), slots = derange(set.length);
     set.forEach((name, i) => { holeEls[i].base.src = A + "hole-" + name + ".svg"; holeFill(i, false, 300); });
-    setTimeout(() => { if (o.gen === g) set.forEach((name, i) => { holeEls[i].done.src = A + "hole-" + name + "-done.svg"; }); }, 340);
+    later(() => { if (o.gen === g) set.forEach((name, i) => { holeEls[i].done.src = A + "hole-" + name + "-done.svg"; }); }, 340);
     old.shapes.forEach((s) => { s.el.remove(); s.sh.remove(); });
     round = { n: next, set, shapes: [], placed: 0, busy: true, finished: 0 };
     roundCount = next;
@@ -609,7 +609,7 @@
     syncSlotShadows();
     const landed = round.shapes.map((s, j) => tumble(s, j * 180));
     // lid closes while the shapes are still settling
-    setTimeout(async () => {
+    later(async () => {
       if (o.gen !== g) return;
       if (!await tween(o, g, 400, E.inOutCubic, (e) => { lidY = -44 * L.k * (1 - e); lidRot = -2.5 * (1 - e); renderBox(); })) return;
       bodyOpen = false; setFace();
@@ -902,6 +902,8 @@
     syncTiles(); layoutLevels();
     lvRoot.classList.add("open");
     log.push("levels:open");
+    syncHome();
+    if (histPushed) { histPushed = false; ignorePop = true; history.back(); } // picker opened from the grown-up panel
     scheduleLvHint(true);
   }
   function hideLevels() {
@@ -952,9 +954,63 @@
     roundCount = 0;
     applyLayout(); buildRound(0); applyLayout();
     hideLevels();
+    syncHome(); pushLevelHistory();
     firstHint = true; lastActivity = performance.now(); scheduleHint();
     log.push("level:" + id);
   }
+
+  // ---------- home button (1.1.1): house icon, top-left, back to the level picker ----------
+  // Game timers that change the scene go through later(), so going home can cancel them all.
+  const laterIds = new Set();
+  function later(fn, ms) { const id = setTimeout(() => { laterIds.delete(id); fn(); }, ms); laterIds.add(id); return id; }
+  function clearLater() { laterIds.forEach(clearTimeout); laterIds.clear(); }
+  const homeBtn = document.getElementById("home");
+  let histPushed = false, ignorePop = false;
+  function syncHome() { homeBtn.classList.toggle("on", !levelsOpen); }
+  function stopDrag() {
+    if (drag.id === null) return;
+    cancelAnimationFrame(drag.raf);
+    const s = drag.s; drag.id = null; drag.s = null;
+    if (s) { s.gen++; s.held = false; s.anim = false; s.lift = 0; s.mag = 0; s.el.style.zIndex = ""; setNear(s.holeIdx, false); }
+  }
+  function goHome(fromPop) {
+    if (levelsOpen) return;
+    stopDrag();
+    clearLater();
+    celebOwner.gen++; boxOwner.gen++;
+    cancelHint();
+    if (panel.classList.contains("open")) { panel.classList.remove("show", "open"); }
+    if (round) { round.shapes.forEach((s) => { s.gen++; s.hinting = false; }); round.busy = true; }
+    [...confettiEl.children].forEach((e) => { if (e.getAnimations) e.getAnimations().forEach((a) => a.cancel()); e.remove(); });
+    document.querySelectorAll(".hole .pop, .hole .halo img").forEach((e) => { if (e.getAnimations) e.getAnimations().forEach((a) => a.cancel()); });
+    holeEls.forEach((h) => h.root.classList.remove("near"));
+    lidY = 0; lidRot = 0; boxSY = 1; boxRot = 0; bodyOpen = false; happyUntil = 0; blinkUntil = 0; renderBox(); setFace();
+    if (fromPop) histPushed = false; // the back button already popped the level entry
+    showLevels();
+    syncHome();
+    log.push("home");
+    if (!fromPop && histPushed) { histPushed = false; ignorePop = true; history.back(); }
+  }
+  // One history entry while a level is playing, so Android back (WebView history) returns to the picker.
+  function pushLevelHistory() {
+    if (histPushed) return;
+    try { history.pushState({ spb: "level" }, ""); histPushed = true; } catch (e) {}
+  }
+  addEventListener("popstate", () => {
+    if (ignorePop) { ignorePop = false; return; }
+    if (!levelsOpen) goHome(true);
+    else histPushed = false;
+  });
+  homeBtn.addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); homeBtn.classList.add("press"); });
+  homeBtn.addEventListener("pointerup", (e) => {
+    e.stopPropagation();
+    const was = homeBtn.classList.contains("press"); homeBtn.classList.remove("press");
+    const r = homeBtn.getBoundingClientRect();
+    if (was && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) goHome(false);
+  });
+  homeBtn.addEventListener("pointercancel", () => homeBtn.classList.remove("press"));
+  homeBtn.addEventListener("pointerleave", () => homeBtn.classList.remove("press"));
+  homeBtn.addEventListener("click", (e) => { e.stopPropagation(); if (e.detail === 0) goHome(false); }); // keyboard/assistive activation
 
   // ---------- boot ----------
   function preload() {
@@ -972,7 +1028,8 @@
   applyLayout();
   buildRound(0);
   applyLayout();
-  if (!DEV_LEVEL || !LEVELS[DEV_LEVEL]) showLevels();
+  if (!DEV_LEVEL || !LEVELS[DEV_LEVEL]) showLevels(); else pushLevelHistory();
+  syncHome();
   preload().then(() => { stage.classList.add("ready"); scheduleHint(); });
   let rz = 0;
   addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { applyLayout(); layoutLevels(); }); });
@@ -980,7 +1037,7 @@
 
   window.SPB = {
     FLAGS, settings, SOUND_EVENTS, log, LEVELS, MORE_COMBOS, CLASH, startLevel, showLevels,
-    get level() { return level; }, get levelsOpen() { return levelsOpen; },
+    get level() { return level; }, get levelsOpen() { return levelsOpen; }, get dragActive() { return drag.id !== null; }, get pendingTimers() { return laterIds.size; },
     get L() { return L; }, get round() { return round; }, get roundCount() { return roundCount; },
     get K() { return K; }, get boxRot() { return boxRot; }, get bodyOpen() { return bodyOpen; },
     holeCenter, stageToClient(x, y) { const r = stage.getBoundingClientRect(); return { x: r.left + x * K, y: r.top + y * K }; },

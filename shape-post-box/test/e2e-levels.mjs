@@ -206,7 +206,7 @@ page = await open(1280, 800, "?dev=1&hint=0&level=letters");
 await page.evaluate(() => navigator.serviceWorker.ready);
 await sleep(2500);
 const cache = await page.evaluate(async () => { const k = await caches.keys(); return { keys: k, n: (await (await caches.open(k[0])).keys()).length }; });
-ok(cache.keys.join() === "shape-post-box-v2" && cache.n >= 100, "SW cache " + cache.keys.join() + " has " + cache.n + " files");
+ok(cache.keys.join() === "shape-post-box-v3" && cache.n >= 100, "SW cache " + cache.keys.join() + " has " + cache.n + " files");
 await page.setOfflineMode(true);
 await page.goto(BASE, { waitUntil: "load" });
 await page.waitForSelector("#stage.ready", { timeout: 8000 });
