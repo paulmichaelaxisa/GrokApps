@@ -1,6 +1,6 @@
 /* Number Train — everything is precached so the app works fully offline.
    Network-first when online (fresh updates), cache fallback offline. */
-const CACHE = "number-train-v1";
+const CACHE = "number-train-v2";
 const ASSETS = [
   "./",
   "./index.html",

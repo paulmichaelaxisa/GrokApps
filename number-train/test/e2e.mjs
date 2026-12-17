@@ -31,10 +31,21 @@ const shot = (page, name) => page.screenshot({ path: SHOTS + name });
 async function client(page, x, y) { return E(page, (x, y) => { const r = document.getElementById("stage").getBoundingClientRect(), s = NT.L().s; return { cx: r.left + x * s, cy: r.top + y * s }; }, x, y); }
 async function tap(page, x, y, hold = 40) { const { cx, cy } = await client(page, x, y); await page.mouse.move(cx, cy); await page.mouse.down(); await sleep(hold); await page.mouse.up(); }
 const TRAY = [150, 386, 622, 858, 1094];
-const card = (page, i) => tap(page, TRAY[i], 688);
+// 1.1.0: the tray has one card per target number, laid out per target, so taps go to card centres read from the app
+const centres = (page) => E(page, () => NT.trayEls().map((c) => ({ x: c.x, y: c.y, boarded: c.boarded, busy: c.busy })));
+const card = async (page, i) => { const c = (await centres(page))[i]; await tap(page, c.x, c.y); };
+// tap the next card that still has its animal (cards are not refilled in 1.1.0)
+const cardNext = async (page) => { const cs = await centres(page); const i = cs.findIndex((c) => !c.boarded && !c.busy); if (i < 0) return -1; await tap(page, cs[i].x, cs[i].y); return i; };
+// animals on screen = animals still on cards + animals seated on the train + an animal mid-hop
+const animalsOnScreen = (page) => E(page, () => {
+  const cards = NT.trayEls().filter((c) => !c.boarded && +getComputedStyle(c.img).opacity > 0.5 && !c.img.src.includes("card-empty")).length;
+  const seated = NT.T() ? NT.T().seats.filter((s) => s.animal).length : 0;
+  const hops = document.querySelectorAll("#fx .hop").length;
+  return { cards, seated, hops, total: cards + seated + hops };
+});
 const events = (page, ev) => E(page, (ev) => NT.state.events.filter((e) => !ev || e.ev === ev), ev);
 const waitEv = async (page, ev, n = 1, ms = 8000) => { const t = Date.now(); while (Date.now() - t < ms) { if ((await events(page, ev)).length >= n) return true; await sleep(50); } return false; };
-async function fill(page, n, gap = 1000) { for (let i = 0; i < n; i++) { await card(page, i % 5); await sleep(gap); } }
+async function fill(page, n, gap = 1000) { for (let i = 0; i < n; i++) { await cardNext(page); await sleep(gap); } }
 
 // ------------------------------------------------------------------ first launch + Home
 console.log("First launch, Home 1280x800");
@@ -93,8 +104,12 @@ await card(page, 2); await sleep(430);
 await shot(page, "play-1-5.png");
 await sleep(1000);
 ok((await events(page, "land")).length === 4, "4 seated, no wrong animal, no wrong order");
-const trayNames = await E(page, () => NT.state.tray.slice());
-ok(new Set(trayNames).size === 5, "tray refills, never runs out, no duplicates: " + trayNames.join(","));
+const trayAfter = await E(page, () => NT.trayEls().map((c) => c.boarded));
+ok(trayAfter.filter(Boolean).length === 4 && trayAfter.length === 5, "1.1.0: 4 boarded cards stay as empty outlines, 1 animal left on the cards: " + JSON.stringify(trayAfter));
+const a5 = await animalsOnScreen(page);
+ok(a5.total === 5, "animals on screen still equal the target 5 (" + JSON.stringify(a5) + ")");
+await card(page, 0); await sleep(300);
+ok((await events(page, "hop")).length === 4, "tapping a boarded (empty) card does nothing");
 // taps on a seated animal, an empty plate, the sign and the loco
 await tap(page, (await E(page, () => NT.T().seats[1].ax)), 470);
 ok((await events(page, "seated-tap")).length === 1, "tap a seated animal -> bounce + soft number");
@@ -122,7 +137,7 @@ ok((await events(page, "queued")).length === 1, "a third tap is gently ignored")
 await sleep(2200);
 ok((await events(page, "land")).length === 2, "queued animal boards after the first lands");
 await fill(page, 4, 1000);
-await card(page, 0); await sleep(430);
+await cardNext(page); await sleep(430);
 await shot(page, "play-6-10.png");
 await sleep(1000);
 ok((await events(page, "land")).length === 7 && (await E(page, () => NT.sign().img.src.endsWith("sign-8-lit7.svg"))), "7 of 8 seated; sign shows 5 + 2 lit pips");
@@ -133,7 +148,7 @@ await page.close();
 console.log("Celebration: target 10");
 page = await open(1280, 800, "&volcheck=0&start=10");
 await tap(page, 640, 690); await sleep(400);
-for (let i = 0; i < 40 && !(await events(page, "celebrate")).length; i++) { await card(page, i % 5); await sleep(450); }
+for (let i = 0; i < 40 && !(await events(page, "celebrate")).length; i++) { await cardNext(page); await sleep(450); }
 ok(await waitEv(page, "celebrate", 1, 8000), "train full -> celebration");
 await sleep(1100);
 await shot(page, "celebration.png");
@@ -177,10 +192,11 @@ console.log("Tap + Drag mode (settings kept from the panel)");
 page = await open(1280, 800, "&volcheck=0&range=5&style=drag&order=seq&calm=0&start=4");
 await tap(page, 640, 690); await sleep(300);
 async function drag(page, from, to) { const a = await client(page, ...from), b = await client(page, ...to); await page.mouse.move(a.cx, a.cy); await page.mouse.down(); for (let i = 1; i <= 8; i++) { await page.mouse.move(a.cx + (b.cx - a.cx) * i / 8, a.cy + (b.cy - a.cy) * i / 8); await sleep(16); } await page.mouse.up(); }
-await drag(page, [150, 688], [300, 400]);
+const dc = await centres(page);
+await drag(page, [dc[0].x, dc[0].y], [300, 400]);
 await sleep(1100);
 ok((await events(page, "drop")).some((e) => e.ok) && (await events(page, "land")).length === 1, "drag a card onto the train -> boards the next seat");
-await drag(page, [386, 688], [600, 760]);
+await drag(page, [dc[1].x, dc[1].y], [600, 760]);
 await sleep(600);
 ok((await events(page, "drop")).some((e) => !e.ok) && (await events(page, "land")).length === 1, "release away from the train -> snaps back, nothing lost");
 await card(page, 2); await sleep(1100);
@@ -230,11 +246,51 @@ for (const [w, h] of [[1024, 768], [1920, 1080], [800, 1280]]) {
   page = await open(w, h, "&volcheck=0&start=7");
   await tap(page, 640, 690); await sleep(300);
   const r = await E(page, () => NT.trayEls().map((c) => c.wrap.getBoundingClientRect()).map((r) => Math.min(r.width, r.height)));
-  ok(Math.min(...r) >= (w > h ? 140 : 100), w + "x" + h + ": smallest card side " + Math.min(...r).toFixed(0) + " px");
+  ok(Math.min(...r) >= (w > h ? 60 : 60), w + "x" + h + ": target 7 cards are in two rows, smallest card side " + Math.min(...r).toFixed(0) + " px");
+  ok((await E(page, () => NT.trayEls().length)) === 7 && (await animalsOnScreen(page)).total === 7, w + "x" + h + ": target 7 shows 7 animals");
   await shot(page, "extra-" + w + "x" + h + ".png");
   ok(page.errors.length === 0, "no console errors " + page.errors.join(" | "));
   await page.close();
 }
+
+// ------------------------------------------------------------------ 1.1.0: animal count = number presented, every number
+console.log("1.1.0 animal count = target, every number 1-10");
+for (const range of [10, 5]) {
+  const max = range;
+  page = await open(1280, 800, "&volcheck=0&range=" + range + "&order=seq&start=1");
+  await tap(page, 640, 690); await sleep(1500);
+  for (let n = 1; n <= max; n++) {
+    await sleep(300);
+    const tgt = await E(page, () => NT.state.target);
+    const cs = await centres(page);
+    const a = await animalsOnScreen(page);
+    const rects = await E(page, () => NT.trayEls().map((c) => { const r = c.wrap.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }));
+    let overlap = false, offscreen = false;
+    for (let i = 0; i < rects.length; i++) {
+      const [l, t, rr, b] = rects[i];
+      if (l < 0 || t < 0 || rr > 1280 || b > 800) offscreen = true;
+      for (let j = i + 1; j < rects.length; j++) { const [l2, t2, r2, b2] = rects[j]; if (l < r2 && l2 < rr && t < b2 && t2 < b) overlap = true; }
+    }
+    const seats = await E(page, () => NT.T().seats.length);
+    ok(tgt === n && cs.length === n && a.total === n && seats === n && !overlap && !offscreen,
+      "range 1-" + range + ": target " + tgt + " -> " + cs.length + " cards, " + a.total + " animals on screen, " + seats + " seats" + (overlap ? ", OVERLAP" : "") + (offscreen ? ", OFFSCREEN" : ""));
+    let stays = true;
+    for (let k = 0; k < n; k++) {
+      await cardNext(page); await sleep(1250);
+      const m = await animalsOnScreen(page);
+      if (m.cards + m.seated !== n) stays = false;
+    }
+    ok(stays, "  target " + n + ": animals on cards + animals on the train = " + n + " after every boarding");
+    ok(await waitEv(page, "target", n + 1, 6000), "  target " + n + " completed and the next target loaded");
+    await sleep(1300);
+  }
+  ok(page.errors.length === 0, "no console errors " + page.errors.join(" | "));
+  await page.close();
+}
+page = await open(1280, 800, "&volcheck=0&order=focus&focus=9&style=drag");
+await tap(page, 640, 690); await sleep(1500);
+ok((await E(page, () => NT.state.target)) === 9 && (await animalsOnScreen(page)).total === 9, "Focus 9 (Tap + Drag): 9 animals on screen");
+await page.close();
 
 await browser.close();
 console.log("\n" + pass + " passed, " + fail + " failed");

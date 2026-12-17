@@ -47,6 +47,7 @@ img{display:block;-webkit-user-drag:none;user-select:none;max-width:none}
 .string{width:6px;border-radius:3px;background:#B89B60}
 .card{cursor:pointer;outline:none;border-radius:40px;transition:opacity .3s,transform .3s}
 .card.away{opacity:0;transform:translateY(40px);pointer-events:none}
+.card.boarded{cursor:default}
 .cardimg{position:absolute;transform-origin:50% 50%}
 .cardimg.empty{opacity:1}
 .card .cardimg:not(.empty){background:transparent}

@@ -11,10 +11,13 @@ Built from Remy's design hand-off (`/workspace/number-train/`: SPEC.md, mockups,
 
 ## What's in it
 - **Home:** title, rainbow arc of numerals 1–10 (tap one to hear it), the cheering hero train (tap the loco for a toot), one big Play button.
+- **1.1.0 — animals match the number (Paul, 17 Dec 2026):** when a target N is presented, the bottom tray shows exactly N animal cards
+  (1 → 1 animal, 2 → 2, … 10 → 10). 1–5: one centred row of full-size cards. 6–10: two rows laid out as a ten-frame (5 on top, N−5 below),
+  cards scaled to 0.53. A card whose animal has boarded stays as its dotted outline and is **not** refilled, so the animals on the cards plus
+  the animals on the train always add up to N; tapping an empty outline does nothing. Previously the tray always showed 5 cards and refilled.
 - **Play:** default range 1–10. Targets 1–5 use one carriage (pitch 160); 6–10 use two carriages (5 + N−5, pitch 88) and the sign shows
   pips as a 5 + N ten-frame. Any card boards the lowest open seat (800 ms hop with a soft arc); a tap during a hop is queued (max 1),
-  more are gently ignored. The card shows a dotted outline and refills 300 ms after landing from the pool of 8 animals (never a
-  duplicate on the tray, never the animal that just boarded). Tap a seated animal: bounce + its number, softly. Tap a plate or the sign:
+  more are gently ignored. The card shows a dotted outline after its animal boards (1.1.0: no refill). Tap a seated animal: bounce + its number, softly. Tap a plate or the sign:
   the number. Tap the loco: toot + steam. After 12 s idle the next-seat glow pulses and the first card wiggles once (no sound).
 - **Celebration (3.5 s):** cheering animals, bouncing carriages, loco cheer, steam, floating stars, big numeral with N stars below,
   spoken "N!" + 3-note flourish, then the train rolls off right and the next target rolls in (Sequential 1→10→1, Random, or Focus).

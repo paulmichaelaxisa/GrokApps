@@ -28,7 +28,24 @@
   var RAIL = 566, HOME_RAIL = 540;
   var ANIMALS = ["bunny", "bear", "duck", "frog", "cat", "puppy", "panda", "chick"];
   var NAMES = { bunny: "Bunny", bear: "Bear", duck: "Duck", frog: "Frog", cat: "Cat", puppy: "Puppy", panda: "Panda", chick: "Chick" };
-  var TRAY_X = [150, 386, 622, 858, 1094], TRAY_Y = 688;
+  var TRAY_Y = 688;
+  // 1.1.0: the tray shows exactly as many animal cards as the target number (was always 5).
+  // 1-5: one row of full-size cards (236x192) at y=688. 6-10: two rows (5 on top, N-5 below) of cards scaled 0.53,
+  // laid out as a ten-frame to match the sign's pips. A card that has boarded stays as its dotted outline and is not
+  // refilled, so the animals on the cards plus the animals on the train always add up to the target.
+  var TRAY_S2 = 0.53, TRAY_PITCH2 = 150, TRAY_ROW2 = [640, 748];
+  function traySlots(N) {
+    var out = [], i;
+    if (N <= 5) {
+      for (i = 0; i < N; i++) out.push({ x: 640 + (i - (N - 1) / 2) * 236, y: TRAY_Y, s: 1 });
+    } else {
+      for (i = 0; i < N; i++) {
+        var top = i < 5, k = top ? i : i - 5;
+        out.push({ x: 640 + (k - 2) * TRAY_PITCH2, y: TRAY_ROW2[top ? 0 : 1], s: TRAY_S2 });
+      }
+    }
+    return out;
+  }
   var STAR_COLS = ["orange", "violet", "mint", "pink", "sun"];
   var HOLD_MS = 3000, IDLE_MS = 12000;
 
@@ -337,7 +354,6 @@
     var first = DEV && qs.get("start") ? +qs.get("start") : nextTarget(0);
     scene.innerHTML = ""; fxl.innerHTML = ""; setRail(RAIL); homeBtn.style.display = "";
     playLayer = el("div", "screen play", scene);
-    buildTray();
     loadTarget(first, false);
     ev("screen", { s: "play" });
   }
@@ -366,7 +382,7 @@
         { duration: still ? 500 : 1100, easing: "cubic-bezier(.2,.7,.3,1)" });
       if (!still) for (var i = 0; i < 2; i++) puff(T, i, T.duo ? 0.7 : 1, 300 + i * 300);
     }
-    trayEls.forEach(function (c) { c.wrap.classList.remove("away"); });
+    buildTray(N);
     ev("target", { n: N });
   }
   function toot(TT) {
@@ -379,24 +395,30 @@
   }
 
   // ---------------------------------------------------------------- tray (SPEC.md 3.5)
-  function pickAnimal(exclude) {
-    var pool = ANIMALS.filter(function (a) { return exclude.indexOf(a) < 0; });
-    return pool[Math.floor(Math.random() * pool.length)];
-  }
-  function buildTray() {
+  // N cards, one per seat of the target: the animals waiting on the cards are the number shown on the sign
+  function buildTray(N) {
+    trayEls.forEach(function (o) { o.wrap.remove(); });
     trayEls = [];
-    var names = ANIMALS.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 5);
-    if (DEV && qs.get("tray")) names = qs.get("tray").split(",");
+    var names = [], bag = [];
+    while (names.length < N) {
+      if (!bag.length) bag = ANIMALS.slice().sort(function () { return Math.random() - 0.5; });
+      var nm = bag.pop();
+      if (names.length && nm === names[names.length - 1] && bag.length) { bag.unshift(nm); continue; }   // no two neighbours alike
+      names.push(nm);
+    }
+    if (DEV && qs.get("tray")) { var qn = qs.get("tray").split(","); names = names.map(function (a, i) { return qn[i] || a; }); }
     ST.tray = names.slice();
-    TRAY_X.forEach(function (x, i) {
-      var wrap = el("div", "card", playLayer, { left: x - 118, top: TRAY_Y - 96, width: 236, height: 192 });
+    traySlots(N).forEach(function (sl, i) {
+      var s = sl.s, x = sl.x, y = sl.y;
+      var wrap = el("div", "card", playLayer, { left: x - 118 * s, top: y - 96 * s, width: 236 * s, height: 192 * s });
       wrap.setAttribute("role", "button"); wrap.tabIndex = 0;
-      var empty = el("img", "cardimg empty", wrap, { left: 6, top: 12, width: 224, height: 184 }); empty.src = A + "card-empty.svg"; empty.alt = "";
-      var img = el("img", "cardimg", wrap, { left: 6, top: 12, width: 224, height: 184 }); img.alt = ""; img.draggable = false;
-      var c = { wrap: wrap, img: img, i: i, x: x, busy: false };
+      var empty = el("img", "cardimg empty", wrap, { left: 6 * s, top: 12 * s, width: 224 * s, height: 184 * s }); empty.src = A + "card-empty.svg"; empty.alt = "";
+      var img = el("img", "cardimg", wrap, { left: 6 * s, top: 12 * s, width: 224 * s, height: 184 * s }); img.alt = ""; img.draggable = false;
+      var c = { wrap: wrap, img: img, i: i, x: x, y: y, s: s, busy: false, boarded: false };
       trayEls.push(c); setCard(c, names[i]);
       bindCard(c);
     });
+    ev("tray", { n: N, cards: trayEls.length });
   }
   function setCard(c, name) { ST.tray[c.i] = name; c.name = name; c.img.src = A + "card-" + name + ".svg"; c.wrap.setAttribute("aria-label", NAMES[name] + ", tap to add to the train"); }
 
@@ -406,7 +428,7 @@
       if (e.button > 0) return;
       e.preventDefault(); touched();
       if (S.style !== "drag") { tapCard(c); return; }
-      if (c.busy || ST.celebrating || ST.leaving || ST.screen !== "play") return;
+      if (c.busy || c.boarded || ST.celebrating || ST.leaving || ST.screen !== "play") return;
       try { c.wrap.setPointerCapture(e.pointerId); } catch (x) {}
       drag = { x0: e.clientX, y0: e.clientY, moved: false, sp: null };
       if (AU) AU.hop();
@@ -424,13 +446,13 @@
       if (!drag) return;
       var d = drag; drag = null;
       if (!d.moved) { if (!cancel) tapCard(c, true); return; }
-      var p = d.p || { x: c.x, y: TRAY_Y };
-      if (!cancel && p.y < 640 && ST.seated < ST.target && !ST.flying && !ST.celebrating) { board(c, { x: p.x, y: p.y + 60, sp: d.sp, scale: 0.9 }); ev("drop", { ok: true }); }
+      var p = d.p || { x: c.x, y: c.y };
+      if (!cancel && p.y < Math.min(640, c.y - 48) && ST.seated < ST.target && !ST.flying && !ST.celebrating) { board(c, { x: p.x, y: p.y + 60, sp: d.sp, scale: 0.9 }); ev("drop", { ok: true }); }
       else {   // snap back with a soft hop, no failure sound
         var sx = p.x, sy = p.y + 60, t0 = performance.now(), dur = 380;
         (function back() {
           var t = Math.min(1, (performance.now() - t0) / dur), q = 1 - (1 - t) * (1 - t);
-          setHop(d.sp, sx + (c.x - sx) * q, sy + (TRAY_Y + 70 - sy) * q - 60 * 4 * q * (1 - q), 0.9 - 0.02 * q, 0);
+          setHop(d.sp, sx + (c.x - sx) * q, sy + (c.y + 70 * c.s - sy) * q - 60 * 4 * q * (1 - q), 0.9 - 0.02 * q, 0);
           if (t < 1) requestAnimationFrame(back); else { d.sp.remove(); c.img.style.opacity = ""; }
         })();
         ev("drop", { ok: false });
@@ -444,7 +466,7 @@
 
   // ---------------------------------------------------------------- boarding (SPEC.md section 4 + timing table)
   function tapCard(c, silentHop) {
-    if (ST.screen !== "play" || ST.celebrating || ST.leaving || c.busy) return;
+    if (ST.screen !== "play" || ST.celebrating || ST.leaving || c.busy || c.boarded) return;   // a boarded card is an empty outline
     if (ST.seated + (ST.flying ? 1 : 0) >= ST.target) return;          // train full: gently ignored
     var t0 = performance.now();
     if (!silentHop && AU) AU.hop();                                      // tap -> sound first (< 50 ms)
@@ -468,7 +490,7 @@
     c.img.style.opacity = "0";                                           // card -> card-empty (dotted outline)
     ST.lastBoarded = name;
     var sp = from && from.sp ? from.sp : hopSprite(name, true);
-    var x0 = from ? from.x : c.x, y0 = from ? from.y : 730, s0 = from ? from.scale : 0.86;
+    var x0 = from ? from.x : c.x, y0 = from ? from.y : c.y + 42 * c.s, s0 = from ? from.scale : 0.86 * c.s;
     var x1 = seat.ax, y1 = RAIL - 138, s1 = TT.asc;
     var dur = (RM ? 250 : 800) * slowK(), t0 = performance.now();
     ev("hop", { slot: c.i, seat: seat.n, name: name });
@@ -501,13 +523,12 @@
       else if (ST.queued) { var q = ST.queued; ST.queued = null; tm(120, function () { q.busy = false; tapCard(q, true); }); }
     }
   }
+  // 1.1.0: no refill. The boarded animal stays on the train and its card stays a dotted outline,
+  // so the number of animals on screen stays equal to the target.
   function refill(c) {
-    var visible = trayEls.filter(function (o) { return o !== c; }).map(function (o) { return o.name; });
-    var nm = pickAnimal(visible.concat([ST.lastBoarded, c.name]));
-    setCard(c, nm);
-    c.img.style.opacity = "";
-    anim(c.img, [{ opacity: 0, transform: "scale(.85)" }, { opacity: 1, transform: "scale(1)" }], { duration: 250, easing: "ease-out" });
-    c.busy = false;
+    c.boarded = true; c.busy = false;
+    c.wrap.classList.add("boarded");
+    c.wrap.setAttribute("aria-label", "Empty card");
   }
 
   // ---------------------------------------------------------------- celebration (3.5 s, SPEC.md 4.7)
@@ -558,7 +579,7 @@
     if (ST.screen === "play" && !ST.celebrating && !ST.flying && !ST.leaving && !ST.panelOpen && now - ST.lastInput > IDLE_MS && !ST.idleShown) {
       ST.idleShown = true;
       if (!RM) T.halo.classList.add("pulse");
-      var c = trayEls.find(function (o) { return !o.busy; });
+      var c = trayEls.find(function (o) { return !o.busy && !o.boarded; });
       if (c && !RM) anim(c.img, [{ transform: "rotate(0)" }, { transform: "rotate(-4deg)" }, { transform: "rotate(4deg)" }, { transform: "rotate(-2deg)" }, { transform: "rotate(0)" }], { duration: 1600, easing: "ease-in-out" });
       ev("idle-hint");
     }
@@ -647,7 +668,7 @@
   if (DEV) window.NT = {
     S: S, state: ST, L: function () { return L; }, T: function () { return T; }, sign: function () { return sign; },
     actx: function () { return actx; }, AU: function () { return AU; }, audioReady: function () { return audioLoading; },
-    hold: function (ms) { NT_hold(ms); }, trayEls: function () { return trayEls; }, RM: RM,
+    hold: function (ms) { NT_hold(ms); }, trayEls: function () { return trayEls; }, traySlots: traySlots, RM: RM,
   };
 
   // Service worker
