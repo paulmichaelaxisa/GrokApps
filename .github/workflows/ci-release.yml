@@ -1,0 +1,228 @@
+name: CI and release
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["*-v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: App to build
+        type: choice
+        required: true
+        default: number-train
+        options:
+          - number-train
+          - shape-post-box
+          - liam-words
+          - beach-bubble-pop
+          - beat-buddies
+          - hop-hop
+          - sleepy-kitten
+          - daily-learn
+          - smart-home
+      mode:
+        description: build-only (APK as artifact) or release (App Tester + web)
+        type: choice
+        required: true
+        default: build-only
+        options:
+          - build-only
+          - release
+      notes:
+        description: Release notes (optional; defaults to recent commits for the app)
+        type: string
+        required: false
+      version:
+        description: Version name (optional; defaults to the tag, or the version in the repo)
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.app || '' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Tests
+    if: github.event_name != 'push' || github.ref_type != 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install puppeteer-core
+        run: npm install --prefix .ci-tools --no-save --no-audit --no-fund puppeteer-core@23
+      - name: Work out which apps changed
+        id: changed
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          IN_APP: ${{ inputs.app }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            apps="$IN_APP"
+          else
+            if [ -z "$BASE_SHA" ] || ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+              files=$(git ls-files)
+            else
+              files=$(git diff --name-only "$BASE_SHA" HEAD)
+            fi
+            apps=""
+            for a in number-train shape-post-box liam-words beach-bubble-pop beat-buddies hop-hop sleepy-kitten daily-learn smart-home animal-parade car-window-peek bbq-dashboard project-rehearsal; do
+              if echo "$files" | grep -qE "^($a|android/$a)/"; then apps="$apps $a"; fi
+            done
+            if echo "$files" | grep -qE '^\.github/'; then
+              apps="number-train shape-post-box liam-words beat-buddies hop-hop sleepy-kitten smart-home"
+            fi
+          fi
+          echo "apps=$apps"
+          echo "apps=$apps" >> "$GITHUB_OUTPUT"
+      - name: Run tests
+        run: |
+          rc=0
+          for a in ${{ steps.changed.outputs.apps }}; do
+            echo "=== $a"
+            bash .github/scripts/run_tests.sh "$a" || rc=1
+          done
+          exit $rc
+
+  build:
+    name: Build ${{ inputs.app || github.ref_name }}
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_type == 'tag')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Resolve app, mode and versions
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          IN_APP: ${{ inputs.app }}
+          IN_MODE: ${{ inputs.mode }}
+          IN_VERSION: ${{ inputs.version }}
+          IN_NOTES: ${{ inputs.notes }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: python3 .github/scripts/resolve.py
+      - name: Install Capacitor and sync web assets
+        working-directory: ${{ steps.meta.outputs.android_dir }}
+        run: |
+          npm ci --no-audit --no-fund
+          ./scripts/sync-www.sh
+          npx cap sync android
+      - name: Set versionCode and versionName
+        env:
+          ANDROID_DIR: ${{ steps.meta.outputs.android_dir }}
+          VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+          VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+        run: |
+          f="$ANDROID_DIR/android/app/build.gradle"
+          sed -i -E "s/versionCode[[:space:]]+[0-9]+/versionCode $VERSION_CODE/" "$f"
+          sed -i -E "s/versionName[[:space:]]+\"[^\"]*\"/versionName \"$VERSION_NAME\"/" "$f"
+          grep -E 'versionCode|versionName' "$f"
+      - name: Decode signing key
+        env:
+          ANDROID_DIR: ${{ steps.meta.outputs.android_dir }}
+          KEYSTORE_FILE: ${{ steps.meta.outputs.keystore_file }}
+          KEYSTORE_B64: ${{ secrets[format('{0}_KEYSTORE_BASE64', steps.meta.outputs.secret_prefix)] }}
+          STORE_PASSWORD: ${{ secrets[format('{0}_STORE_PASSWORD', steps.meta.outputs.secret_prefix)] }}
+          KEY_PASSWORD: ${{ secrets[format('{0}_KEY_PASSWORD', steps.meta.outputs.secret_prefix)] }}
+          KEY_ALIAS: ${{ secrets[format('{0}_KEY_ALIAS', steps.meta.outputs.secret_prefix)] }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ] || [ -z "$KEY_ALIAS" ]; then
+            echo "::error::Signing secrets for this app are missing"; exit 1
+          fi
+          mkdir -p "$ANDROID_DIR/keystore"
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$ANDROID_DIR/keystore/$KEYSTORE_FILE"
+          umask 077
+          {
+            echo "storeFile=../keystore/$KEYSTORE_FILE"
+            printf 'storePassword=%s\n' "$STORE_PASSWORD"
+            printf 'keyAlias=%s\n' "$KEY_ALIAS"
+            printf 'keyPassword=%s\n' "$KEY_PASSWORD"
+          } > "$ANDROID_DIR/keystore.properties"
+      - name: Build signed release APK
+        working-directory: ${{ steps.meta.outputs.android_dir }}/android
+        run: ./gradlew assembleRelease --no-daemon
+      - name: Verify signature and collect APK
+        id: apk
+        env:
+          ANDROID_DIR: ${{ steps.meta.outputs.android_dir }}
+          APP: ${{ steps.meta.outputs.app }}
+          VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+          VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+        run: |
+          apk=$(ls "$ANDROID_DIR"/android/app/build/outputs/apk/release/*.apk | head -1)
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$bt/apksigner" verify --print-certs "$apk" | grep -E 'Verified|Signer #1 certificate SHA-256'
+          "$bt/aapt" dump badging "$apk" | grep -E "^package:"
+          mkdir -p out
+          name="$APP-v$VERSION_NAME-$VERSION_CODE-release.apk"
+          cp "$apk" "out/$name"
+          echo "path=out/$name" >> "$GITHUB_OUTPUT"
+      - name: Remove signing files
+        if: always()
+        env:
+          ANDROID_DIR: ${{ steps.meta.outputs.android_dir }}
+        run: rm -rf "$ANDROID_DIR/keystore.properties" "$ANDROID_DIR/keystore"
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.app }}-${{ steps.meta.outputs.version_name }}-${{ steps.meta.outputs.version_code }}
+          path: ${{ steps.apk.outputs.path }}
+          if-no-files-found: error
+      - name: Stage web files for hosting
+        if: steps.meta.outputs.hosting_site != ''
+        env:
+          APP: ${{ steps.meta.outputs.app }}
+          VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/hosting"
+          python3 .github/scripts/stage_web.py "$APP" "$RUNNER_TEMP/hosting" "$VERSION_CODE"
+      - name: Release to Firebase App Distribution and Hosting
+        if: steps.meta.outputs.mode == 'release'
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          APK: ${{ steps.apk.outputs.path }}
+          APP_ID: ${{ steps.meta.outputs.firebase_app_id }}
+          GROUPS: ${{ steps.meta.outputs.tester_groups }}
+          TESTERS: ${{ steps.meta.outputs.tester_emails }}
+          SITE: ${{ steps.meta.outputs.hosting_site }}
+          NOTES: ${{ steps.meta.outputs.notes }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::error::FIREBASE_SERVICE_ACCOUNT secret is not set"; exit 1
+          fi
+          umask 077
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json"
+          printf '%s\n' "$NOTES" > "$RUNNER_TEMP/notes.txt"
+          args=(appdistribution:distribute "$APK" --app "$APP_ID" --release-notes-file "$RUNNER_TEMP/notes.txt" --project beach-bubble-pop-paul --non-interactive)
+          if [ -n "$GROUPS" ]; then args+=(--groups "$GROUPS"); fi
+          if [ -n "$TESTERS" ]; then args+=(--testers "$TESTERS"); fi
+          npx -y firebase-tools@15 "${args[@]}"
+          if [ -n "$SITE" ]; then
+            (cd "$RUNNER_TEMP/hosting" && npx -y firebase-tools@15 deploy --only "hosting:$SITE" --project beach-bubble-pop-paul --non-interactive)
+          else
+            echo "No hosting site for this app; web deploy skipped."
+          fi
+          rm -f "$RUNNER_TEMP/firebase-sa.json"

@@ -23,3 +23,6 @@ keystore/
 *.jks
 *.keystore
 config.local.js
+
+# CI scratch
+.ci-tools/

@@ -1,0 +1,92 @@
+{
+  "number-train": {
+    "dir": "number-train",
+    "android": "android/number-train",
+    "firebaseAppId": "1:932049614164:android:794c016b8f7c4d497d84c1",
+    "hostingSite": "number-train-paul",
+    "testers": {
+      "groups": "family"
+    },
+    "keystoreFile": "numbertrain-release.jks"
+  },
+  "shape-post-box": {
+    "dir": "shape-post-box",
+    "android": "android/shape-post-box",
+    "firebaseAppId": "1:932049614164:android:32a727f45d68690f7d84c1",
+    "hostingSite": "shape-post-box-paul",
+    "testers": {
+      "groups": "family"
+    },
+    "keystoreFile": "shapepostbox-release.jks"
+  },
+  "liam-words": {
+    "dir": "liam-words",
+    "android": "android/liam-words",
+    "firebaseAppId": "1:932049614164:android:827b9c77532a2b267d84c1",
+    "hostingSite": "liam-words-paul",
+    "testers": {
+      "groups": "family"
+    },
+    "keystoreFile": "liamwords-release.jks"
+  },
+  "beach-bubble-pop": {
+    "dir": "beach-bubble-pop",
+    "android": "android/beach-bubble-pop",
+    "firebaseAppId": "1:932049614164:android:d4b3184bdbd349307d84c1",
+    "hostingSite": "beach-bubble-pop-paul",
+    "testers": {
+      "groups": "family"
+    },
+    "keystoreFile": "beachbubblepop-release.jks"
+  },
+  "beat-buddies": {
+    "dir": "beat-buddies",
+    "android": "android/beat-buddies",
+    "firebaseAppId": "1:932049614164:android:bf1e81daf73f03d97d84c1",
+    "hostingSite": "beat-buddies-paul",
+    "testers": {
+      "groups": "family"
+    },
+    "keystoreFile": "beatbuddies-release.jks"
+  },
+  "hop-hop": {
+    "dir": "hop-hop",
+    "android": "android/hop-hop",
+    "firebaseAppId": "1:932049614164:android:40f45eb8bcfed2e57d84c1",
+    "hostingSite": "hop-hop-paul",
+    "testers": {
+      "groups": "family"
+    },
+    "keystoreFile": "hophop-release.jks"
+  },
+  "sleepy-kitten": {
+    "dir": "sleepy-kitten",
+    "android": "android/sleepy-kitten",
+    "firebaseAppId": "1:932049614164:android:072a800c20adea717d84c1",
+    "hostingSite": "sleepy-kitten-paul",
+    "testers": {
+      "groups": "family"
+    },
+    "keystoreFile": "sleepykitten-release.jks"
+  },
+  "daily-learn": {
+    "dir": "daily-learn",
+    "android": "android/daily-learn",
+    "firebaseAppId": "1:932049614164:android:ebe770aa36c255287d84c1",
+    "hostingSite": null,
+    "testers": {
+      "testers": "paul.axisa@gmail.com"
+    },
+    "keystoreFile": "dailylearn-release.jks"
+  },
+  "smart-home": {
+    "dir": "smart-home",
+    "android": "android/smart-home",
+    "firebaseAppId": "1:932049614164:android:6f0f11fe7ca50deb7d84c1",
+    "hostingSite": "smart-home-paul",
+    "testers": {
+      "testers": "paul.axisa@gmail.com"
+    },
+    "keystoreFile": "smarthome-release.jks"
+  }
+}
