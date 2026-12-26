@@ -23,7 +23,7 @@ on:
           - daily-learn
           - smart-home
       mode:
-        description: build-only (APK as artifact) or release (App Tester + web)
+        description: build-only (build and verify; kids apps keep the APK as an artifact) or release (App Tester + web)
         type: choice
         required: true
         default: build-only
@@ -185,8 +185,11 @@ jobs:
           ANDROID_DIR: ${{ steps.meta.outputs.android_dir }}
         run: rm -rf "$ANDROID_DIR/keystore.properties" "$ANDROID_DIR/keystore"
       - name: Upload APK artifact
+        # The repo is public, so Paul-only apps (daily-learn, smart-home) never upload their APK.
+        if: steps.meta.outputs.app != 'daily-learn' && steps.meta.outputs.app != 'smart-home'
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: ${{ steps.meta.outputs.app }}-${{ steps.meta.outputs.version_name }}-${{ steps.meta.outputs.version_code }}
           path: ${{ steps.apk.outputs.path }}
           if-no-files-found: error
