@@ -60,7 +60,7 @@ jobs:
         with:
           node-version: 22
       - name: Install puppeteer-core
-        run: npm install --prefix .ci-tools --no-save --no-audit --no-fund puppeteer-core@23
+        run: npm install --prefix .ci-tools --no-save --no-audit --no-fund puppeteer-core@22
       - name: Work out which apps changed
         id: changed
         env:
