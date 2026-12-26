@@ -26,3 +26,4 @@ config.local.js
 
 # CI scratch
 .ci-tools/
+__pycache__/
