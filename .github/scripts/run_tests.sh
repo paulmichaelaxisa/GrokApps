@@ -35,6 +35,10 @@ case "$app" in
   chess-coach)
     run node --test chess-coach/test/chess.test.mjs
     ;;
+  aud-idr-converter)
+    run node aud-idr-converter/test/unit.test.js
+    run node aud-idr-converter/test/e2e.test.js
+    ;;
   smart-home)
     run bash -c 'cd smart-home && node --test test/protocol.test.mjs'
     ;;

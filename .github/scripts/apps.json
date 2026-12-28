@@ -98,5 +98,15 @@
       "testers": "paul.axisa@gmail.com"
     },
     "keystoreFile": "chesscoach-release.jks"
+  },
+  "aud-idr-converter": {
+    "dir": "aud-idr-converter",
+    "android": "android/aud-idr-converter",
+    "firebaseAppId": "1:932049614164:android:a6dd19c744aa0b947d84c1",
+    "hostingSite": "aud-idr-converter-paul",
+    "testers": {
+      "groups": "family"
+    },
+    "keystoreFile": "audidr-release.jks"
   }
 }

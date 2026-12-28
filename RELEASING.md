@@ -55,6 +55,7 @@ The tag message becomes the release notes. A lightweight tag (no message) falls 
 | Sleepy Kitten | `sleepy-kitten-v` | family | sleepy-kitten-paul.web.app |
 | Daily Learn | `daily-learn-v` | paul.axisa@gmail.com only | no hosting site |
 | Smart Home | `smart-home-v` | paul.axisa@gmail.com only | smart-home-paul.web.app (demo) |
+| AUD ⇄ IDR Converter | `aud-idr-converter-v` | family | aud-idr-converter-paul.web.app |
 | Chess Coach | `chess-coach-v` | paul.axisa@gmail.com only | no hosting site |
 
 ASX Sim Viewer and Household Money are not in this repo and are not built by this workflow.

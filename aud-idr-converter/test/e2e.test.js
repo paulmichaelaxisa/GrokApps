@@ -8,6 +8,7 @@ const assert = require("assert");
 
 function loadPuppeteer() {
   const candidates = [
+    process.env.PUPPETEER_CORE || "puppeteer-core",
     "puppeteer-core",
     "/workspace/grokapps-ci-work/node_modules/puppeteer-core",
     path.resolve(__dirname, "../../node_modules/puppeteer-core")
