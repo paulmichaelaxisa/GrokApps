@@ -1,0 +1,8 @@
+{
+  "appId": "com.paulaxisa.audidrconverter",
+  "appName": "AUD ⇄ IDR",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#F7F5F0"
+  }
+}
