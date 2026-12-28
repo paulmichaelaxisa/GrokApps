@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chess Coach launcher icon: checkerboard with a pawn. Vector only, so the
+     wrapper needs no binary PNG assets. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#1d2b1f" android:pathData="M0,0h108v108h-108z" />
+    <path android:fillColor="#ecdcb9" android:pathData="M24,24h15v15h-15zM54,24h15v15h-15zM39,39h15v15h-15zM69,39h15v15h-15zM24,54h15v15h-15zM54,54h15v15h-15zM39,69h15v15h-15zM69,69h15v15h-15z" />
+    <path android:fillColor="#a97c50" android:pathData="M39,24h15v15h-15zM69,24h15v15h-15zM24,39h15v15h-15zM54,39h15v15h-15zM39,54h15v15h-15zM69,54h15v15h-15zM24,69h15v15h-15zM54,69h15v15h-15z" />
+    <path android:fillColor="#141414" android:strokeColor="#f3efe4" android:strokeWidth="1.6"
+        android:pathData="M54,38 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 M50,47 h8 l5,16 h-18 z M42,65 h24 v6 h-24 z" />
+</vector>

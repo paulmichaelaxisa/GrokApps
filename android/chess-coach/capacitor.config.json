@@ -1,0 +1,6 @@
+{
+  "appId": "com.paulaxisa.chesscoach",
+  "appName": "Chess Coach",
+  "webDir": "www",
+  "android": { "backgroundColor": "#1d2b1f" }
+}

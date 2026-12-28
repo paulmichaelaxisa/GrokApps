@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#1d2b1f"/>
+  <g>
+    <rect x="96" y="96" width="80" height="80" fill="#ecdcb9"/><rect x="176" y="96" width="80" height="80" fill="#a97c50"/><rect x="256" y="96" width="80" height="80" fill="#ecdcb9"/><rect x="336" y="96" width="80" height="80" fill="#a97c50"/>
+    <rect x="96" y="176" width="80" height="80" fill="#a97c50"/><rect x="176" y="176" width="80" height="80" fill="#ecdcb9"/><rect x="256" y="176" width="80" height="80" fill="#a97c50"/><rect x="336" y="176" width="80" height="80" fill="#ecdcb9"/>
+    <rect x="96" y="256" width="80" height="80" fill="#ecdcb9"/><rect x="176" y="256" width="80" height="80" fill="#a97c50"/><rect x="256" y="256" width="80" height="80" fill="#ecdcb9"/><rect x="336" y="256" width="80" height="80" fill="#a97c50"/>
+    <rect x="96" y="336" width="80" height="80" fill="#a97c50"/><rect x="176" y="336" width="80" height="80" fill="#ecdcb9"/><rect x="256" y="336" width="80" height="80" fill="#a97c50"/><rect x="336" y="336" width="80" height="80" fill="#ecdcb9"/>
+  </g>
+  <text x="256" y="372" font-size="300" text-anchor="middle" fill="#141414" stroke="#f3efe4" stroke-width="6" font-family="DejaVu Sans, sans-serif">&#9822;</text>
+</svg>

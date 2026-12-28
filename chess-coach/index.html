@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="description" content="Chess Coach — play chess against the phone at four difficulty levels. Level 1 shows hints and explains the strategy behind each move." />
+  <meta name="theme-color" content="#1d2b1f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Chess Coach" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <title>Chess Coach</title>
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <main id="app">
+    <header>
+      <h1>♞ Chess Coach</h1>
+      <p id="status" role="status">Your move</p>
+    </header>
+
+    <section id="levels" aria-label="Difficulty level"></section>
+    <p id="level-blurb"></p>
+
+    <div id="captured-top" class="captured" aria-hidden="true"></div>
+    <div id="board-wrap">
+      <div id="board" role="grid" aria-label="Chess board"></div>
+    </div>
+    <div id="captured-bottom" class="captured" aria-hidden="true"></div>
+
+    <section id="coach" aria-live="polite">
+      <h2 id="coach-title">Coach</h2>
+      <p id="coach-text">Pick a level and make a move. On Level 1 I'll show you a hint and explain the idea behind it.</p>
+    </section>
+
+    <nav id="controls">
+      <button id="btn-new" type="button">New game</button>
+      <button id="btn-hint" type="button">Hint</button>
+      <button id="btn-undo" type="button">Undo</button>
+      <button id="btn-flip" type="button">Flip</button>
+      <button id="btn-side" type="button">Play Black</button>
+    </nav>
+
+    <section id="moves-wrap">
+      <h2>Moves</h2>
+      <ol id="moves"></ol>
+    </section>
+  </main>
+
+  <div id="promo" hidden role="dialog" aria-modal="true" aria-label="Choose promotion piece">
+    <div class="promo-card">
+      <p>Promote to:</p>
+      <div id="promo-choices"></div>
+    </div>
+  </div>
+
+  <script src="chess.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

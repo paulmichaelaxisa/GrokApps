@@ -88,5 +88,15 @@
       "testers": "paul.axisa@gmail.com"
     },
     "keystoreFile": "smarthome-release.jks"
+  },
+  "chess-coach": {
+    "dir": "chess-coach",
+    "android": "android/chess-coach",
+    "firebaseAppId": "",
+    "hostingSite": null,
+    "testers": {
+      "testers": "paul.axisa@gmail.com"
+    },
+    "keystoreFile": "chesscoach-release.jks"
   }
 }

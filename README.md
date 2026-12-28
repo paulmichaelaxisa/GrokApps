@@ -84,6 +84,14 @@ Counting game for Liam, best on a tablet in landscape: tap any animal and it hop
 
 **Android:** package `com.paulaxisa.numbertrain` (see [`android/number-train/`](./android/number-train/)). Current App Tester build: [Number Train 1.0.0](https://appdistribution.firebase.google.com/testerapps/1:932049614164:android:794c016b8f7c4d497d84c1/releases/6847eq4j6hd8g).
 
+### [Chess Coach](./chess-coach/)
+
+Chess against an on-device engine at four difficulty levels. Level 1 (Learner) shows a hint on every turn and explains the strategy behind it, grades your move, and explains its own moves; Levels 2–4 (Casual, Club, Strong) play progressively harder with hints on request. Full rules, saved game, undo, flip, play either colour, works offline.
+
+**Preview:** [raw.githack](https://raw.githack.com/paulmichaelaxisa/GrokApps/main/chess-coach/index.html)
+
+**Android:** package `com.paulaxisa.chesscoach` (see [`android/chess-coach/`](./android/chess-coach/)).
+
 ### [Animal Parade](./animal-parade/)
 
 Toddler PWA: a short parade of animals, with zoom reactions and no immediate repeats.

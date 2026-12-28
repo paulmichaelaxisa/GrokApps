@@ -1,0 +1,20 @@
+{
+  "name": "Chess Coach",
+  "short_name": "Chess Coach",
+  "description": "Play chess at four difficulty levels. Level 1 shows hints and explains the strategy behind each move.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d2b1f",
+  "theme_color": "#1d2b1f",
+  "lang": "en-AU",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

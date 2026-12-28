@@ -32,6 +32,9 @@ case "$app" in
   sleepy-kitten)
     for t in sleepy-kitten/test/*.test.mjs; do run node "$t"; done
     ;;
+  chess-coach)
+    run node --test chess-coach/test/chess.test.mjs
+    ;;
   smart-home)
     run bash -c 'cd smart-home && node --test test/protocol.test.mjs'
     ;;
