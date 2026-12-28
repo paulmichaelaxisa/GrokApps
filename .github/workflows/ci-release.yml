@@ -22,6 +22,7 @@ on:
           - sleepy-kitten
           - daily-learn
           - smart-home
+          - chess-coach
       mode:
         description: build-only (build and verify; kids apps keep the APK as an artifact) or release (App Tester + web)
         type: choice
@@ -77,11 +78,11 @@ jobs:
               files=$(git diff --name-only "$BASE_SHA" HEAD)
             fi
             apps=""
-            for a in number-train shape-post-box liam-words beach-bubble-pop beat-buddies hop-hop sleepy-kitten daily-learn smart-home animal-parade car-window-peek bbq-dashboard project-rehearsal; do
+            for a in number-train shape-post-box liam-words beach-bubble-pop beat-buddies hop-hop sleepy-kitten daily-learn smart-home chess-coach animal-parade car-window-peek bbq-dashboard project-rehearsal; do
               if echo "$files" | grep -qE "^($a|android/$a)/"; then apps="$apps $a"; fi
             done
             if echo "$files" | grep -qE '^\.github/'; then
-              apps="number-train shape-post-box liam-words beat-buddies hop-hop sleepy-kitten smart-home"
+              apps="number-train shape-post-box liam-words beat-buddies hop-hop sleepy-kitten smart-home chess-coach"
             fi
           fi
           echo "apps=$apps"
@@ -192,8 +193,8 @@ jobs:
           ANDROID_DIR: ${{ steps.meta.outputs.android_dir }}
         run: rm -rf "$ANDROID_DIR/keystore.properties" "$ANDROID_DIR/keystore"
       - name: Upload APK artifact
-        # The repo is public, so Paul-only apps (daily-learn, smart-home) never upload their APK.
-        if: steps.meta.outputs.app != 'daily-learn' && steps.meta.outputs.app != 'smart-home'
+        # The repo is public, so Paul-only apps (daily-learn, smart-home, chess-coach) never upload their APK.
+        if: steps.meta.outputs.app != 'daily-learn' && steps.meta.outputs.app != 'smart-home' && steps.meta.outputs.app != 'chess-coach'
         uses: actions/upload-artifact@v4
         with:
           retention-days: 7

@@ -15,11 +15,11 @@ The normal path is the **CI and release** GitHub Actions workflow
 Before the first run, add the signing secrets for this app
 (`CHESS_COACH_KEYSTORE_BASE64`, `CHESS_COACH_STORE_PASSWORD`,
 `CHESS_COACH_KEY_ALIAS`, `CHESS_COACH_KEY_PASSWORD`) from a new
-`chesscoach-release.jks` keystore. `build-only` mode then produces the signed
-APK as a workflow artifact. `release` mode additionally needs the app
-registered in Firebase and its App ID filled into
-`.github/scripts/apps.json` (`firebaseAppId`, currently empty) — until then
-use `build-only`.
+`chesscoach-release.jks` keystore. `build-only` mode then builds the signed
+APK and checks its signature. Chess Coach is Paul-only and this repo is public,
+so the APK is not uploaded as a workflow artifact; the run log shows the
+signature check. The app is registered in Firebase, and its App ID is in
+`.github/scripts/apps.json` (`firebaseAppId`).
 
 Locally:
 
@@ -52,7 +52,4 @@ registration. `www/` is gitignored.
 - Launcher icon and splash are vector drawables
   (`res/drawable/ic_launcher.xml`, `splash.xml`) — no binary PNG assets.
 - `android/gradlew`, `android/gradle/wrapper/gradle-wrapper.jar` and
-  `scripts/sync-www.sh` are symlinks to the Number Train wrapper's copies.
-  They were pushed through the GitHub API, which cannot upload binary files
-  or set the executable bit; the symlinks keep CI working. Replace them with
-  real copies from any other wrapper if you prefer.
+  `scripts/sync-www.sh` are copies of the Number Train wrapper's files.

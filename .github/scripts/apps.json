@@ -92,7 +92,7 @@
   "chess-coach": {
     "dir": "chess-coach",
     "android": "android/chess-coach",
-    "firebaseAppId": "",
+    "firebaseAppId": "1:932049614164:android:0d1d5e6e8da745d47d84c1",
     "hostingSite": null,
     "testers": {
       "testers": "paul.axisa@gmail.com"

@@ -2,7 +2,7 @@
 
 Releases are built by GitHub Actions (workflow **CI and release**, file `.github/workflows/ci-release.yml`). You don't need the build machine, Android Studio, or the signing keys on your own device. You don't need to bump `versionCode` or the service-worker cache name either: CI does both.
 
-Only release when you mean to. **release** mode uploads the signed APK to Firebase App Tester and deploys the app's web site. **build-only** just builds the signed APK and checks its signature. For the kids' apps the APK is also kept as a downloadable artifact for 7 days. Daily Learn and Smart Home are Paul-only, and this repo is public, so their APKs are never uploaded as artifacts, in either mode.
+Only release when you mean to. **release** mode uploads the signed APK to Firebase App Tester and deploys the app's web site. **build-only** just builds the signed APK and checks its signature. For the kids' apps the APK is also kept as a downloadable artifact for 7 days. Daily Learn, Smart Home and Chess Coach are Paul-only, and this repo is public, so their APKs are never uploaded as artifacts, in either mode.
 
 ## From your phone (GitHub app)
 
@@ -12,7 +12,7 @@ Only release when you mean to. **release** mode uploads the signed APK to Fireba
 4. Choose the **app** and the **mode** (`build-only` or `release`).
 5. Leave **notes** and **version** empty unless you want to override them. Notes default to the recent commits for that app. The version defaults to the version name in the repo.
 6. Tap **Run workflow**.
-7. When the run finishes, open it to see the summary (version, versionCode, notes). In build-only mode the APK is under **Artifacts** for the kids' apps (kept 7 days). Daily Learn and Smart Home builds don't upload an artifact; the run log shows the signature check instead.
+7. When the run finishes, open it to see the summary (version, versionCode, notes). In build-only mode the APK is under **Artifacts** for the kids' apps (kept 7 days). Daily Learn, Smart Home and Chess Coach builds don't upload an artifact; the run log shows the signature check instead.
 
 ## From a laptop (github.com)
 
