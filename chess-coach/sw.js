@@ -1,12 +1,12 @@
 /* Chess Coach — everything is precached so the app works fully offline.
    Network-first when online (fresh updates), cache fallback offline. */
-const CACHE = "chess-coach-v2";
+const CACHE = "chess-coach-v3";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=2",
-  "./chess.js?v=2",
-  "./app.js?v=2",
+  "./styles.css?v=3",
+  "./chess.js?v=3",
+  "./app.js?v=3",
   "./manifest.json",
   "./icon.svg"
 ];

@@ -4,19 +4,36 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
   <meta name="description" content="Chess Coach — play chess against the phone at four difficulty levels. Level 1 shows hints and explains the strategy behind each move." />
-  <meta name="theme-color" content="#1d2b1f" />
+  <meta name="theme-color" content="#0e2a2e" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Chess Coach" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <title>Chess Coach</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
+  <!-- Shared gradients for the SVG chess pieces (see pieceSvg in app.js) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="grad-white" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fffaf0"/><stop offset=".45" stop-color="#f3e2bd"/>
+        <stop offset="1" stop-color="#c9a15f"/>
+      </linearGradient>
+      <linearGradient id="grad-black" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#7d93b8"/><stop offset=".45" stop-color="#3c4f6e"/>
+        <stop offset="1" stop-color="#141e30"/>
+      </linearGradient>
+      <linearGradient id="grad-gold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe29a"/><stop offset=".5" stop-color="#e8b64c"/>
+        <stop offset="1" stop-color="#b57f1e"/>
+      </linearGradient>
+    </defs>
+  </svg>
   <main id="app">
     <header>
-      <h1>♞ Chess Coach</h1>
+      <h1><span class="badge" aria-hidden="true">♞</span> Chess Coach</h1>
       <p id="status" role="status">Your move</p>
     </header>
 
@@ -38,11 +55,11 @@
     </section>
 
     <nav id="controls">
-      <button id="btn-new" type="button">New game</button>
-      <button id="btn-hint" type="button">Hint</button>
-      <button id="btn-undo" type="button">Undo</button>
-      <button id="btn-flip" type="button">Flip</button>
-      <button id="btn-side" type="button">Play Black</button>
+      <button id="btn-new" type="button"><span class="ctl-icon" aria-hidden="true">↻</span>New game</button>
+      <button id="btn-hint" type="button"><span class="ctl-icon" aria-hidden="true">✦</span>Hint</button>
+      <button id="btn-undo" type="button"><span class="ctl-icon" aria-hidden="true">↩</span>Undo</button>
+      <button id="btn-flip" type="button"><span class="ctl-icon" aria-hidden="true">⇅</span>Flip</button>
+      <button id="btn-side" type="button"><span class="ctl-icon" aria-hidden="true">♟</span>Play Black</button>
     </nav>
 
     <section id="moves-wrap">
@@ -58,8 +75,8 @@
     </div>
   </div>
 
-  <script src="chess.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="chess.js?v=3"></script>
+  <script src="app.js?v=3"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
