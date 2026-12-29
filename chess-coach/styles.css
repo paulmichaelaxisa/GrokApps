@@ -103,7 +103,15 @@ h1 { font-size: 1.45rem; margin: 4px 0; letter-spacing: .02em; }
   border-radius: 10px;
   padding: 10px 14px;
 }
+#coach[hidden] { display: none; }
+.coach-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 #coach h2 { margin: 0 0 4px; font-size: .95rem; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+#coach-close {
+  appearance: none; border: 0; background: transparent; color: var(--muted);
+  font-size: 1.5rem; line-height: 1; padding: 2px 6px; margin: -4px -6px 0 0;
+  cursor: pointer; border-radius: 8px; flex: none;
+}
+#coach-close:active { color: var(--ink); background: rgba(255,255,255,.08); }
 #coach p { margin: 0; line-height: 1.45; }
 #coach.mistake { border-left-color: var(--check); }
 #coach.great { border-left-color: var(--hint); }

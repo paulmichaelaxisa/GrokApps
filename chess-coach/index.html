@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <title>Chess Coach</title>
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <main id="app">
@@ -30,7 +30,10 @@
     <div id="captured-bottom" class="captured" aria-hidden="true"></div>
 
     <section id="coach" aria-live="polite">
-      <h2 id="coach-title">Coach</h2>
+      <div class="coach-head">
+        <h2 id="coach-title">Coach</h2>
+        <button id="coach-close" type="button" aria-label="Close coach message">&times;</button>
+      </div>
       <p id="coach-text">Pick a level and make a move. On Level 1 I'll show you a hint and explain the idea behind it.</p>
     </section>
 
@@ -55,8 +58,8 @@
     </div>
   </div>
 
-  <script src="chess.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="chess.js?v=2"></script>
+  <script src="app.js?v=2"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {

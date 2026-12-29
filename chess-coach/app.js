@@ -7,7 +7,7 @@
 
   var els = {};
   ["status", "levels", "level-blurb", "board", "coach", "coach-title", "coach-text",
-   "captured-top", "captured-bottom", "moves", "promo", "promo-choices",
+   "captured-top", "captured-bottom", "moves", "promo", "promo-choices", "coach-close",
    "btn-new", "btn-hint", "btn-undo", "btn-flip", "btn-side"].forEach(function (id) {
     els[id] = document.getElementById(id);
   });
@@ -24,7 +24,8 @@
       selected: null,
       hint: null,           /* {from,to,san} */
       thinking: false,
-      over: false
+      over: false,
+      hintPending: false
     };
   }
 
@@ -241,6 +242,7 @@
   }
 
   function coach(title, text, grade) {
+    els.coach.hidden = false;
     els["coach-title"].textContent = title;
     els["coach-text"].textContent = text;
     els.coach.className = grade || "";
@@ -334,7 +336,7 @@
     }
     var st = C.status(game.state, repetitionCount());
     if (st.over) { finishGame(st); return; }
-    maybeAutoHint(4000);
+    game.hintPending = level().hints;
   }
 
   function finishGame(st) {
@@ -360,11 +362,9 @@
     renderBoard();
   }
 
-  function maybeAutoHint(delay) {
+  function maybeAutoHint() {
     if (level().hints && isPlayerTurn()) {
-      /* After a move, leave the coach feedback up long enough to read
-         before the next hint replaces it. */
-      setTimeout(function () { if (isPlayerTurn()) showHint(); }, delay || 250);
+      setTimeout(function () { if (isPlayerTurn()) showHint(); }, 250);
     }
   }
 
@@ -380,6 +380,16 @@
     else maybeAutoHint();
   }
 
+  els["coach-close"].addEventListener("click", function () {
+    els.coach.hidden = true;
+    if (game.hint) { game.hint = null; renderBoard(); }
+    /* Closing the post-move feedback is what brings up the next hint,
+       so the feedback stays readable for as long as the player wants. */
+    if (game.hintPending && isPlayerTurn()) {
+      game.hintPending = false;
+      showHint();
+    }
+  });
   els["btn-new"].addEventListener("click", function () { newGame(); });
   els["btn-hint"].addEventListener("click", showHint);
   els["btn-flip"].addEventListener("click", function () {
@@ -399,6 +409,7 @@
     } while (game.history.length && game.state.turn !== game.player);
     game.selected = null;
     game.hint = null;
+    game.hintPending = false;
     game.over = false;
     save();
     renderBoard();
