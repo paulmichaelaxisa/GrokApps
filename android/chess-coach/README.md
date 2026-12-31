@@ -3,7 +3,7 @@
 Capacitor 7 wrapper around the [Chess Coach](../../chess-coach/) web app.
 
 - **Application ID:** `com.paulaxisa.chesscoach`
-- **Version in this tree:** 1.1.0 (versionCode 20)
+- **Version in this tree:** 1.2.0 (versionCode 50)
 - **Permissions:** `VIBRATE` only (short buzz on moves). No network permission — the engine runs entirely on the phone.
 - **Orientation:** portrait, either way up (`sensorPortrait`), fullscreen, screen kept on.
 - **Needs:** JDK 21, Android SDK, Node.js, and the release keystore (alias `chesscoach`)
