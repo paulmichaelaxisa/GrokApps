@@ -1,0 +1,34 @@
+[
+ {
+  "file": "zara_bark_happy.wav",
+  "seconds": 0.34,
+  "peak_dbfs": -12.0,
+  "energy_above_4khz_pct": 0.005,
+  "spectral_centroid_hz": 527,
+  "bytes": 21804
+ },
+ {
+  "file": "zara_woof_soft.wav",
+  "seconds": 0.42,
+  "peak_dbfs": -12.0,
+  "energy_above_4khz_pct": 0.003,
+  "spectral_centroid_hz": 391,
+  "bytes": 26924
+ },
+ {
+  "file": "zara_rope_chew_01.wav",
+  "seconds": 0.55,
+  "peak_dbfs": -12.0,
+  "energy_above_4khz_pct": 0.001,
+  "spectral_centroid_hz": 643,
+  "bytes": 35244
+ },
+ {
+  "file": "zara_rope_chew_02.wav",
+  "seconds": 0.62,
+  "peak_dbfs": -12.0,
+  "energy_above_4khz_pct": 0.0,
+  "spectral_centroid_hz": 613,
+  "bytes": 39724
+ }
+]

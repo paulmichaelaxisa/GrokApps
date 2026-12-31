@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Zara\'s Tricks</string>
+    <string name="title_activity_main">Zara\'s Tricks</string>
+    <string name="package_name">com.paulaxisa.zaratricks</string>
+    <string name="custom_url_scheme">com.paulaxisa.zaratricks</string>
+</resources>

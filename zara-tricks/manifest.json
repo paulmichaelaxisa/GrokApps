@@ -1,0 +1,17 @@
+{
+  "name": "Zara's Tricks",
+  "short_name": "Zara's Tricks",
+  "description": "Zara plays with her rope. Tap a picture to ask her to do a trick. Taps only, no text.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#FBEFD8",
+  "theme_color": "#FBEFD8",
+  "lang": "en-AU",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "appId": "com.paulaxisa.zaratricks",
+  "appName": "Zara's Tricks",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#FBEFD8"
+  }
+}
