@@ -2,57 +2,18 @@
 (function () {
   "use strict";
   var C = window.ChessCoach;
-  /* Friendly 3D-style pieces drawn as SVG: soft gradients, rounded shapes,
-     a gold collar and a ground shadow. Gradients are defined once in
-     index.html (#grad-white / #grad-black / #grad-gold). */
+  /* Dark premium marble piece artwork, embedded in pieces.js as data URIs. */
   function pieceSvg(type, colour) {
-    var fill = colour === "w" ? "url(#grad-white)" : "url(#grad-black)";
-    var line = colour === "w" ? "#8a6a3b" : "#0d1420";
-    var detail = colour === "w" ? "#b98d4f" : "#5b7ba6";
-    var base =
-      '<ellipse cx="50" cy="90" rx="31" ry="6.5" fill="rgba(0,0,0,.28)"/>' +
-      '<path d="M27 84 Q50 75 73 84 L70 90 Q50 97 30 90 Z" fill="' + fill + '"/>' +
-      '<path d="M31 79 Q50 71 69 79 L71 84 Q50 76 29 84 Z" fill="url(#grad-gold)"/>';
-    var body = {
-      p: '<path d="M37 52 Q50 45 63 52 L68 78 Q50 86 32 78 Z"/>' +
-         '<ellipse cx="50" cy="53" rx="14" ry="5" fill="url(#grad-gold)"/>' +
-         '<circle cx="50" cy="35" r="16.5"/>' +
-         '<ellipse cx="44" cy="29" rx="6" ry="4" fill="rgba(255,255,255,.55)" stroke="none"/>',
-      r: '<path d="M34 46 L66 46 L69 78 Q50 86 31 78 Z"/>' +
-         '<path d="M28 24 h11 v9 h7 v-9 h8 v9 h7 v-9 h11 v24 Q50 54 28 48 Z"/>' +
-         '<ellipse cx="50" cy="50" rx="19" ry="5" fill="url(#grad-gold)"/>',
-      n: '<path d="M33 80 L35 60 Q28 47 37 36 L44 18 L52 27 Q69 30 74 45 L75 52 L61 50 ' +
-         'Q68 60 68 80 Q50 87 33 80 Z"/>' +
-         '<path d="M44 18 Q38 34 40 50 Q34 38 37 30 Q40 22 44 18 Z" fill="' + detail + '"/>' +
-         '<circle cx="55" cy="39" r="3.2" fill="' + line + '" stroke="none"/>' +
-         '<circle cx="69" cy="48" r="2.2" fill="' + line + '" stroke="none"/>' +
-         '<path d="M35 66 Q50 59 67 66 L68 73 Q50 66 34 73 Z" fill="url(#grad-gold)"/>',
-      b: '<path d="M50 15 Q68 35 66 55 Q64 71 50 73 Q36 71 34 55 Q32 35 50 15 Z"/>' +
-         '<circle cx="50" cy="13" r="6.5" fill="url(#grad-gold)"/>' +
-         '<path d="M41 44 L60 30" stroke="' + line + '" stroke-width="5" stroke-linecap="round" fill="none"/>' +
-         '<ellipse cx="50" cy="72" rx="17" ry="5.5" fill="url(#grad-gold)"/>' +
-         '<path d="M36 76 Q50 70 64 76 L67 80 Q50 86 33 80 Z"/>',
-      q: '<path d="M27 72 L22 33 L37 47 L45 24 L53 45 L63 27 L71 47 L78 33 L73 72 Q50 80 27 72 Z"/>' +
-         '<circle cx="22" cy="30" r="6" fill="url(#grad-gold)"/>' +
-         '<circle cx="45" cy="20" r="6.5" fill="url(#grad-gold)"/>' +
-         '<circle cx="78" cy="30" r="6" fill="url(#grad-gold)"/>' +
-         '<circle cx="50" cy="58" r="7" fill="url(#grad-gold)"/>' +
-         '<ellipse cx="50" cy="72" rx="21" ry="5.5" fill="url(#grad-gold)"/>',
-      k: '<path d="M29 72 L26 40 Q26 30 36 34 L43 38 L45 28 L55 28 L57 38 L64 34 Q74 30 74 40 L71 72 Q50 80 29 72 Z"/>' +
-         '<path d="M47 8 h6 v7 h7 v6 h-7 v9 h-6 v-9 h-7 v-6 h7 Z" fill="url(#grad-gold)"/>' +
-         '<circle cx="50" cy="56" r="7" fill="url(#grad-gold)"/>' +
-         '<ellipse cx="50" cy="72" rx="20" ry="5.5" fill="url(#grad-gold)"/>'
-    }[type];
-    return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
-      '<g fill="' + fill + '" stroke="' + line + '" stroke-width="2.6" ' +
-      'stroke-linejoin="round" stroke-linecap="round">' + body + base + "</g></svg>";
+    return '<img class="pc-' + type + '" alt="" draggable="false" src="' + window.CHESS_PIECES[colour + type] + '">';
   }
+
   var STORE_KEY = "chess-coach-v1";
 
   var els = {};
   ["status", "levels", "level-blurb", "board", "coach", "coach-title", "coach-text",
    "captured-top", "captured-bottom", "moves", "promo", "promo-choices", "coach-close",
-   "btn-new", "btn-hint", "btn-undo", "btn-flip", "btn-side"].forEach(function (id) {
+   "btn-new", "btn-hint", "btn-undo", "btn-flip", "btn-side",
+   "opp-name", "opp-sub", "you-sub", "eval-fill", "eval-num"].forEach(function (id) {
     els[id] = document.getElementById(id);
   });
 
@@ -247,7 +208,20 @@
     renderCaptured(els["captured-bottom"], C.other(topColour));
     renderMoves();
     renderStatus(st);
-    els["btn-side"].textContent = game.player === "w" ? "Play Black" : "Play White";
+    els["opp-sub"].textContent = "Level " + game.level + " \u00b7 " + level().name;
+    els["you-sub"].textContent = game.player === "w" ? "White" : "Black";
+    (function () {
+      var vals = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 }, score = 0;
+      game.state.board.forEach(function (pc) {
+        if (pc) score += (C.colourOf(pc) === "w" ? 1 : -1) * vals[pc.toLowerCase()];
+      });
+      var mine = game.player === "w" ? score : -score;
+      var pct = Math.max(4, Math.min(96, 50 + mine * 6));
+      els["eval-fill"].style.height = pct + "%";
+      els["eval-num"].textContent = (mine > 0 ? "+" : "") + mine.toFixed(1);
+    })();
+    els["btn-side"].innerHTML = '<span class="ctl-icon" aria-hidden="true">♟</span>' +
+      (game.player === "w" ? "Play Black" : "Play White");
     els["btn-undo"].disabled = game.history.length === 0 || game.thinking;
     els["btn-hint"].disabled = game.over || game.thinking || game.state.turn !== game.player;
   }

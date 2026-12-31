@@ -4,27 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
   <meta name="description" content="Chess Coach — play chess against the phone at four difficulty levels. Level 1 shows hints and explains the strategy behind each move." />
-  <meta name="theme-color" content="#0e2a2e" />
+  <meta name="theme-color" content="#070a09" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Chess Coach" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <title>Chess Coach</title>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Shared gradients for the SVG chess pieces (see pieceSvg in app.js) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <linearGradient id="grad-white" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#fffaf0"/><stop offset=".45" stop-color="#f3e2bd"/>
-        <stop offset="1" stop-color="#c9a15f"/>
-      </linearGradient>
-      <linearGradient id="grad-black" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#7d93b8"/><stop offset=".45" stop-color="#3c4f6e"/>
-        <stop offset="1" stop-color="#141e30"/>
-      </linearGradient>
+      <radialGradient id="grad-white" cx=".35" cy=".22" r="1.05"><stop offset="0" stop-color="#ffffff"/><stop offset=".38" stop-color="#f4e7cb"/><stop offset=".72" stop-color="#d3af74"/><stop offset="1" stop-color="#97703c"/></radialGradient>
+      <radialGradient id="grad-black" cx=".35" cy=".2" r="1.05"><stop offset="0" stop-color="#a9c0e2"/><stop offset=".35" stop-color="#4d6288"/><stop offset=".72" stop-color="#1d2942"/><stop offset="1" stop-color="#070d18"/></radialGradient>
       <linearGradient id="grad-gold" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#ffe29a"/><stop offset=".5" stop-color="#e8b64c"/>
         <stop offset="1" stop-color="#b57f1e"/>
@@ -33,18 +27,34 @@
   </svg>
   <main id="app">
     <header>
-      <h1><span class="badge" aria-hidden="true">♞</span> Chess Coach</h1>
+      <div class="title-block">
+        <h1><span class="badge" aria-hidden="true">♞</span> Chess Coach</h1>
+        <p class="subtitle">PLAY &middot; LEARN &middot; MASTER</p>
+      </div>
       <p id="status" role="status">Your move</p>
     </header>
 
     <section id="levels" aria-label="Difficulty level"></section>
     <p id="level-blurb"></p>
 
-    <div id="captured-top" class="captured" aria-hidden="true"></div>
+    <div class="player-row">
+      <span class="avatar" aria-hidden="true">♞</span>
+      <div class="player-meta"><strong id="opp-name">Coach Bot</strong><span id="opp-sub">Level 1 &middot; Learner</span></div>
+      <div id="captured-top" class="captured" aria-hidden="true"></div>
+    </div>
     <div id="board-wrap">
+      <div id="eval" aria-hidden="true"><div id="eval-fill"></div><span id="eval-num">0.0</span></div>
       <div id="board" role="grid" aria-label="Chess board"></div>
     </div>
-    <div id="captured-bottom" class="captured" aria-hidden="true"></div>
+    <div class="player-row">
+      <span class="avatar light" aria-hidden="true">♞</span>
+      <div class="player-meta"><strong>You</strong><span id="you-sub">White</span></div>
+      <div id="captured-bottom" class="captured" aria-hidden="true"></div>
+    </div>
+
+    <section id="moves-wrap" aria-label="Moves">
+      <ol id="moves"></ol>
+    </section>
 
     <section id="coach" aria-live="polite">
       <div class="coach-head">
@@ -62,10 +72,6 @@
       <button id="btn-side" type="button"><span class="ctl-icon" aria-hidden="true">♟</span>Play Black</button>
     </nav>
 
-    <section id="moves-wrap">
-      <h2>Moves</h2>
-      <ol id="moves"></ol>
-    </section>
   </main>
 
   <div id="promo" hidden role="dialog" aria-modal="true" aria-label="Choose promotion piece">
@@ -75,8 +81,9 @@
     </div>
   </div>
 
-  <script src="chess.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="chess.js?v=4"></script>
+  <script src="pieces.js?v=4"></script>
+  <script src="app.js?v=4"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
