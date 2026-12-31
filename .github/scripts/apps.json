@@ -108,5 +108,15 @@
       "groups": "family"
     },
     "keystoreFile": "audidr-release.jks"
+  },
+  "zara-tricks": {
+    "dir": "zara-tricks",
+    "android": "android/zara-tricks",
+    "firebaseAppId": "1:932049614164:android:2700f9d2fb4506547d84c1",
+    "hostingSite": "zara-tricks-paul",
+    "testers": {
+      "groups": "family"
+    },
+    "keystoreFile": "zaratricks-release.jks"
   }
 }

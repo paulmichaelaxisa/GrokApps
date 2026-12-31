@@ -39,6 +39,13 @@ case "$app" in
     run node aud-idr-converter/test/unit.test.js
     run node aud-idr-converter/test/e2e.test.js
     ;;
+  zara-tricks)
+    run node --test zara-tricks/test/unit.test.mjs
+    serve zara-tricks || exit 1
+    export BASE="http://127.0.0.1:$PORT/"
+    run node zara-tricks/test/e2e.mjs
+    kill "$SERVER_PID" 2>/dev/null || true
+    ;;
   smart-home)
     run bash -c 'cd smart-home && node --test test/protocol.test.mjs'
     ;;

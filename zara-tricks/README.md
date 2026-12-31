@@ -6,7 +6,8 @@ Seven picture-only buttons (Play with rope, Sit, Lie down, Sleep, Jump, Shake ha
 The Play button gives a 1.9 s rope-chew reaction. Tapping Zara gives a gentle 1.2 s reaction.
 The selected button gets a calm green ring. Built from Remy's design hand-off (`/workspace/zara-avatar/`: APP_SPEC.md, mockups, poses, buttons).
 
-- **Status:** 1.0.0 built and signed locally. Not published yet (waiting for Paul's approval).
+- **Web:** [zara-tricks-paul.web.app](https://zara-tricks-paul.web.app)
+- **App Tester:** [1.0.0](https://appdistribution.firebase.google.com/testerapps/1:932049614164:android:2700f9d2fb4506547d84c1/releases/4ina7dum8vsv8) (family group)
 - **Android:** `../android/zara-tricks/` (Capacitor, `com.paulaxisa.zaratricks`, versionCode 1)
 
 ## Liam rules

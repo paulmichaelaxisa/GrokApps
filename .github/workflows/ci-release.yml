@@ -24,6 +24,7 @@ on:
           - smart-home
           - chess-coach
           - aud-idr-converter
+          - zara-tricks
       mode:
         description: build-only (build and verify; kids apps keep the APK as an artifact) or release (App Tester + web)
         type: choice
@@ -79,11 +80,11 @@ jobs:
               files=$(git diff --name-only "$BASE_SHA" HEAD)
             fi
             apps=""
-            for a in number-train shape-post-box liam-words beach-bubble-pop beat-buddies hop-hop sleepy-kitten daily-learn smart-home chess-coach aud-idr-converter animal-parade car-window-peek bbq-dashboard project-rehearsal; do
+            for a in number-train zara-tricks shape-post-box liam-words beach-bubble-pop beat-buddies hop-hop sleepy-kitten daily-learn smart-home chess-coach aud-idr-converter animal-parade car-window-peek bbq-dashboard project-rehearsal; do
               if echo "$files" | grep -qE "^($a|android/$a)/"; then apps="$apps $a"; fi
             done
             if echo "$files" | grep -qE '^\.github/'; then
-              apps="number-train shape-post-box liam-words beat-buddies hop-hop sleepy-kitten smart-home chess-coach aud-idr-converter"
+              apps="number-train zara-tricks shape-post-box liam-words beat-buddies hop-hop sleepy-kitten smart-home chess-coach aud-idr-converter"
             fi
           fi
           echo "apps=$apps"
