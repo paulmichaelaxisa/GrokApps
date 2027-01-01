@@ -15,7 +15,7 @@ Capacitor 7 Android projects for the GrokApps that have been wrapped as installa
 | Number Train | [`number-train/`](./number-train/) | `com.paulaxisa.numbertrain` | 1.0.0 (versionCode 1) |
 | Chess Coach | [`chess-coach/`](./chess-coach/) | `com.paulaxisa.chesscoach` | 1.0.0 (versionCode 1) |
 | AUD ⇄ IDR Converter | [aud-idr-converter/](./aud-idr-converter/) | `com.paulaxisa.audidrconverter` | 1.0.0 (versionCode 1) |
-| Zara's Tricks | [zara-tricks/](./zara-tricks/) | `com.paulaxisa.zaratricks` | 1.0.0 (versionCode 1) |
+| Zara's Tricks | [zara-tricks/](./zara-tricks/) | `com.paulaxisa.zaratricks` | 1.1.0 (versionCode 30) |
 
 Number Train 1.0.0 is on App Tester for the `family` group: [release 6847eq4j6hd8g](https://appdistribution.firebase.google.com/testerapps/1:932049614164:android:794c016b8f7c4d497d84c1/releases/6847eq4j6hd8g). Web: [number-train-paul.web.app](https://number-train-paul.web.app).
 

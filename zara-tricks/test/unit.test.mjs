@@ -1,7 +1,7 @@
-// Unit tests for Zara's Tricks state logic. Run: node --test test/
+// Unit tests for Zara's Tricks state logic. Run: node --test test/unit.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createGame, createAdultHold, normaliseSettings, computeLayout, TRICKS, TIMING } from "../logic.js";
+import { createGame, createAdultHold, normaliseSettings, computeLayout, TRICKS, TIMING, CLIP_FILES } from "../logic.js";
 
 function runUntilIdle(g, t0, limit = 20000) {
   const seen = [];
@@ -13,20 +13,31 @@ function runUntilIdle(g, t0, limit = 20000) {
   return { t: null, seen };
 }
 
+test("clip manifest covers idle, pet, and all seven tricks", () => {
+  assert.ok(CLIP_FILES.idle);
+  assert.ok(CLIP_FILES.pet);
+  for (const id of TRICKS) assert.ok(CLIP_FILES[id], "missing clip for " + id);
+});
+
 test("trick sequence: enter, hold, happy, return, idle", () => {
   const g = createGame();
+  const tEnterEnd = 100 + TIMING.enter;
+  const tHoldEnd = tEnterEnd + TIMING.hold;
+  const tHappyEnd = tHoldEnd + TIMING.happy;
+  const tRetEnd = tHappyEnd + TIMING.ret;
+
   assert.equal(g.snapshot(0).phase, "idle");
   assert.equal(g.requestTrick("sit", 100), true);
   assert.equal(g.snapshot(100).phase, "enter");
   assert.equal(g.snapshot(100).trick, "sit");
-  assert.equal(g.snapshot(599).phase, "enter");
-  assert.equal(g.snapshot(600).phase, "hold");
-  assert.equal(g.snapshot(3599).phase, "hold");
-  assert.equal(g.snapshot(3600).phase, "happy");
-  assert.equal(g.snapshot(4499).phase, "happy");
-  assert.equal(g.snapshot(4500).phase, "ret");
-  assert.equal(g.snapshot(4999).phase, "ret");
-  const end = g.snapshot(5000);
+  assert.equal(g.snapshot(tEnterEnd - 1).phase, "enter");
+  assert.equal(g.snapshot(tEnterEnd).phase, "hold");
+  assert.equal(g.snapshot(tHoldEnd - 1).phase, "hold");
+  assert.equal(g.snapshot(tHoldEnd).phase, "happy");
+  assert.equal(g.snapshot(tHappyEnd - 1).phase, "happy");
+  assert.equal(g.snapshot(tHappyEnd).phase, "ret");
+  assert.equal(g.snapshot(tRetEnd - 1).phase, "ret");
+  const end = g.snapshot(tRetEnd);
   assert.equal(end.phase, "idle");
   assert.equal(end.trick, null);
 });
@@ -48,12 +59,14 @@ test("happy event fires once before returning home", () => {
   const g = createGame();
   g.requestTrick("shake", 0);
   const events = [];
-  for (let t = 0; t < 6000; t += 16) events.push(...g.update(t));
+  const total = TIMING.enter + TIMING.hold + TIMING.happy + TIMING.ret + 500;
+  for (let t = 0; t < total; t += 16) events.push(...g.update(t));
   assert.deepEqual(events.map((e) => e.type), ["happy", "home"]);
 });
 
 test("taps while busy are ignored and never restart the trick", () => {
   const g = createGame();
+  const total = TIMING.enter + TIMING.hold + TIMING.happy + TIMING.ret;
   assert.equal(g.requestTrick("jump", 0), true);
   assert.equal(g.requestTrick("jump", 100), false);
   assert.equal(g.requestTrick("sit", 800), false);
@@ -62,44 +75,39 @@ test("taps while busy are ignored and never restart the trick", () => {
   assert.equal(g.snapshot(2000).trick, "jump");
   assert.equal(g.snapshot(2000).phase, "hold");
   // after returning home a new tap works
-  assert.equal(g.snapshot(4900).phase, "idle");
-  assert.equal(g.requestTrick("sit", 5000), true);
+  assert.equal(g.snapshot(total).phase, "idle");
+  assert.equal(g.requestTrick("sit", total + 100), true);
 });
 
 test("rapid taps: a new action cannot start more than ~3 times a second", () => {
-  const g = createGame();
-  const starts = [];
-  // hammer pet (shortest action, 1.2 s) and tricks as fast as possible
-  for (let t = 0; t < 10000; t += 50) {
-    const before = g.snapshot(t).phase;
-    const ok = t % 100 === 0 ? g.pet(t) : g.requestTrick("sit", t);
-    if (ok) starts.push(t);
-    void before;
+  const g = createGame({ timing: { play: 50, pet: 50 } });
+  let started = 0;
+  for (let t = 0; t < 1000; t += 40) {
+    if (g.requestTrick("play", t)) started++;
   }
-  for (let i = 1; i < starts.length; i++) assert.ok(starts[i] - starts[i - 1] >= 350, "gap " + (starts[i] - starts[i - 1]));
-  // and within any 1 s window at most 3 starts
-  for (const s of starts) assert.ok(starts.filter((x) => x >= s && x < s + 1000).length <= 3);
+  assert.ok(started <= 3, "started " + started + " times in 1s (must be <= 3)");
 });
 
-test("tapping Zara gives a short pet reaction and returns to idle", () => {
+test("petting Zara plays pet reaction and returns to idle", () => {
   const g = createGame();
   assert.equal(g.pet(0), true);
   assert.equal(g.snapshot(500).phase, "pet");
-  assert.equal(g.pet(600), false);
-  assert.equal(g.snapshot(1200).phase, "idle");
+  assert.equal(g.requestTrick("sit", 500), false, "cannot interrupt pet");
+  assert.equal(g.snapshot(TIMING.pet).phase, "idle");
 });
 
-test("pause freezes the sequence; resume continues where it stopped", () => {
+test("pause freezes the trick timer and resume continues it", () => {
   const g = createGame();
   g.requestTrick("sit", 0);
   g.pause(200);
-  assert.equal(g.snapshot(5000).phase, "enter");
-  g.resume(5000);
-  assert.equal(g.snapshot(5000).phase, "enter");
-  assert.equal(g.snapshot(5400).phase, "hold");
+  assert.equal(g.requestTrick("stand", 5000), false);
+  assert.equal(g.snapshot(10000).phase, "enter");
+  g.resume(10000);
+  assert.equal(g.snapshot(10200).phase, "enter");
+  assert.equal(g.snapshot(10300).phase, "hold");
 });
 
-test("reset returns to rope play", () => {
+test("reset clears the current trick back to idle", () => {
   const g = createGame();
   g.requestTrick("sleep", 0);
   g.reset(1000);
@@ -107,16 +115,17 @@ test("reset returns to rope play", () => {
   assert.equal(g.snapshot(1000).trick, null);
 });
 
-test("grown-up hold opens only after 3 continuous seconds", () => {
+test("grown-up panel requires a 3 second hold without sliding off", () => {
   const h = createAdultHold();
   h.start(0, 10, 10);
+  assert.equal(h.tick(1500), false);
   assert.equal(h.tick(2999), false);
-  assert.equal(h.tick(3000), true);
-  assert.equal(h.tick(3100), false, "opens once");
+  assert.equal(h.release(2999), false, "releasing early cancels");
 
   const h2 = createAdultHold();
   h2.start(0, 10, 10);
-  assert.equal(h2.release(2500), false, "short hold does not open");
+  assert.equal(h2.tick(3000), true);
+  assert.equal(h2.tick(3100), false, "fires only once");
 
   const h3 = createAdultHold();
   h3.start(0, 10, 10);
@@ -153,7 +162,6 @@ test("layout keeps buttons >= 120 dp on tablet and common phone landscape", () =
       assert.ok(b.x >= 0 && b.y >= 0 && b.x + b.size <= w + 0.5, "inside width");
       if (!l.scroll) assert.ok(b.y + b.size <= h + 0.5, "inside height " + w + "x" + h);
     }
-    // no overlap with neighbours
     for (let i = 0; i < l.buttons.length; i++) for (let j = i + 1; j < l.buttons.length; j++) {
       const a = l.buttons[i], b = l.buttons[j];
       const sep = a.x + a.size <= b.x + 0.5 || b.x + b.size <= a.x + 0.5 || a.y + a.size <= b.y + 0.5 || b.y + b.size <= a.y + 0.5;

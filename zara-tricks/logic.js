@@ -7,14 +7,31 @@
 
 export const TRICKS = ["play", "sit", "lie", "sleep", "jump", "shake", "stand"];
 
+export const CLIP_FILES = {
+  idle:  "video/zara_idle.mp4",
+  play:  "video/zara_play.mp4",
+  sit:   "video/zara_sit.mp4",
+  lie:   "video/zara_lie.mp4",
+  sleep: "video/zara_sleep.mp4",
+  jump:  "video/zara_jump.mp4",
+  shake: "video/zara_shake.mp4",
+  stand: "video/zara_stand.mp4",
+  pet:   "video/zara_pet.mp4"
+};
+
+// Durations match the animated video clips:
+// sit/lie/jump/shake/stand = 500 + 4140 + 900 + 500 = 6040 ms
+// sleep                    = 500 + 5140 + 900 + 500 = 7040 ms
+// play                     = 5040 ms
+// pet                      = 4040 ms
 export const TIMING = {
-  enter: 500,      // crossfade into the trick (400–600 ms allowed)
-  hold: 3000,      // hold the pose
-  holdSleep: 5000, // Sleep holds longer
-  happy: 900,      // happy reaction
-  ret: 500,        // crossfade back to rope play
-  play: 1900,      // Play button: chew reaction + soft woof
-  pet: 1200,       // tapping Zara
+  enter: 500,      // transition into the trick
+  hold: 4140,      // perform & hold the trick
+  holdSleep: 5140, // Sleep holds longer
+  happy: 900,      // happy reaction moment
+  ret: 500,        // ease back to rope play
+  play: 5040,      // Play button: active rope play clip
+  pet: 4040,       // tapping Zara: gentle petted reaction clip
   minStartGap: 350 // a new action can never start more than ~3 times a second
 };
 
@@ -57,7 +74,6 @@ export function createGame(opts = {}) {
       else if (phase === "happy") { phase = "ret"; }
       else if (phase === "ret") { events.push({ type: "home", trick }); phase = "idle"; trick = null; }
       else if (phase === "play") {
-        if (!trick || trick === "play") { /* stays */ }
         events.push({ type: "home", trick: "play" }); phase = "idle"; trick = null;
       }
       else if (phase === "pet") { events.push({ type: "home", trick: null }); phase = "idle"; }
@@ -78,94 +94,105 @@ export function createGame(opts = {}) {
     if (!canStart(now)) { log.push({ t: now, id, accepted: false }); return false; }
     lastStart = now;
     trick = id;
-    phaseStart = now;
     phase = id === "play" ? "play" : "enter";
+    phaseStart = now;
     log.push({ t: now, id, accepted: true });
     return true;
   }
 
   function pet(now) {
     update(now);
-    if (!canStart(now)) return false;
+    if (!canStart(now)) { log.push({ t: now, id: "pet", accepted: false }); return false; }
     lastStart = now;
+    trick = null;
     phase = "pet";
     phaseStart = now;
+    log.push({ t: now, id: "pet", accepted: true });
     return true;
   }
 
-  function reset(now) {
-    phase = "idle"; trick = null; phaseStart = now; paused = false;
+  function pause(now) {
+    if (paused) return;
+    update(now);
+    paused = true;
+    pauseStart = now;
   }
 
-  function pause(now) { if (!paused) { update(now); paused = true; pauseStart = now; } }
   function resume(now) {
-    if (paused) { paused = false; phaseStart += now - pauseStart; lastStart += now - pauseStart; }
+    if (!paused) return;
+    const dt = Math.max(0, now - pauseStart);
+    phaseStart += dt;
+    lastStart += dt;
+    paused = false;
+  }
+
+  function reset(now) {
+    phase = "idle";
+    trick = null;
+    phaseStart = now;
+    lastStart = -Infinity;
+    paused = false;
   }
 
   function snapshot(now) {
-    update(now);
-    const d = duration(phase, trick);
-    const elapsed = phase === "idle" ? 0 : Math.max(0, now - phaseStart);
+    if (!paused) update(now);
+    const t = paused ? pauseStart : now;
+    const dur = duration(phase, trick);
+    const elapsed = phase === "idle" ? 0 : Math.max(0, t - phaseStart);
     return {
-      phase, trick, paused,
-      progress: phase === "idle" ? 0 : Math.min(1, elapsed / d),
-      elapsed,
-      busy: busy()
+      phase, trick, paused, elapsed,
+      progress: Number.isFinite(dur) ? Math.min(1, elapsed / dur) : 0
     };
   }
 
-  return { update, requestTrick, pet, reset, pause, resume, snapshot, busy, log, timing };
+  return { requestTrick, pet, update, pause, resume, reset, snapshot, busy, log };
 }
 
-// Grown-up hold: one continuous hold of 3 s on the corner spot.
-export function createAdultHold(opts = {}) {
-  const holdMs = opts.holdMs || ADULT_HOLD_MS;
-  const moveLimit = opts.moveLimit || ADULT_MOVE_LIMIT;
-  let active = false, start = 0, x0 = 0, y0 = 0, opened = false;
-  return {
-    start(now, x, y) { active = true; opened = false; start = now; x0 = x; y0 = y; },
-    move(x, y) {
-      if (!active) return;
-      if (Math.hypot(x - x0, y - y0) > moveLimit) active = false;
-    },
-    cancel() { active = false; },
-    // returns true exactly once, when the hold reaches 3 s
-    tick(now) {
-      if (active && !opened && now - start >= holdMs) { opened = true; active = false; return true; }
-      return false;
-    },
-    release(now) {
-      const open = active && !opened && now - start >= holdMs;
-      active = false;
-      return open;
-    },
-    progress(now) {
-      if (!active) return 0;
-      return Math.min(1, (now - start) / holdMs);
-    },
-    holding() { return active; }
-  };
+export function createAdultHold(holdMs = ADULT_HOLD_MS, moveLimit = ADULT_MOVE_LIMIT) {
+  let down = false, t0 = 0, x0 = 0, y0 = 0, fired = false;
+
+  function start(now, x, y) { down = true; fired = false; t0 = now; x0 = x; y0 = y; }
+  function move(x, y) {
+    if (!down) return;
+    if (Math.hypot(x - x0, y - y0) > moveLimit) { down = false; fired = false; }
+  }
+  function tick(now) {
+    if (!down || fired) return false;
+    if (now - t0 >= holdMs) { fired = true; down = false; return true; }
+    return false;
+  }
+  function release(now) {
+    if (!down) return false;
+    const ok = !fired && now - t0 >= holdMs;
+    down = false; fired = false;
+    return ok;
+  }
+  function cancel() { down = false; fired = false; }
+  function progress(now) { return down ? Math.min(1, Math.max(0, (now - t0) / holdMs)) : 0; }
+  function holding() { return down; }
+
+  return { start, move, tick, release, cancel, progress, holding };
 }
 
-// Settings: sound, volume, visible buttons, reduced motion.
-export const DEFAULT_SETTINGS = { sound: true, volume: 0.5, buttons: TRICKS.slice(), reduceMotion: false };
+export const DEFAULT_SETTINGS = {
+  sound: true,
+  volume: 0.5,
+  reduceMotion: false,
+  buttons: [...TRICKS]
+};
 
 export function normaliseSettings(raw) {
-  const s = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
-  if (!raw || typeof raw !== "object") return s;
-  if (typeof raw.sound === "boolean") s.sound = raw.sound;
-  if (typeof raw.volume === "number" && isFinite(raw.volume)) s.volume = Math.min(1, Math.max(0, raw.volume));
-  if (typeof raw.reduceMotion === "boolean") s.reduceMotion = raw.reduceMotion;
-  if (Array.isArray(raw.buttons)) {
-    const b = TRICKS.filter((t) => raw.buttons.includes(t));
-    if (b.length) s.buttons = b; // all disabled -> restore all
-  }
-  return s;
+  const s = raw && typeof raw === "object" ? raw : {};
+  const sound = typeof s.sound === "boolean" ? s.sound : DEFAULT_SETTINGS.sound;
+  const vol = typeof s.volume === "number" && Number.isFinite(s.volume) ? Math.min(1, Math.max(0, s.volume)) : DEFAULT_SETTINGS.volume;
+  const reduceMotion = typeof s.reduceMotion === "boolean" ? s.reduceMotion : DEFAULT_SETTINGS.reduceMotion;
+  let buttons = Array.isArray(s.buttons) ? TRICKS.filter((t) => s.buttons.includes(t)) : [...TRICKS];
+  if (buttons.length === 0) buttons = [...TRICKS];
+  return { sound, volume: Math.round(vol * 100) / 100, reduceMotion, buttons };
 }
 
-// Layout: returns button size, positions and Zara stage rectangle (CSS px == dp).
-// Order of preference: one bottom row, two bottom rows, side grid (short landscape),
-// portrait grid, then scrolling fallback.
+// Compute button positions and Zara's stage area for any viewport (CSS px ≈ dp).
+// Keeps buttons >= 120 dp whenever the screen can fit them without scrolling.
 export function computeLayout(W, H, count = 7) {
   const GAP = 16, BIG = 144, MIN = 120;
   const land = W >= H;

@@ -1,0 +1,47 @@
+{
+  "idle": {
+    "file": "video/zara_idle.mp4",
+    "durationMs": 5042,
+    "bytes": 212340
+  },
+  "play": {
+    "file": "video/zara_play.mp4",
+    "durationMs": 5042,
+    "bytes": 240921
+  },
+  "sit": {
+    "file": "video/zara_sit.mp4",
+    "durationMs": 6042,
+    "bytes": 357818
+  },
+  "lie": {
+    "file": "video/zara_lie.mp4",
+    "durationMs": 6042,
+    "bytes": 243684
+  },
+  "sleep": {
+    "file": "video/zara_sleep.mp4",
+    "durationMs": 7042,
+    "bytes": 405143
+  },
+  "jump": {
+    "file": "video/zara_jump.mp4",
+    "durationMs": 6042,
+    "bytes": 376234
+  },
+  "shake": {
+    "file": "video/zara_shake.mp4",
+    "durationMs": 6042,
+    "bytes": 330581
+  },
+  "stand": {
+    "file": "video/zara_stand.mp4",
+    "durationMs": 6042,
+    "bytes": 371942
+  },
+  "pet": {
+    "file": "video/zara_pet.mp4",
+    "durationMs": 4042,
+    "bytes": 146433
+  }
+}

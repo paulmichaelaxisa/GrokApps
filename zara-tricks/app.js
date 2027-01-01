@@ -1,5 +1,5 @@
-// Zara's Tricks — child UI controller.
-import { TRICKS, createGame, createAdultHold, normaliseSettings, computeLayout, DEFAULT_SETTINGS } from "./logic.js";
+// Zara's Tricks — child UI controller (1.1.0 animated video clips + reduced-motion static fallback).
+import { TRICKS, CLIP_FILES, createGame, createAdultHold, normaliseSettings, computeLayout, DEFAULT_SETTINGS } from "./logic.js";
 
 const LABELS = {
   play: "Play with rope", sit: "Sit", lie: "Lie down", sleep: "Sleep",
@@ -7,9 +7,7 @@ const LABELS = {
 };
 const STORE_KEY = "zara-tricks-settings-v1";
 
-// Per-pose framing. h = displayed height as a fraction of the stage height,
-// chosen so Zara's head is roughly the same size in every pose.
-// lift = how far above the ground line the image sits (fraction of stage height).
+// Per-pose framing for static reduced-motion fallback.
 const POSE = {
   play:  { h: 0.80, lift: 0 },
   sit:   { h: 0.92, lift: 0 },
@@ -20,10 +18,12 @@ const POSE = {
   stand: { h: 0.90, lift: 0 }
 };
 const ASPECT = {};
+const CLIP_ASPECT = 720 / 540; // 4:3
 
 const $ = (id) => document.getElementById(id);
 const app = $("app"), stage = $("stage"), zara = $("zara"), motion = $("motion");
 const shadow = $("shadow"), buttonsEl = $("buttons");
+const clipWrap = $("clipWrap"), vidIdle = $("vidIdle"), vidAction = $("vidAction");
 const poseEls = [$("poseA"), $("poseB")];
 
 const game = createGame();
@@ -33,10 +33,13 @@ let layout = null;
 let visible = [];
 let front = 0;
 let shownPose = "play";
+let activeClip = "idle";
 let panelOpen = false;
 let reducedMotion = false;
 const systemReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
 const missing = new Set();
+const blobUrls = {};
+let videoFailed = false;
 
 function loadSettings() {
   try { return normaliseSettings(JSON.parse(localStorage.getItem(STORE_KEY) || "null")); }
@@ -117,6 +120,85 @@ const audio = {
   }
 };
 
+// ---------- video playback ----------
+let actionHideTimer = null;
+let actionToken = 0;
+
+function useVideo() { return !reducedMotion && !videoFailed; }
+
+function clipSrc(name) { return blobUrls[name] || CLIP_FILES[name]; }
+
+function ensureIdlePlaying() {
+  if (!useVideo() || panelOpen || pausedAt !== null) return;
+  if (vidIdle.paused) vidIdle.play().catch(() => {});
+}
+
+function startActionClip(name) {
+  activeClip = name;
+  app.dataset.clip = name;
+  if (!useVideo()) return;
+  clearTimeout(actionHideTimer);
+  const tok = ++actionToken;
+  const src = clipSrc(name);
+  vidAction.classList.remove("active");
+  if (vidAction.dataset.clip !== name || !vidAction.src) {
+    vidAction.dataset.clip = name;
+    vidAction.src = src;
+    vidAction.load();
+  }
+  const reveal = () => {
+    if (tok !== actionToken || !useVideo()) return;
+    try { vidAction.currentTime = 0; } catch (e) { /* ignore */ }
+    const p = vidAction.play();
+    if (p && p.catch) p.catch(() => {});
+    vidAction.classList.add("active");
+  };
+  if (vidAction.readyState >= 2) {
+    reveal();
+  } else {
+    vidAction.addEventListener("loadeddata", reveal, { once: true });
+    const p = vidAction.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+}
+
+function stopActionClip() {
+  activeClip = "idle";
+  app.dataset.clip = "idle";
+  actionToken++;
+  ensureIdlePlaying();
+  vidAction.classList.remove("active");
+  clearTimeout(actionHideTimer);
+  actionHideTimer = setTimeout(() => {
+    if (activeClip === "idle") {
+      try { vidAction.pause(); } catch (e) { /* ignore */ }
+    }
+  }, 260);
+}
+
+function pauseVideos() {
+  try { vidIdle.pause(); } catch (e) { /* ignore */ }
+  try { vidAction.pause(); } catch (e) { /* ignore */ }
+}
+
+function resumeVideos() {
+  if (!useVideo() || panelOpen || pausedAt !== null) return;
+  ensureIdlePlaying();
+  if (activeClip !== "idle" && vidAction.classList.contains("active")) {
+    vidAction.play().catch(() => {});
+  }
+}
+
+function warmClips() {
+  // Prefetch all clips into memory blob URLs so trick switches are instant (and also warm the SW cache).
+  Object.entries(CLIP_FILES).forEach(([name, url]) => {
+    fetch(url)
+      .then((r) => (r.ok ? r.blob() : null))
+      .then((b) => { if (b) blobUrls[name] = URL.createObjectURL(b); })
+      .catch(() => {});
+  });
+}
+
 // ---------- layout ----------
 function applyLayout() {
   const W = window.innerWidth, H = window.innerHeight;
@@ -180,8 +262,26 @@ function poseBox(pose) {
   const lift = cfg.lift * st.h;
   return { w, h, left: st.w / 2 - w / 2, bottom: st.h - g + lift };
 }
+function clipBox() {
+  const st = layout.stage;
+  let h = st.h * 0.98;
+  let w = h * CLIP_ASPECT;
+  if (w > st.w * 0.98) { w = st.w * 0.98; h = w / CLIP_ASPECT; }
+  const left = (st.w - w) / 2;
+  const sideMode = layout.mode === "side" || layout.mode === "side-small";
+  const top = sideMode ? Math.max(0, (st.h - h) / 2) : Math.max(0, st.h - h);
+  return { w, h, left, top };
+}
 function placePoses() {
   if (!layout) return;
+  // Position video wrapper
+  const cb = clipBox();
+  clipWrap.style.width = cb.w + "px";
+  clipWrap.style.height = cb.h + "px";
+  clipWrap.style.left = cb.left + "px";
+  clipWrap.style.top = cb.top + "px";
+
+  // Position static reduced-motion poses
   poseEls.forEach((el, i) => {
     const box = poseBox(poseState[i].pose);
     el.style.width = box.w + "px";
@@ -189,13 +289,23 @@ function placePoses() {
     el.style.left = box.left + "px";
     el.style.bottom = box.bottom + "px";
   });
-  const box = poseBox(shownPose);
-  const hw = Math.max(box.w, 120), hh = Math.max(box.h, 120);
-  const hitH = Math.min(hh + 10, groundY() + 10);
-  zara.style.width = hw + "px";
-  zara.style.height = hitH + "px";
-  zara.style.left = (layout.stage.w / 2 - hw / 2) + "px";
-  zara.style.top = (groundY() + 10 - hitH) + "px";
+
+  if (useVideo()) {
+    const hw = Math.max(cb.w * 0.78, 120);
+    const hh = Math.max(cb.h * 0.78, 120);
+    zara.style.width = hw + "px";
+    zara.style.height = hh + "px";
+    zara.style.left = (cb.left + (cb.w - hw) / 2) + "px";
+    zara.style.top = (cb.top + (cb.h - hh) / 2) + "px";
+  } else {
+    const box = poseBox(shownPose);
+    const hw = Math.max(box.w, 120), hh = Math.max(box.h, 120);
+    const hitH = Math.min(hh + 10, groundY() + 10);
+    zara.style.width = hw + "px";
+    zara.style.height = hitH + "px";
+    zara.style.left = (layout.stage.w / 2 - hw / 2) + "px";
+    zara.style.top = (groundY() + 10 - hitH) + "px";
+  }
   placeShadow();
 }
 function placeShadow() {
@@ -208,7 +318,7 @@ function placeShadow() {
   shadow.style.top = (groundY() - h * 0.45) + "px";
 }
 
-// ---------- pose changes ----------
+// ---------- pose changes (static reduced-motion fallback) ----------
 function setPose(pose, fadeMs) {
   if (pose === shownPose) return;
   const from = front;
@@ -270,6 +380,7 @@ function onDown(e) {
   if (activePointer !== null) return;
   activePointer = e.pointerId;
   audio.init();
+  ensureIdlePlaying();
   const spot = $("adultSpot");
   if (inside(spot, e.clientX, e.clientY)) {
     press = { kind: "adult", x: e.clientX, y: e.clientY };
@@ -293,6 +404,7 @@ function onDown(e) {
 
 function hitsZara(cx, cy) {
   if (!inside(zara, cx, cy)) return false;
+  if (useVideo()) return true;
   const el = poseEls[front];
   const r = el.getBoundingClientRect();
   const m = 20;
@@ -344,72 +456,55 @@ function hideProgress() {
 }
 
 // ---------- animation loop ----------
-let lastPhaseKey = "";
+let lastActionKey = "idle:null";
 let chewTimer = 0, nextChew = 9000;
-let playWoofAfter = 0;
-
-function bump(p) { return Math.sin(Math.PI * Math.min(1, Math.max(0, p))); }
+let scheduledAudio = null; // { at: number, sound: string }
 
 function frame() {
   const t = now();
-  const events = game.update(t);
+  game.update(t);
   const snap = game.snapshot(t);
-  for (const ev of events) {
-    if (ev.type === "happy") {
-      const soft = ev.trick === "lie" || ev.trick === "sleep";
-      audio.play(soft ? "woof" : "bark");
+
+  // Determine desired pose (for static fallback & dataset.pose) and desired clip
+  let wantPose = "play";
+  if (snap.trick && snap.trick !== "play" && snap.phase !== "ret" && snap.phase !== "idle") wantPose = snap.trick;
+  if (wantPose !== shownPose) setPose(wantPose, 500);
+
+  let wantClip = "idle";
+  if (snap.phase === "pet") wantClip = "pet";
+  else if (snap.phase !== "idle" && snap.trick) wantClip = snap.trick;
+
+  const actionKey = wantClip + ":" + (snap.phase === "idle" ? "idle" : "run");
+  if (actionKey !== lastActionKey) {
+    lastActionKey = actionKey;
+    scheduledAudio = null;
+    if (wantClip === "idle") {
+      stopActionClip();
+    } else {
+      startActionClip(wantClip);
+      // Sync calm implant-friendly audio to the animated clip
+      if (wantClip === "play") {
+        audio.play(Math.random() < 0.5 ? "chew1" : "chew2");
+        scheduledAudio = { at: t + 1800, sound: "woof" };
+      } else if (wantClip === "pet") {
+        scheduledAudio = { at: t + 400, sound: "woof" };
+      } else if (wantClip === "lie" || wantClip === "sleep") {
+        scheduledAudio = { at: t + 2400, sound: "woof" };
+      } else {
+        scheduledAudio = { at: t + 2200, sound: "bark" };
+      }
     }
   }
 
-  let want = "play";
-  if (snap.trick && snap.trick !== "play" && snap.phase !== "ret" && snap.phase !== "idle") want = snap.trick;
-  if (want !== shownPose) setPose(want, 500);
+  if (scheduledAudio && t >= scheduledAudio.at) {
+    const snd = scheduledAudio.sound;
+    scheduledAudio = null;
+    if (snap.phase !== "idle") audio.play(snd);
+  }
 
   const trickActive = !!snap.trick && snap.phase !== "idle";
   if (trickActive) highlight(snap.trick, true);
   else highlight(null, false);
-
-  const rm = reducedMotion;
-  let sy = 1, rot = 0, ty = 0, jumpLift = 0;
-  const ts = t / 1000;
-  if (!rm) {
-    sy += 0.008 * (0.5 - 0.5 * Math.cos((2 * Math.PI * ts) / 4.0));
-    if (snap.phase === "idle" || snap.phase === "play") {
-      const chew = Math.sin(2 * Math.PI * ts * 0.9);
-      rot += 0.6 * chew;
-      ty += 1.5 * Math.max(0, chew);
-    }
-  }
-  if (snap.phase === "happy" || snap.phase === "play" || snap.phase === "pet") {
-    const a = bump(snap.progress);
-    const small = snap.trick === "sleep" ? 0.5 : 1;
-    if (!rm) {
-      sy += 0.015 * a * small;
-      rot += 1.2 * a * small * (snap.phase === "pet" ? -1 : 1);
-      ty -= 4 * a * small;
-    }
-  }
-  if (snap.trick === "jump" && snap.phase === "hold" && !rm) {
-    const e = snap.elapsed;
-    let k = 0;
-    if (e < 1000) k = 0.5 - 0.5 * Math.cos(Math.PI * e / 1000);
-    else if (e < 2000) k = 0.5 + 0.5 * Math.cos(Math.PI * (e - 1000) / 1000);
-    jumpLift = k * layout.stage.h * 0.05;
-    shadow.style.opacity = String(1 - 0.45 * k);
-    shadow.style.transform = "scale(" + (1 - 0.15 * k) + ")";
-  } else {
-    shadow.style.opacity = "";
-    shadow.style.transform = "";
-  }
-  motion.style.transform = "translateY(" + (ty - jumpLift).toFixed(2) + "px) rotate(" + rot.toFixed(3) + "deg) scale(1, " + sy.toFixed(4) + ")";
-
-  const key = snap.phase + ":" + snap.trick;
-  if (key !== lastPhaseKey) {
-    if (snap.phase === "play") { audio.play(Math.random() < 0.5 ? "chew1" : "chew2"); playWoofAfter = t + 1100; }
-    if (snap.phase === "pet") audio.play("woof");
-    lastPhaseKey = key;
-  }
-  if (playWoofAfter && t >= playWoofAfter) { playWoofAfter = 0; if (snap.phase === "play") audio.play("woof"); }
 
   if (snap.phase === "idle" && !panelOpen && pausedAt === null) {
     if (!chewTimer) chewTimer = t;
@@ -434,6 +529,8 @@ function frame() {
   app.dataset.phase = snap.phase;
   app.dataset.trick = snap.trick || "";
   app.dataset.pose = shownPose;
+  app.dataset.clip = activeClip;
+  app.dataset.mode = useVideo() ? "video" : "static";
   requestAnimationFrame(frame);
 }
 
@@ -444,6 +541,7 @@ function openPanel() {
   panelOpen = true;
   game.pause(now());
   audio.fadeOut();
+  pauseVideos();
   adult.hidden = false;
   $("confirm").hidden = true;
   renderPanel();
@@ -456,6 +554,7 @@ function closePanel() {
   const snap = game.snapshot(now());
   if (snap.trick && !settings.buttons.includes(snap.trick)) game.reset(now());
   applyLayout();
+  resumeVideos();
   activePointer = null; press = null;
 }
 function renderPanel() {
@@ -493,6 +592,10 @@ function renderPanel() {
 function updateReduced() {
   reducedMotion = settings.reduceMotion || !!(systemReduced && systemReduced.matches);
   app.dataset.reduced = String(reducedMotion);
+  app.dataset.mode = useVideo() ? "video" : "static";
+  if (useVideo()) resumeVideos();
+  else pauseVideos();
+  if (layout) placePoses();
 }
 
 function wirePanel() {
@@ -513,6 +616,7 @@ function wirePanel() {
     settings = normaliseSettings(DEFAULT_SETTINGS);
     saveSettings();
     game.reset(now());
+    stopActionClip();
     audio.applyVolume();
     updateReduced();
     $("confirm").hidden = true;
@@ -527,13 +631,17 @@ function pauseAll() {
   pausedAt = performance.now();
   game.pause(now());
   audio.fadeOut();
+  pauseVideos();
 }
 function resumeAll() {
   if (pausedAt === null) return;
   const t = performance.now();
   pausedTotal += t - pausedAt;
   pausedAt = null;
-  if (!panelOpen) game.resume(now());
+  if (!panelOpen) {
+    game.resume(now());
+    resumeVideos();
+  }
 }
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) pauseAll(); else resumeAll();
@@ -552,6 +660,14 @@ async function preload() {
     im.onerror = () => { missing.add(t); resolve(); };
     im.src = "art/btn_" + t + ".webp";
   })));
+  // Wait briefly for idle video metadata/first frame so Zara is animating immediately on ready.
+  await new Promise((resolve) => {
+    if (vidIdle.readyState >= 2) return resolve();
+    const done = () => resolve();
+    vidIdle.addEventListener("loadeddata", done, { once: true });
+    vidIdle.addEventListener("error", () => { videoFailed = true; resolve(); }, { once: true });
+    setTimeout(done, 2500);
+  });
 }
 
 async function main() {
@@ -565,6 +681,8 @@ async function main() {
   updateReduced();
   applyLayout();
   wirePanel();
+  ensureIdlePlaying();
+  warmClips();
   app.addEventListener("pointerdown", onDown);
   window.addEventListener("pointermove", onMove);
   window.addEventListener("pointerup", onUp);
@@ -575,8 +693,8 @@ async function main() {
   app.classList.add("ready");
   window.__zara = {
     game, snapshot: () => game.snapshot(now()), now,
-    shownPose: () => shownPose, panelOpen: () => panelOpen,
-    settings: () => settings, layout: () => layout
+    shownPose: () => shownPose, activeClip: () => activeClip,
+    panelOpen: () => panelOpen, settings: () => settings, layout: () => layout
   };
 }
 main();

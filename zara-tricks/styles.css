@@ -11,13 +11,47 @@ html, body {
 }
 #app { position: fixed; inset: 0; background: var(--cream); overflow: hidden; }
 #stage { position: absolute; }
+
+/* Animated video layer (default mode) */
+#clipWrap {
+  position: absolute;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--cream);
+  /* Softly feather the outer 4% edges so the video blends invisibly into #FBEFD8 on any colour profile */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-composite: intersect;
+}
+.clip {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain;
+  background: var(--cream);
+  opacity: 0;
+  transition: opacity 220ms ease-in-out;
+  pointer-events: none;
+}
+#vidIdle { z-index: 1; }
+#vidAction { z-index: 2; }
+.clip.active { opacity: 1; }
+
+#app[data-mode="video"] #shadow,
+#app[data-mode="video"] #motion { display: none; }
+#app[data-mode="static"] #clipWrap { display: none; }
+
+/* Static pose layer (used when Reduce motion is on) */
 #shadow {
   position: absolute; border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(120, 84, 50, 0.22) 0%, rgba(120, 84, 50, 0.12) 45%, rgba(120, 84, 50, 0) 72%);
   pointer-events: none;
   transition: opacity 900ms ease, transform 900ms ease;
 }
-#zara { position: absolute; outline: none; }
+#zara { position: absolute; outline: none; z-index: 3; }
 #motion { position: absolute; inset: 0; transform-origin: 50% 94%; will-change: transform; pointer-events: none; }
 .pose {
   position: absolute; left: 0; bottom: 0; width: 100%; height: 100%;
@@ -27,7 +61,7 @@ html, body {
 }
 .pose.shown { opacity: 1; }
 
-#buttons { position: absolute; inset: 0; pointer-events: none; }
+#buttons { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
 #buttons.scroll { pointer-events: auto; overflow-y: auto; overflow-x: hidden; touch-action: pan-y; }
 .btn {
   position: absolute; pointer-events: auto;
@@ -51,7 +85,7 @@ html, body {
 .btn[hidden] { display: none; }
 
 #adultSpot {
-  position: absolute; width: 120px; height: 120px;
+  position: absolute; width: 120px; height: 120px; z-index: 5;
   display: flex; align-items: center; justify-content: center;
   touch-action: none; outline: none;
 }

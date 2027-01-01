@@ -9,11 +9,15 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
-  <main id="app" aria-label="Zara's Tricks">
+  <main id="app" aria-label="Zara's Tricks" data-mode="video" data-clip="idle">
     <section id="stage">
+      <div id="clipWrap" aria-hidden="true">
+        <video id="vidIdle" class="clip active" muted playsinline autoplay loop preload="auto" poster="art/zara_play.webp" src="video/zara_idle.mp4"></video>
+        <video id="vidAction" class="clip" muted playsinline preload="auto"></video>
+      </div>
       <div id="shadow" aria-hidden="true"></div>
       <div class="motion" id="motion" aria-hidden="true">
         <img class="pose" id="poseA" alt="" draggable="false">
@@ -54,7 +58,7 @@
         <p id="choiceNote" class="note" hidden>At least one button must stay on.</p>
       </fieldset>
       <div class="row about">
-        <span>Zara's Tricks 1.0.0 · Artwork by Remy · Sounds made for this app. For Liam.</span>
+        <span>Zara's Tricks 1.1.0 · Artwork by Remy · Sounds made for this app. For Liam.</span>
       </div>
       <div class="actions">
         <button type="button" id="resetBtn" class="secondary">Reset</button>
@@ -70,7 +74,7 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=1"></script>
+  <script type="module" src="app.js?v=2"></script>
   <script>
     // Service worker
     if ("serviceWorker" in navigator) {
